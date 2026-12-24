@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pa Seit ကြွေစေ့ပစ်</title>
+<meta name="claude:search" content="Pa Seit, a Myanmar cowrie-shell race game similar to Ludo. Throw six cowries into a bowl, move four tumbler-doll pieces round a cross-shaped board, capture an enemy, then enter home. Climb 30 levels against the computer, ten stars each, or play a second person on one phone or an online player with your own account: same-level matching, friends and game-cowrie stakes. Burmese text, brown and gold traditional look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Philosopher:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--teak:#3a1c0e;--deep:#24100a;--lac:#7d1a12;--gold:#e8b84a;--pale:#fbe8b8;--red:#c8281c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:var(--teak);color:var(--pale);font:16px/1.7 "Noto Sans Myanmar",Padauk,"Myanmar Text",sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.btn{min-height:54px;padding:8px 18px;border-radius:14px;font-weight:700;font-size:17px;background:linear-gradient(#f6d27a,#d79a2b);color:#3a1405;box-shadow:0 4px 0 #7a4a0f,inset 0 1px 0 #fff3c4}
+.btn.r{background:linear-gradient(#d8402c,#9c1a10);color:#fff0cc;box-shadow:0 4px 0 #550c06,inset 0 1px 0 #ff9c7c}
+.btn.q{background:#4b2614;color:var(--pale);box-shadow:0 4px 0 #1b0b05,inset 0 0 0 1.5px #a9782e}
+.btn:active{transform:translateY(4px);box-shadow:none;background:#fff3c4;color:#7d1a12}
+.scr{position:fixed;inset:0;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gR" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#ff7a5a"/><stop offset=".45" stop-color="#d42a1b"/><stop offset="1" stop-color="#7a0d07"/></radialGradient>
+<radialGradient id="gG" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff2b0"/><stop offset=".45" stop-color="#f2bd35"/><stop offset="1" stop-color="#a56a0c"/></radialGradient>
+<radialGradient id="gS" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf4"/><stop offset=".6" stop-color="#f3dfb6"/><stop offset="1" stop-color="#b98a4c"/></radialGradient>
+<radialGradient id="gB" cx=".4" cy=".28" r=".8"><stop offset="0" stop-color="#fff6de"/><stop offset=".45" stop-color="#dba860"/><stop offset="1" stop-color="#6d3a14"/></radialGradient>
+<linearGradient id="gBowl" x1="0" x2="1"><stop offset="0" stop-color="#4f0c07"/><stop offset=".3" stop-color="#b52a1b"/><stop offset=".6" stop-color="#8a1a10"/><stop offset="1" stop-color="#3c0704"/></linearGradient>
+<radialGradient id="gIn" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#5a1c10"/><stop offset="1" stop-color="#1c0704"/></radialGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3a1c"/><stop offset=".5" stop-color="#54290f"/><stop offset="1" stop-color="#3d1b0a"/></linearGradient>
+
+<!-- tumbler doll: the self-righting toy of Myanmar fairs -->
+<symbol id="dollR" viewBox="0 0 40 48"><ellipse cx="20" cy="45" rx="14" ry="3" fill="#000" opacity=".4"/><path d="M20 2C11 2 9 11 8 18 5 24 3 29 3 33c0 8 8 12 17 12s17-4 17-12c0-4-2-9-5-15C31 11 29 2 20 2z" fill="url(#gR)" stroke="#4d0703" stroke-width="1.4"/><ellipse cx="20" cy="17" rx="9" ry="8.5" fill="#fff0d6"/><path d="M11 15c2-8 16-8 18 0-5-4-13-4-18 0z" fill="#2a0f08"/><circle cx="16.5" cy="17.5" r="1.5" fill="#2a0f08"/><circle cx="23.500" cy="17.500" r="1.500" fill="#2a0f08"/><path d="M17 21.500q3 2.500 6 0" stroke="#b3231a" stroke-width="1.400" fill="none" stroke-linecap="round"/><path d="M5 30q15 7 30 0M4 35q16 7 32 0" stroke="#ffd76a" stroke-width="1.700" fill="none"/><circle cx="20" cy="29.500" r="2.300" fill="#ffd76a"/></symbol>
+<symbol id="dollG" viewBox="0 0 40 48"><ellipse cx="20" cy="45" rx="14" ry="3" fill="#000" opacity=".4"/><path d="M20 2C11 2 9 11 8 18 5 24 3 29 3 33c0 8 8 12 17 12s17-4 17-12c0-4-2-9-5-15C31 11 29 2 20 2z" fill="url(#gG)" stroke="#5a3204" stroke-width="1.4"/><ellipse cx="20" cy="17" rx="9" ry="8.5" fill="#fff6e2"/><path d="M11 15c2-8 16-8 18 0-5-4-13-4-18 0z" fill="#2a0f08"/><circle cx="16.500" cy="17.500" r="1.500" fill="#2a0f08"/><circle cx="23.500" cy="17.500" r="1.500" fill="#2a0f08"/><path d="M17 21.500q3 2.500 6 0" stroke="#b3231a" stroke-width="1.400" fill="none" stroke-linecap="round"/><path d="M5 30q15 7 30 0M4 35q16 7 32 0" stroke="#a3231a" stroke-width="1.700" fill="none"/><circle cx="20" cy="29.500" r="2.300" fill="#a3231a"/></symbol>
+
+<!-- cowrie: open side with teeth, and domed back -->
+<symbol id="shUp" viewBox="0 0 60 44"><path d="M5 23C5 10 18 3 32 3s24 8 24 19-10 19-25 19S5 35 5 23z" fill="url(#gS)" stroke="#8a5d2a" stroke-width="1.500"/><path d="M9 23q22-9 43-1-21 9-43 1z" fill="#4a1d0c"/><path d="M15 20v-4M20 18.500v-4M25 17.700v-4M30 17.300v-4M35 17.500v-4M40 18v-4M45 19v-4M15 25v4M20 26v4M25 26.800v4M30 27v4M35 26.800v4M40 26v4M45 25v4" stroke="#a87941" stroke-width="1.800" stroke-linecap="round"/></symbol>
+<symbol id="shDn" viewBox="0 0 60 44"><path d="M5 23C5 10 18 3 32 3s24 8 24 19-10 19-25 19S5 35 5 23z" fill="url(#gB)" stroke="#4a240c" stroke-width="1.500"/><g fill="#5c2c0e" opacity=".75"><circle cx="20" cy="27" r="2.500"/><circle cx="29" cy="32" r="2"/><circle cx="40" cy="29" r="2.600"/><circle cx="33" cy="22" r="1.800"/><circle cx="45" cy="19" r="2"/><circle cx="14" cy="20" r="1.600"/></g><ellipse cx="25" cy="12" rx="9" ry="3.500" fill="#fff" opacity=".65" transform="rotate(-14 25 12)"/></symbol>
+
+<symbol id="man" viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#8d2416"/><path d="M8 60q2-19 22-19t22 19z" fill="#fff3da"/><path d="M26 41l4 8 4-8z" fill="#d9a066"/><ellipse cx="30" cy="29" rx="12" ry="14" fill="#e0aa72"/><path d="M16 24c0-13 28-15 29-2 5-5 8-3 6 2-3 4-7 2-9-1-9 3-17 4-26 1z" fill="#f0b93a" stroke="#8f5a0d" stroke-width="1"/><circle cx="25.500" cy="30" r="1.700" fill="#2a0f08"/><circle cx="35" cy="30" r="1.700" fill="#2a0f08"/><path d="M26 36.500q4 3 8 0" stroke="#7a2a12" stroke-width="1.600" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="woman" viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#b57a1a"/><circle cx="30" cy="10" r="8" fill="#220d08"/><path d="M15 30c-2-26 32-26 30 0l-2 10H17z" fill="#220d08"/><path d="M9 60q2-18 21-18t21 18z" fill="#a51e2c"/><ellipse cx="30" cy="30" rx="11" ry="13" fill="#eebd8a"/><path d="M19 26c4-1 9-4 11-8 2 4 7 7 11 8-1-16-21-16-22 0z" fill="#220d08"/><circle cx="25.500" cy="30" r="1.700" fill="#2a0f08"/><circle cx="34.500" cy="30" r="1.700" fill="#2a0f08"/><g fill="#f7dc9a" opacity=".9"><circle cx="22.500" cy="34.500" r="2.600"/><circle cx="37.500" cy="34.500" r="2.600"/></g><path d="M27 37q3 2.500 6 0" stroke="#b3231a" stroke-width="1.700" fill="none" stroke-linecap="round"/><g fill="#fff6d8"><circle cx="38" cy="8" r="3"/><circle cx="42" cy="12" r="3"/><circle cx="37" cy="13" r="3"/></g></symbol>
+<symbol id="owl" viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#5c1710"/><path d="M12 12l9 6q9-4 18 0l9-6-1 14q5 24-17 28-22-4-17-28z" fill="url(#gG)" stroke="#6e3f06" stroke-width="1.300"/><circle cx="22" cy="27" r="8" fill="#fff8df"/><circle cx="38" cy="27" r="8" fill="#fff8df"/><circle cx="22" cy="27" r="4" fill="#2a0f08"/><circle cx="38" cy="27" r="4" fill="#2a0f08"/><circle cx="23.500" cy="25.500" r="1.300" fill="#fff"/><circle cx="39.500" cy="25.500" r="1.300" fill="#fff"/><path d="M27 33h6l-3 6z" fill="#c8281c"/><path d="M20 43q5 4 10 0 5 4 10 0M23 48q4 3 7 0 4 3 7 0" stroke="#a3231a" stroke-width="1.600" fill="none"/></symbol>
+<symbol id="lock" viewBox="0 0 20 24"><path d="M5 11V7a5 5 0 0110 0v4" fill="none" stroke="#fff0c0" stroke-width="2.600"/><rect x="2" y="10" width="16" height="12" rx="2.500" fill="#f2bd35" stroke="#5a3204"/><circle cx="10" cy="15" r="2" fill="#5a3204"/><path d="M10 15v4" stroke="#5a3204" stroke-width="1.800"/></symbol>
+<symbol id="flower" viewBox="-10 -10 20 20"><g fill="#f2bd35"><ellipse id="pt" cy="-5.500" rx="2.500" ry="4"/><use href="#pt" transform="rotate(45)"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(135)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(225)"/><use href="#pt" transform="rotate(270)"/><use href="#pt" transform="rotate(315)"/></g><circle r="2.500" fill="#7d1a12"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.700 7.300.9-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.9z" stroke-width="1.300" stroke-linejoin="round"/></symbol>
+<symbol id="chest" viewBox="0 0 60 50"><ellipse cx="30" cy="46" rx="26" ry="4" fill="#000" opacity=".4"/><path d="M5 22h50v20q0 3-3 3H8q-3 0-3-3z" fill="#9c1a10" stroke="#e8b84a" stroke-width="2.500"/><path d="M5 22Q6 5 20 5h20q14 0 15 17z" fill="#c8281c" stroke="#e8b84a" stroke-width="2.500"/><path d="M15 6v38M45 6v38" stroke="#e8b84a" stroke-width="3.500"/><circle cx="30" cy="24" r="6.500" fill="#f2bd35" stroke="#5a3204"/><path d="M30 22v5" stroke="#5a3204" stroke-width="2.500" stroke-linecap="round"/></symbol>
+<symbol id="pagoda" viewBox="0 0 100 160" preserveAspectRatio="xMidYMax meet"><path d="M50 0l2 22 3 14q2 14 9 24 12 14 15 40h6v10h6v12h6v14h3v24H0v-24h3v-14h6v-12h6v-10h6q3-26 15-40 7-10 9-24l3-14z"/></symbol>
+</defs></svg>
+
+<section id="home" class="scr">
+<style>
+#home>svg{position:absolute;inset:0;width:100%;height:100%}
+#menu .t{grid-column:span 2;font-size:15px!important;padding:6px 2px!important}#menu .h{grid-column:span 3}
+#menu{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(6,1fr);gap:12px 10px;width:min(90%,390px);margin:auto}
+#menu .btn{width:100%;min-height:50px;padding:6px 8px;font-size:16px}#menu .w{grid-column:1/-1}
+#menu #bGo{min-height:44px}
+#home h1{position:absolute;left:0;right:0;top:calc(4% + env(safe-area-inset-top,0px));margin:0;text-align:center;font:700 clamp(52px,17vw,84px)/1 Philosopher,Georgia,serif;color:#fff0bd;text-shadow:0 3px 0 #8a2a10,0 6px 18px #5a1206}
+#home h1 small{display:block;font:600 17px/1.8 "Noto Sans Myanmar",Padauk,sans-serif;text-shadow:0 1px 4px #5a1206;margin-top:6px}
+.sway{animation:sway 3.200s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 95%}
+@keyframes sway{0%,100%{rotate:-7deg}50%{rotate:7deg}}
+</style>
+<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1c10"/><stop offset=".55" stop-color="#d0641f"/><stop offset="1" stop-color="#f7c456"/></linearGradient></defs>
+<rect x="-600" y="-200" width="1600" height="700" fill="url(#sky)"/>
+<circle cx="195" cy="290" r="96" fill="#ffe08a"/><circle cx="195" cy="290" r="120" fill="#ffe08a" opacity=".22"/>
+<g fill="#b04a1b"><use href="#pagoda" x="-10" y="235" width="90" height="150"/><use href="#pagoda" x="300" y="225" width="100" height="160"/><use href="#pagoda" x="-190" y="235" width="120" height="150"/><use href="#pagoda" x="470" y="235" width="120" height="150"/></g>
+<g fill="#7c2a12"><use href="#pagoda" x="128" y="172" width="134" height="214"/><use href="#pagoda" x="48" y="275" width="70" height="112"/><use href="#pagoda" x="272" y="275" width="70" height="112"/><use href="#pagoda" x="-90" y="255" width="80" height="132"/><use href="#pagoda" x="400" y="255" width="80" height="132"/><path d="M-600 380q200-18 400 0t400-4 400 2 400 0v60H-600z"/></g>
+<rect x="-600" y="425" width="1600" height="600" fill="#4b210f"/><path d="M-600 425h1600v9H-600z" fill="#e8b84a"/>
+<path d="M-600 455h1600M-600 520h1600M-600 600h1600M-600 690h1600" stroke="#38170a" stroke-width="3"/>
+<ellipse cx="195" cy="506" rx="168" ry="26" fill="#240d06" opacity=".6"/>
+<path d="M88 420q6 82 72 88h70q66-6 72-88z" fill="url(#gBowl)" stroke="#e8b84a" stroke-width="2.500"/>
+<path d="M97 455q98 28 196 0M108 478q87 24 174 0" fill="none" stroke="#e8b84a" stroke-width="2.500"/>
+<g id="hf"></g>
+<ellipse cx="195" cy="420" rx="107" ry="30" fill="url(#gIn)" stroke="#f2c65c" stroke-width="5"/>
+<use href="#shUp" x="118" y="392" width="62" height="46"/><use href="#shDn" x="205" y="390" width="64" height="47" transform="rotate(12 237 413)"/><use href="#shUp" x="160" y="404" width="64" height="47" transform="rotate(-10 192 427)"/><use href="#shDn" x="163" y="376" width="56" height="42"/>
+<g class="sway"><use href="#dollR" x="6" y="394" width="98" height="118"/></g><g class="sway" style="animation-delay:-1.600s"><use href="#dollG" x="286" y="394" width="98" height="118"/></g>
+</svg>
+<h1>Pa Seit<small>မြန်မာ့ရိုးရာ ကြွေစေ့ပစ်ကစားပွဲ</small></h1>
+<div id="menu">
+<button class="btn w" id="bGo" hidden>ပွဲဟောင်း ဆက်ကစားမယ်</button>
+<button class="btn r w" id="bLv">အဆင့်တက်ပွဲ</button>
+<button class="btn t" id="bAi">ကွန်ပျူတာ</button>
+<button class="btn t" id="bTwo">ဖုန်း ၁ လုံး</button>
+<button class="btn t" id="bNet">ဖုန်း ၂ လုံး</button>
+<button class="btn q h" id="bRec">မှတ်တမ်း</button>
+<button class="btn q h" id="bHow">ကစားနည်း</button>
+</div>
+</section>
+
+<section id="lv" class="scr" hidden>
+<style>
+#lv{background:#4b210f}
+#lvg{height:100%;max-width:560px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#lvh{background:linear-gradient(#8a1f12,#5f130b);padding:6px 12px 12px;border-bottom:3px solid var(--gold);text-align:center}
+#lvh .t{display:flex;align-items:center;justify-content:space-between}
+#lvh .t button{width:44px;height:44px;border-radius:12px;color:var(--gold)}#lvh .t button:active{background:var(--gold);color:#3a1405}
+#lvh .t svg{width:26px;height:26px;display:block;margin:auto}
+#lvn{font-size:21px;font-weight:700;line-height:1.500;color:#ffe9a8}
+#lvs{display:flex;align-items:center;gap:4px;font-weight:700;min-width:44px;justify-content:end}
+#lvt{font-size:15px;margin-bottom:4px}
+.stars{display:flex;justify-content:center;gap:3px}.stars svg{width:27px;height:27px}
+.stars .new{animation:pop .7s .3s both}@keyframes pop{0%{scale:0;rotate:-180deg}70%{scale:1.500}}
+#map{overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(#7a2a12,#4b210f)}
+#map svg{display:block;width:100%}
+#lvb{padding:12px 16px 16px;background:#38170a;border-top:3px solid var(--gold)}#lvb .btn{width:100%}
+</style>
+<div id="lvg"><div id="lvh"><div class="t"><button id="lvx" aria-label="နောက်သို့"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div id="lvn"></div><div id="lvs"></div></div><div id="lvt"></div><div class="stars" id="lvr"></div></div>
+<div id="map"></div><div id="lvb"><button class="btn r" id="lvgo"></button></div></div>
+</section>
+
+<section id="net" class="scr" hidden>
+<style>
+#net{background:#4b210f}
+#ng{height:100%;max-width:560px;margin:auto;display:grid;grid-template-rows:auto auto auto minmax(0,1fr)}
+#nh{background:linear-gradient(#8a1f12,#5f130b);border-bottom:3px solid var(--gold);padding:8px 12px 10px;display:flex;align-items:center;gap:8px}
+#nh>div{flex:1}#nn{font-size:19px;font-weight:700;line-height:1.500;color:#ffe9a8}#nl{font-size:14px;line-height:1.500}
+#ns{display:flex;align-items:center;gap:4px;font-weight:700}
+#nh button{width:44px;height:44px;border-radius:12px;color:var(--gold);display:grid;place-items:center}#nh button:active{background:var(--gold);color:#3a1405}
+#nh button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+#nq{padding:16px;text-align:center;background:radial-gradient(circle at 50% 40%,#d0641f,#7a1c10)}
+#nq>svg{display:block;margin:0 auto 10px;width:min(62vw,250px)}#nq .btn{width:100%}#nq p{margin:10px 0 0;font-size:14px;line-height:1.600}
+#nt{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px;font-weight:700;font-size:18px}
+.btn.s{min-height:44px;font-size:14px;padding:4px 12px;flex:none}
+#nf{overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 16px}
+.fr{display:flex;align-items:center;gap:9px;padding:9px 10px;margin-bottom:9px;background:#331407;border-radius:14px}
+.fr>svg{width:44px;height:44px;flex:none}.fr>div{flex:1}.fr b{display:block;line-height:1.500}.fr span{display:block;font-size:13px;line-height:1.500;color:#cfa877}.fr .on{color:#9be87c}
+.none{text-align:center;color:#d9b383;padding:18px}
+.in{width:100%;height:52px;border-radius:14px;border:2px solid var(--gold);background:#1c0a05;color:#ffe9a8;font:600 17px "Noto Sans Myanmar",Padauk,sans-serif;padding:0 14px;margin-top:10px}
+.in::placeholder{color:#b98d57;font-weight:400}#box #err{color:#ffb199;margin:0}#box .tip{font-size:14px;margin:8px 0 0}
+#stk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}#stk button{min-height:50px;border-radius:12px;background:#2a1008;border:2px solid #8a5a26;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px}
+#stk .on{background:#c8281c;border-color:#fff0bd}#stk button:disabled{opacity:.35}
+</style>
+<div id="ng"><div id="nh"><button id="nx" aria-label="နောက်သို့"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><div id="nn"></div><div id="nl"></div></div><div id="ns" style="flex:none"></div><button id="nout" aria-label="အကောင့်က ထွက်မယ်"><svg viewBox="0 0 24 24"><path d="M14 4H5v16h9M10 12h11M17 8l4 4-4 4"/></svg></button></div>
+<div id="nq"><svg viewBox="0 0 250 92" aria-hidden="true"><use href="#dollR" x="22" y="4" width="70" height="84"/><use href="#dollG" x="158" y="4" width="70" height="84"/><use href="#shUp" x="98" y="26" width="54" height="40"/></svg><button class="btn r" id="nfind">အဆင့်တူ ကစားသူ ရှာမယ်</button></div>
+<div id="nt">သူငယ်ချင်းများ<button class="btn s" id="nadd">ထည့်မယ်</button></div><div id="nf"></div></div>
+</section>
+
+<section id="game" class="scr" hidden>
+<style>
+#game{background:radial-gradient(circle at 50% 35%,#6b3418,#2a1209 85%)}
+#g{height:100%;max-width:640px;margin:auto;display:grid;grid-template-rows:48px auto minmax(0,1fr);justify-items:center}
+#bar{width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+#bar button{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--gold)}
+#bar button:active{background:var(--gold);color:#3a1405}
+#bar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+#msg{margin:0;flex:1;text-align:center;font-size:15px;line-height:1.500;font-weight:600}
+#bd{display:block;width:min(100vw,640px,calc(100dvh - 218px));aspect-ratio:1;touch-action:manipulation}
+#low{width:100%;height:100%;max-height:250px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;padding:2px 8px 6px}
+.nm{white-space:nowrap;font-weight:700;font-size:clamp(13px,3.6vw,16px);line-height:1.650;text-align:center}
+#n0{color:#ff9a80}#n1{color:#ffd662}
+#cup{height:100%;max-height:220px;aspect-ratio:240/180;max-width:52vw;border-radius:40px}
+#cup svg{width:100%;height:100%;overflow:visible;display:block}
+#cup.on .rim{animation:glow 1.100s ease-in-out infinite}
+#cup.on:active{filter:brightness(1.350)}
+@keyframes glow{50%{stroke:#fffbe0;stroke-width:9}}
+.sh{animation:fall .75s cubic-bezier(.3,.1,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes fall{0%{translate:0 -190px;rotate:-420deg;opacity:0}15%{opacity:1}65%{translate:0 6px;rotate:20deg}80%{translate:0 -14px;rotate:-10deg}100%{translate:0 0;rotate:0deg}}
+.dest{animation:pul .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pul{50%{scale:1.180}}
+.hop{animation:hop .8s ease-in-out infinite}
+@keyframes hop{50%{translate:0 -2px}}
+</style>
+<div id="g">
+<div id="bar"><button id="bBack" aria-label="ထွက်မယ်"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p id="msg" aria-live="polite"></p><button id="bSnd" aria-label="အသံ"></button></div>
+<svg id="bd" viewBox="-3 -3 196 196" role="img" aria-label="Pa Seit ကစားကွက်"><g id="base"></g><g id="dyn"></g><g id="fly"></g></svg>
+<div id="low"><div class="nm" id="n0"></div>
+<button id="cup" aria-label="ကြွေစေ့ပစ်မယ်"><svg viewBox="0 0 240 180"><ellipse cx="120" cy="168" rx="82" ry="10" fill="#000" opacity=".4"/><path d="M10 68q4 92 80 101h60q76-9 80-101z" fill="url(#gBowl)"/><path d="M19 105q101 40 202 0M34 133q86 32 172 0" fill="none" stroke="#e8b84a" stroke-width="2.500"/><g id="bf"></g><ellipse cx="120" cy="68" rx="112" ry="58" fill="url(#gIn)"/><ellipse class="rim" cx="120" cy="68" rx="112" ry="58" fill="none" stroke="#e8b84a" stroke-width="6"/><g id="shells"></g></svg></button>
+<div class="nm" id="n1"></div></div>
+</div>
+</section>
+
+<section id="dlg" class="scr" hidden>
+<style>
+#dlg{background:#150703cc;display:grid;place-items:center;z-index:5}
+#box{width:min(92vw,440px);max-height:88dvh;overflow:auto;background:linear-gradient(#5b2a14,#3a180b);border-radius:20px;padding:20px;box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 6px #3a180b,inset 0 0 0 7px #a9782e;text-align:center}
+#box h2{margin:0 0 6px;font-size:23px;line-height:1.600;color:#ffe08a}
+#box p{margin:0 0 14px}
+#box .btn{width:100%;margin-top:12px}
+#box ul{text-align:start;margin:0;padding:0;list-style:none}
+#box li{padding:8px 0;border-top:1px solid #8a5a2666;font-size:15px}
+.gift{display:flex;justify-content:center;align-items:center;gap:6px;font-size:20px;font-weight:700;color:#ffd662}
+#box .big{display:grid;gap:8px;margin-top:6px}#box .big div{display:flex;justify-content:space-between;align-items:center;background:#2a1008;border-radius:12px;padding:9px 14px}#box .big b{font-size:21px;color:#ffd662}
+#tbl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 12px}
+#tbl div{background:#2a1008;border-radius:10px;padding:5px 8px;font-size:15px}
+#tbl b{color:#ffd662}
+</style>
+<div id="box" role="dialog" aria-modal="true"></div>
+</section>
+
+<script>
+/* ---------- rules engine (no drawing, no timers) ---------- */
+const NAME=["တစ်ခြောက်","တစ်ဆယ်","ပါချေ","သုံး","လေး","အစိတ်ကေ","ဘာရာ"],   // by number of shells face-up
+      VAL=[6,10,2,3,4,25,12],ODDS=[5,20,40,40,40,30,10],AGAIN=[6,10,25,12],N=4;
+const STARS=["8,3","10,3","8,15","10,15","3,8","3,10","15,8","15,10"];
+const P=[];
+const run=(x,y,dx,dy,n)=>{for(let i=0;i<n;i++)P.push([x+dx*i,y+dy*i])};
+run(9,11,0,1,8);run(10,18,0,-1,8);run(11,10,1,0,8);run(18,9,0,0,1);run(18,8,-1,0,8);run(10,7,0,-1,8);run(9,0,0,0,1);
+run(8,0,0,1,8);run(7,8,-1,0,8);run(0,9,0,0,1);run(0,10,1,0,8);run(8,11,0,1,8);
+const LAST=P.length-1;                       // last stop without a capture
+run(18,9,-1,0,8);const END=P.length-1;       // home lane
+P.push([10,9]);const HOME=END+1;             // centre
+const cell=(pl,i)=>pl?[18-P[i][0],18-P[i][1]]:P[i], key=(pl,i)=>cell(pl,i).join();
+const onBoard=p=>p>=0&&p<HOME;
+let S;
+const fresh=mode=>({mode,pos:[Array(N).fill(-1),Array(N).fill(-1)],cap:[false,false],turn:0,pool:[],thrown:[],shells:[],phase:"throw",left:60,total:60,why:""});
+function dest(i,m,pl=S.turn){
+  const p=S.pos[pl][i];
+  if(!onBoard(p)||(p===END&&!m.bonus))return null;
+  let n=p+m.v;
+  if(!S.cap[pl]){if(n>LAST)return null}else if(n>END)return HOME;
+  const k=key(pl,n);                          // cannot land on an enemy resting on a star
+  return STARS.includes(k)&&S.pos[1-pl].some(q=>onBoard(q)&&key(1-pl,q)===k)?null:n;
+}
+const legal=m=>[...Array(N).keys()].filter(i=>dest(i,m)!==null);
+const anyMove=()=>S.pool.some(m=>legal(m).length);
+function toss(){let r=Math.random()*ODDS.reduce((a,b)=>a+b),k=0;while(r>=ODDS[k])r-=ODDS[k++];return k}
+function applyThrow(k){
+  const t=S.turn,v=VAL[k],big=v===10||v===25,out=S.pos[t].every(p=>p>=0);
+  if(big||S.pos[t].some(onBoard))S.pool.push({v});
+  S.thrown.push(k);
+  if(big&&out)S.pool.push({v:1,bonus:true}),S.thrown.push(-1);
+  const c=S.thrown.filter(x=>x===k).length;
+  if(c>=({0:5,1:5,5:5,6:4}[k]||99)){S.phase="end";S.why=`${NAME[k]} ${mm(c)} ကြိမ် ကျလို့ နိုင်ပါတယ်`;return}
+  if([0,1,5,6].every(x=>S.thrown.includes(x))){S.phase="end";S.why="တစ်ဆယ်၊ တစ်ခြောက်၊ အစိတ်ကေ၊ ဘာရာ အားလုံးကျလို့ နိုင်ပါတယ်";return}
+  const b=S.pos[t].indexOf(-1);
+  if(big&&b>=0)S.pos[t][b]=0;
+  if(AGAIN.includes(v))S.left=S.total=60;
+  else{S.phase="move";S.left=S.total=30+30*Math.max(1,S.pool.length)}
+}
+function applyMove(n,i){
+  const t=S.turn,e=1-t,to=dest(i,S.pool[n]),hit=[];
+  S.pos[t][i]=to;S.pool.splice(n,1);
+  if(to<HOME&&!STARS.includes(key(t,to)))S.pos[e].forEach((q,j)=>{if(onBoard(q)&&key(e,q)===key(t,to)){hit.push(j);S.pos[e][j]=-1;S.cap[t]=true}});
+  if(S.pos[t].every(p=>p===HOME)){S.phase="end";S.why="အရုပ်အားလုံး အိမ်ဝင်သွားပါပြီ"}
+  return hit;
+}
+function endTurn(){S.turn=1-S.turn;S.pool=[];S.thrown=[];S.shells=[];S.phase="throw";S.left=S.total=60}
+/* computer player: scores every move, takes the best; on low levels it often moves without thinking */
+const slip=()=>S.mode==="lvl"?.95*(1-(S.lvl-1)/(MAXL-1)):0,MAXL=30;
+function risk(pl,i){
+  if(i<=0||i>=HOME||STARS.includes(key(pl,i)))return 0;
+  const e=1-pl,k=key(pl,i);let r=0;
+  S.pos[e].forEach(q=>{if(onBoard(q))VAL.forEach((v,x)=>{const n=q+v;if(n<=(S.cap[e]?END:LAST)&&key(e,n)===k)r+=ODDS[x]/185})});
+  return Math.min(r,1);
+}
+function think(){
+  let best=null;const t=S.turn,e=1-t,blind=Math.random()<slip();
+  S.pool.forEach((m,n)=>legal(m).forEach(i=>{
+    const p=S.pos[t][i],to=dest(i,m),k=to<HOME?key(t,to):"";
+    let s=m.v*.3+Math.random();
+    if(blind)s=Math.random();
+    else if(to===HOME)s+=45;
+    else{
+      if(!STARS.includes(k))S.pos[e].forEach(q=>{if(onBoard(q)&&key(e,q)===k)s+=60+q*.6+(S.cap[t]?0:70)});
+      else s+=9;
+      s+=(risk(t,p)*(p+12)-risk(t,to)*(to+12))*.9;
+      if(!S.cap[t]&&to>45)s-=(to-45)*.8;       // stay behind the enemy until a capture is made
+    }
+    if(!best||s>best.s)best={s,n,i};
+  }));
+  return best;
+}
+const mm=n=>String(n).replace(/\d/g,d=>"၀၁၂၃၄၅၆၇၈၉"[d]);
+
+/* ---------- screens ---------- */
+const $=i=>document.getElementById(i),KEY="paseit2",pref={snd:true};
+let gen=0,busy=false,focus=null,targets=[],note="",mem=null;
+const later=(f,ms)=>{const g=gen;setTimeout(()=>{if(g===gen)f()},ms)};
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const save=()=>{if(S&&S.mode==="net")return;mem=S&&S.phase!=="end"?JSON.stringify(S):null;try{mem?localStorage.setItem(KEY,mem):localStorage.removeItem(KEY)}catch(e){}};
+const load=()=>{let s=mem;try{s=localStorage.getItem(KEY)||mem}catch(e){}try{const o=JSON.parse(s);return o&&o.pos?.[0].length===N?o:null}catch(e){return null}};
+const buzz=p=>{try{navigator.vibrate?.(p)}catch(e){}};
+const vsAi=(s=S)=>s.mode==="ai"||s.mode==="lvl",isNet=()=>S?.mode==="net",isAi=()=>vsAi()&&S.turn===1,
+      away=()=>S.mode!=="two"&&S.turn===1;       // the other side is not on this phone
+const who=pl=>S.mode!=="two"?(pl?(vsAi()?"ကွန်ပျူတာ":net.name||S.opp||"ကစားဖော်"):"မင်း"):(pl?"ရွှေ":"အနီ");
+function show(id){
+  for(const k of["home","game","lv","net"])$(k).hidden=k!==id;
+  if(id==="home"){$("bGo").hidden=!load();$("bLv").textContent=`အဆင့်တက်ပွဲ – အဆင့် ${mm(level())}`}
+  if(id==="lv")drawLv();
+  if(id==="net"){drawNet();if(me)db.ref("users/"+me.uid+"/lvl").set(level())}
+}
+
+/* progress: kept on this phone and, when signed in, in the player's own private record */
+const EMPTY={rev:0,stars:0,shells:0};let prog={...EMPTY},store=null;
+try{const o=JSON.parse(localStorage.getItem(KEY+"p"));if(o&&o.rev>=0)prog={...prog,...o}}catch(e){}
+const local=()=>{try{localStorage.setItem(KEY+"p",JSON.stringify(prog))}catch(e){}};
+let q=Promise.resolve();
+const push=()=>{if(store){const d={...prog};q=q.then(()=>store.set(d)).catch(()=>{})}};
+const keep=()=>{prog.rev++;local();push()};
+(async()=>{
+  try{
+    const db=await window.claude?.use?.("db"),user=await window.claude?.use?.("user"),id=db&&user&&await user.id();
+    if(!id)return;
+    const ref=db.doc(`data/users/${id}/progress`),snap=await ref.get();
+    if(snap.metadata?.fromCache)return;
+    store=ref;const d=snap.exists?snap.data():null;
+    if(d&&d.rev>prog.rev){prog={...prog,...d};local();const v=["home","lv"].find(k=>!$(k).hidden);if(v)show(v)}
+    else if(prog.rev>(d?d.rev:0))push();
+  }catch(e){}
+})();
+const RANK=["ကြွေစေ့ သင်သား","လက်တည့် ကစားသမား","ကွက်ကျင်သူ","ကြွေစေ့ သူရဲကောင်း","ကြွေစေ့ ဆရာ","ကြွေစေ့ ဆရာကြီး","Pa Seit ဘုရင်"];
+const level=()=>Math.min(MAXL,(prog.stars/10|0)+1),done=()=>prog.stars>=MAXL*10;
+const rank=()=>RANK[Math.min(6,prog.stars/50|0)];
+const inLv=()=>done()?10:prog.stars%10;
+const stars=(n,fresh)=>[...Array(10)].map((_,i)=>`<svg class="${fresh&&i===n-1?"new":""}" fill="${i<n?"#ffd24a":"#3a0c06"}" stroke="${i<n?"#8a5206":"#b5762c"}"><use href="#star"/></svg>`).join("");
+const shellNum=n=>`<svg viewBox="0 0 60 44" width="26" height="19"><use href="#shUp"/></svg>${mm(n)}`;
+/* a level match: a win adds a star, a loss takes one and can drop a level; each level pays its reward once */
+function record(won,m){
+  if(m.mode!=="lvl")return null;
+  prog.top=prog.top??(prog.stars/10|0);
+  let g=null;
+  if(!won){const L=level(),had=prog.stars;prog.stars=Math.max(0,had-1);g={lost:had>0,down:level()<L}}
+  else if(!done()){
+    prog.stars++;g={up:0};
+    if(prog.stars%10===0){
+      const L=prog.stars/10;g={up:L};
+      if(L>prog.top){g.sh=100+20*L;g.chest=L%10===0?100*L:0;g.rank=L%5===0?rank():"";prog.shells+=g.sh+g.chest;prog.top=L}
+    }
+  }
+  if(g)keep();return g;
+}
+function drawLv(){
+  const L=level(),W=390,G=82,H=MAXL*G+150,X=i=>195+Math.sin(i*1.05)*112,Y=i=>H-50-(i-1)*G;
+  $("lvn").textContent="အဆင့် "+mm(L);$("lvs").innerHTML=shellNum(prog.shells);$("lvt").textContent=rank();$("lvr").innerHTML=stars(inLv());
+  let d="";for(let i=1;i<=MAXL;i++){const a=X(i),b=Y(i);d+=i===1?`M${a} ${b}`:`C${X(i-1)} ${b+G*.5} ${a} ${b+G*.5} ${a} ${b}`}
+  let h="";
+  for(let k=0;k<7;k++)h+=`<use href="#pagoda" x="${k%2?265:-15}" y="${120+k*350}" width="140" height="210" fill="#602010" opacity=".75"/>`;
+  h+=`<path d="${d}" fill="none" stroke="#2a1008" stroke-width="24" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c98a35" stroke-width="16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#7a4a1a" stroke-width="2" stroke-dasharray="5 9"/>`;
+  for(let i=1;i<=MAXL;i++){
+    const x=X(i),y=Y(i),ok=i<L||done(),me=i===L&&!done(),big=i%10===0;
+    h+=`<circle cx="${x}" cy="${y+4}" r="27" fill="#1c0704"/><circle cx="${x}" cy="${y}" r="27" fill="${ok?"#e8b84a":me?"#c8281c":"#4a2412"}" stroke="${ok||me?"#fff0bd":"#8a5a26"}" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-weight="700" fill="${ok?"#3a1405":me?"#fff":"#c79a5c"}">${mm(i)}</text>`;
+    if(big){const s=x>195?-1:1;h+=`<use href="#chest" x="${x+s*68-32}" y="${y-30}" width="64" height="54" opacity="${ok?.45:1}"/>`}
+    if(me)h+=`<g class="sway"><use href="#dollR" x="${x+((x>195)!==big?-78:30)}" y="${y-36}" width="48" height="58"/></g>`;
+  }
+  $("map").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="အဆင့် ၃၀ လမ်း">${h}</svg>`;
+  const m=$("map");m.scrollTop=Y(L)/H*m.scrollHeight-m.clientHeight*.55;
+  $("lvgo").textContent=`အဆင့် ${mm(L)} ကစားမယ်`;
+}
+
+let ac;
+function rattle(){
+  if(!pref.snd)return;
+  try{
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+    for(let i=0;i<20;i++){
+      const t=ac.currentTime+.38+Math.pow(Math.random(),1.6)*.6,o=ac.createOscillator(),g=ac.createGain();
+      o.type="triangle";o.frequency.setValueAtTime(1500+Math.random()*2400,t);o.frequency.exponentialRampToValueAtTime(700,t+.05);
+      g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.08);
+    }
+  }catch(e){}
+}
+
+/* board that never changes */
+const YARD=[[37,153],[153,37]],FACE=[[153,153],[37,37]],SEAT=[[-13,-12],[13,-12],[-13,15],[13,15]];
+{
+  let h=`<rect x="-3" y="-3" width="196" height="196" rx="8" fill="url(#gWood)" stroke="#e8b84a" stroke-width="1.600"/><rect x="0" y="0" width="190" height="190" rx="5" fill="none" stroke="#a9782e" stroke-width=".6"/>`;
+  for(let x=0;x<19;x++)for(let y=0;y<19;y++){
+    const v=x>7&&x<11,w=y>7&&y<11;if(v===w)continue;
+    const lane=(y===9&&(x<8||x>10)),st=(x===9);
+    h+=`<rect x="${x*10}" y="${y*10}" width="10" height="10" fill="${lane?"#a9402a":st?"#5a120c":"#7d1a12"}" stroke="#e8b84a" stroke-width=".55"/>`;
+    if(STARS.includes(x+","+y))h+=`<rect x="${x*10}" y="${y*10}" width="10" height="10" fill="#2e0a06" stroke="#e8b84a" stroke-width=".55"/><use href="#flower" x="${x*10+.6}" y="${y*10+.6}" width="8.800" height="8.800"/>`;
+  }
+  h+=`<rect x="80" y="80" width="30" height="30" fill="#e8b84a"/><rect x="82" y="82" width="26" height="26" fill="#7d1a12"/><use href="#flower" x="82.500" y="82.500" width="25" height="25"/>`;
+  const ar=(x,y,r)=>`<path d="M-2.600-1.800L0 2.200 2.600-1.800z" fill="#ffd76a" transform="translate(${x*10+5} ${y*10+5}) rotate(${r})"/>`;
+  h+=ar(9,11,0)+ar(9,7,180);for(const x of[17,15,13,11])h+=ar(x,9,90)+ar(18-x,9,-90);
+  YARD.forEach(([x,y],p)=>{
+    h+=`<circle cx="${x}" cy="${y}" r="33" fill="#2a1008"/><circle cx="${x}" cy="${y}" r="31" fill="${p?"#8f6012":"#7d1a12"}" stroke="#e8b84a" stroke-width="1.500"/><circle cx="${x}" cy="${y}" r="27.500" fill="none" stroke="#e8b84a" stroke-width=".6" stroke-dasharray="1.500 2"/>`;
+    SEAT.forEach(([a,b])=>h+=`<ellipse cx="${x+a}" cy="${y+b+6}" rx="8" ry="3.600" fill="#1c0704" opacity=".55"/>`);
+  });
+  $("base").innerHTML=h;
+  let f="";for(let i=0;i<7;i++)f+=`<use href="#flower" x="${41+i*24}" y="${[132,138,141,142,141,138,132][i]-7}" width="13" height="13"/>`;$("bf").innerHTML=f;
+  f="";for(let i=0;i<6;i++)f+=`<use href="#flower" x="${116+i*28}" y="${[459,464,467,467,464,459][i]-2}" width="13" height="13"/>`;$("hf").innerHTML=f;
+}
+const doll=(x,y,pl,s,c="")=>`<use href="#doll${pl?"G":"R"}" x="${x-s/2}" y="${y-s*.8}" width="${s}" height="${s*1.2}" class="${c}"/>`;
+const mid=(pl,i)=>cell(pl,i).map(a=>a*10+5);
+const seat=(pl,j)=>[YARD[pl][0]+SEAT[j][0],YARD[pl][1]+SEAT[j][1]];
+
+function draw(hide=[]){
+  const t=S.turn;let h="";targets=[];
+  const hid=(pl,i)=>hide.some(a=>a[0]===pl&&a[1]===i);
+  [0,1].forEach(pl=>{
+    const [fx,fy]=FACE[pl],act=pl===t&&S.phase!=="end";
+    S.pos[pl].forEach((p,i)=>{if(p<0&&!hid(pl,i)){const[a,b]=seat(pl,i);h+=doll(a,b,pl,17)}});
+    h+=`<circle cx="${fx}" cy="${fy}" r="31" fill="none" stroke="#1c0704" stroke-width="5.500"/>`;
+    if(act)h+=`<circle id="ring" cx="${fx}" cy="${fy}" r="31" fill="none" stroke="#8be36a" stroke-width="4.500" stroke-linecap="round" pathLength="100" transform="rotate(-90 ${fx} ${fy})"/>`;
+    h+=`<circle cx="${fx}" cy="${fy}" r="27" fill="#e8b84a"/><use href="#${pl?(vsAi()?"owl":"woman"):"man"}" x="${fx-25}" y="${fy-25}" width="50" height="50" opacity="${act?1:.55}"/>`;
+    if(!S.pos[pl].some(p=>p>=0))h+=`<use href="#lock" x="${fx+12}" y="${fy+8}" width="16" height="19"/>`;
+    if(!S.cap[pl])h+=`<use href="#lock" x="${pl?1.2:181.2}" y="90.500" width="7.600" height="9"/>`;
+    const hm=S.pos[pl].filter((p,i)=>p===HOME&&!hid(pl,i)).length;
+    for(let k=0;k<hm;k++)h+=doll(86+k*6,pl?90:106,pl,8);
+  });
+  const movable=S.phase==="move"&&!busy&&!away(),live=S.pos[t].filter(onBoard).length;
+  const can=i=>movable&&S.pool.some(m=>dest(i,m)!==null);
+  const grp={};
+  S.pos.forEach((ps,pl)=>ps.forEach((p,i)=>{if(onBoard(p)&&!hid(pl,i)){const k=pl+":"+key(pl,p)+(p>LAST?"h":"");(grp[k]=grp[k]||{pl,p,ids:[]}).ids.push(i)}}));
+  Object.values(grp).sort((a,b)=>cell(a.pl,a.p)[1]-cell(b.pl,b.p)[1]).forEach(g=>{
+    const[x,y]=mid(g.pl,g.p),mine=g.pl===t,sel=mine&&g.ids.includes(focus),c=mine&&can(g.ids[0]);
+    if(sel)h+=`<circle cx="${x}" cy="${y}" r="8" fill="#fff6c8" opacity=".85"/>`;
+    h+=doll(x,y+2,g.pl,sel?16:13.5,c&&!sel&&live>1?"hop":"");
+    if(g.ids.length>1)h+=`<circle cx="${x+5}" cy="${y-7}" r="3.800" fill="#fff"/><text x="${x+5}" y="${y-5.300}" font-size="5.500" font-weight="700" text-anchor="middle" fill="#3a1405">${mm(g.ids.length)}</text>`;
+    if(c&&live>1)targets.push({x,y:y-2,piece:g.ids[0]});
+  });
+  if(movable){
+    const f=live===1?S.pos[t].findIndex(onBoard):focus,seen={},used={};
+    if(f!==null&&f>=0)S.pool.forEach((m,n)=>{
+      const to=dest(f,m);if(to===null||seen[m.v])return;seen[m.v]=1;
+      let[x,y]=mid(t,to);const k=x+","+y,u=used[k]=(used[k]||0)+1;x+=(u-1)*(t?-13:13);
+      h+=`<g class="dest"><circle cx="${x}" cy="${y}" r="7" fill="#fffbe6" stroke="${t?"#c98a10":"#c8281c"}" stroke-width="2"/><text x="${x}" y="${y+2.500}" font-size="${m.v>9?7:8}" font-weight="700" text-anchor="middle" fill="#3a1405">${mm(m.v)}</text></g>`;
+      targets.push({x,y,n,i:f});
+    });
+  }
+  $("dyn").innerHTML=h;ring();
+  [0,1].forEach(pl=>{
+    const c=new Map;if(pl===t)S.thrown.forEach(k=>c.set(k,(c.get(k)||0)+1));
+    $("n"+pl).innerHTML=[...c].map(([k,n])=>`<div>${n>1?mm(n)+"×":""}${k<0?"အပို ၁":NAME[k]}</div>`).join("");
+  });
+  $("cup").classList.toggle("on",S.phase==="throw"&&!busy&&!away());
+  if(!S.shells.length)$("shells").innerHTML="";
+  let s=note;
+  if(!s)s=S.phase==="throw"?(away()?who(1)+" ပစ်နေတယ်":`${who(t)} အလှည့် – ခွက်ကို နှိပ်ပြီး ပစ်ပါ`):
+    S.phase==="move"?(away()?who(1)+" ရွှေ့နေတယ်":live>1&&focus===null?"ရွှေ့မယ့်အရုပ်ကို နှိပ်ပါ":"သွားမယ့်အကွက်ကို နှိပ်ပါ"):"";
+  $("msg").textContent=s;
+}
+function ring(){const r=$("ring");if(r){r.setAttribute("stroke-dasharray",Math.max(0,100*S.left/S.total)+" 100");if(S.left<=10)r.setAttribute("stroke","#ff5a36")}}
+function drawShells(anim){
+  const spot=[[52,54],[101,38],[152,46],[76,84],[126,72],[172,80]];
+  $("shells").innerHTML=S.shells.map((s,i)=>`<g transform="translate(${spot[i][0]+s.x} ${spot[i][1]+s.y}) rotate(${s.r})"><g class="${anim?"sh":""}" style="animation-delay:${i*55}ms"><use href="#${s.up?"shUp":"shDn"}" x="-25" y="-18" width="50" height="37"/></g></g>`).join("");
+}
+
+/* turn flow */
+const frame=f=>document.hidden?setTimeout(()=>f(performance.now()),50):requestAnimationFrame(f);
+function step(){
+  save();
+  if(S.phase==="end")return win();
+  if(S.phase==="move"&&!anyMove()){
+    if(S.pool.length||!S.pos[S.turn].some(onBoard))note="ရွှေ့လို့မရပါ၊ အလှည့်ပြောင်းမယ်";
+    busy=true;draw();later(()=>{busy=false;pass()},S.pool.length||note?1700:700);return;
+  }
+  draw();
+  if(isAi())S.phase==="throw"?later(()=>throwNow(),900):later(()=>{const b=think();go(b.n,b.i)},900);
+}
+function pass(){endTurn();note="";focus=null;step()}
+function throwNow(given){
+  if(S.phase!=="throw"||busy)return;
+  busy=true;note="";focus=null;
+  const k=Number.isInteger(given)?given:toss(),up=[1,1,1,1,1,1].map((_,i)=>i<k);
+  for(let i=5;i>0;i--){const j=Math.random()*(i+1)|0;[up[i],up[j]]=[up[j],up[i]]}
+  if(isNet()&&S.turn===0)tell({t:"throw",k});
+  S.shells=up.map(u=>({up:u,x:Math.random()*8-4,y:Math.random()*6-3,r:Math.random()*360|0}));
+  drawShells(true);draw();rattle();buzz([0,380,30,40,30,60,20]);
+  later(()=>{
+    const was=[...S.pos[S.turn]];
+    applyThrow(k);busy=false;
+    note=NAME[k]+(S.pos[S.turn].some((p,i)=>p!==was[i])?" – အရုပ်တစ်ကောင် တက်ပြီ":"")+(S.phase==="throw"?" – ထပ်ပစ်ပါ":"");
+    if(S.phase==="move"&&anyMove()){draw();later(()=>{note="";draw()},1100)}
+    step();
+  },1250);
+}
+function go(n,i){
+  const t=S.turn,from=S.pos[t][i],to=dest(i,S.pool[n]);if(to===null||busy)return;
+  if(isNet()&&t===0)tell({t:"move",n2:n,i});
+  busy=true;note="";focus=null;
+  const enemy=[...S.pos[1-t]],hit=applyMove(n,i),end=S.phase;
+  const cnt=to-from,ms=calm?1:Math.min(1100,Math.max(260,cnt*85)),t0=performance.now(),g=gen;
+  const later2=()=>{
+    if(!hit.length)return done();
+    buzz(120);note="ရန်သူကို စားလိုက်ပြီ";
+    const h2=hit.map(j=>[1-t,j]);draw(h2);
+    const a=mid(1-t,enemy[hit[0]]),q0=performance.now();
+    (function f(now){if(g!==gen)return;const q=Math.min(1,(now-q0)/(calm?1:520));
+      $("fly").innerHTML=hit.map(j=>{const b=seat(1-t,j);return doll(a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q-Math.sin(q*3.14)*22,1-t,13.5+3.5*q)}).join("");
+      q<1?frame(f):done()})(q0);
+  };
+  const done=()=>{$("fly").innerHTML="";busy=false;step();if(hit.length)later(()=>{if(!busy){note="";draw()}},1200)};
+  const keep=hit.map(j=>[1-t,j]);
+  draw([[t,i],...keep]);
+  const still=hit.length?hit.slice(0,1).map(j=>{const[x,y]=mid(1-t,enemy[j]);return doll(x,y+2,1-t,13.5)}).join(""):"";
+  (function f(now){
+    if(g!==gen)return;
+    const q=Math.min(1,Math.max(0,(now-t0)/ms))*cnt,k=Math.min(cnt-1,q|0),r=q-k,a=mid(t,from+k),b=mid(t,from+k+1);
+    $("fly").innerHTML=still+doll(a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r+2-Math.sin(r*3.14)*4,t,14.5);
+    q<cnt?frame(f):later2();
+  })(t0);
+}
+function timeUp(){gen++;note="အချိန်ကုန်ပြီ၊ အလှည့်ပြောင်းမယ်";busy=true;$("fly").innerHTML="";draw();later(()=>{busy=false;pass()},1300)}
+let last=Date.now();
+setInterval(()=>{
+  const now=Date.now(),dt=Math.max(1,Math.round((now-last)/1000));last=now;
+  if($("game").hidden||!S||busy||S.phase==="end"||isAi())return;
+  if(isNet()){                                // real time: opening a menu does not stop the clock
+    if(!net.live)return;
+    S.left-=dt;ring();
+    if(S.turn===0){if(S.left<=0){tell({t:"pass"});timeUp()}}
+    else if(S.left<=-8)overdue();
+    return;
+  }
+  if(!$("dlg").hidden||document.hidden)return;
+  S.left--;ring();if(S.left<=0)timeUp();
+},1000);
+function play(s){gen++;busy=false;note="";focus=null;S=s;$("fly").innerHTML="";show("game");drawShells(false);step()}
+
+/* dialogs */
+function dialog(html,acts){
+  $("box").innerHTML=html;
+  acts.forEach(([t,c,f])=>{const b=document.createElement("button");b.className="btn "+c;b.textContent=t;b.onclick=()=>{$("dlg").hidden=true;f&&f()};$("box").append(b)});
+  $("dlg").hidden=false;$("box").scrollTop=0;
+}
+function win(){
+  busy=false;draw();buzz([80,60,80,60,200]);
+  const w=S.turn,mode=S.mode,g=vsAi()?record(w===0,S):null;
+  let st=0,foe=net.opp;if(mode==="net"){const f=net;S.opp=f.name;claimEnd(w?f.opp:me.uid,"win");S.foe=f.opp;st=settle(w===0,"win")}
+  let more="";
+  if(st)more=`<p class="gift">${shellNum((w?"-":"+")+st)}</p>`;
+  if(g){
+    more=`<div class="stars">${stars(g.up?10:inLv(),w===0)}</div>`;
+    if(w)more+=`<p>${g.down?`ကြယ် ၁ ပွင့် လျော့ပြီး အဆင့် ${mm(level())} ကို ပြန်ကျသွားတယ်`:g.lost?"ကြယ် ၁ ပွင့် လျော့သွားတယ်":"လျော့စရာ ကြယ် မရှိသေးပါ"}</p>`;
+    else if(!g.up)more+=`<p>ကြယ် ${mm(10-inLv())} ပွင့် ရရင် အဆင့်တက်မယ်</p>`;
+    else{
+      more+=`<h2>အဆင့် ${mm(g.up)} အောင်ပါပြီ</h2>`;
+      if(g.sh)more+=`<p class="gift">${shellNum("+"+g.sh)}</p>`;else more+="<p>ဒီအဆင့်ရဲ့ ဆုကို အရင်က ရပြီးသားပါ</p>";
+      if(g.chest)more+=`<svg viewBox="0 0 60 50" width="96" height="80"><use href="#chest"/></svg><p class="gift">ဆုသေတ္တာ ${shellNum("+"+g.chest)}</p>`;
+      if(g.rank)more+=`<p>ဘွဲ့အမည်သစ် – <b>${g.rank}</b></p>`;
+    }
+  }
+  later(()=>dialog(`<svg viewBox="0 0 200 130" width="200" height="130" aria-hidden="true"><use href="#flower" x="35" y="0" width="130" height="130" opacity=".9"/>${doll(100,95,w,92,"sway")}</svg><h2>${vsAi()&&w?"ကွန်ပျူတာ နိုင်သွားပါပြီ":who(w)+" နိုင်ပါပြီ!"}</h2><p>${S.why}</p>${more}`,
+    mode==="net"?[...(friends[S.foe]?[]:[["သူငယ်ချင်း ထည့်မယ်","",()=>{befriend(foe).then(()=>info("ပို့ပြီးပါပြီ",""),()=>{});show("net")}]]),["ပြီးပြီ","r",()=>show("net")]]:[["နောက်တစ်ပွဲ","r",()=>begin(mode)],mode==="lvl"?["အဆင့်လမ်း ကြည့်မယ်","q",()=>{gen++;show("lv")}]:["ပင်မစာမျက်နှာ","q",()=>{gen++;show("home")}]]),900);
+}
+const RULES=`<h2>ကစားနည်း</h2><div id="tbl">${[[1,1],[5,1],[0,1],[6,1],[2],[3],[4]].map(([k,a])=>`<div><b>${NAME[k]}</b> ${mm(VAL[k])} ကွက်${a?"<br>ထပ်ပစ်ရ":""}</div>`).join("")}<div>ဖွင့်စေ့ <b>၁</b> စေ့ဆိုရင် တစ်ဆယ်</div></div><ul>
+<li>တစ်ဆယ် သို့မဟုတ် အစိတ်ကေ ကျမှ အရုပ် တစ်ကောင် တက်ရတယ်။</li>
+<li>ထပ်ပစ်ရတာ ကုန်မှ ရွှေ့ရတယ်။ ကျသမျှကို ကြိုက်တဲ့အရုပ်နဲ့ ကြိုက်တဲ့အစဉ် ရွှေ့နိုင်တယ်။</li>
+<li>အရုပ်အားလုံး တက်ပြီးရင် တစ်ဆယ်နဲ့ အစိတ်ကေ ကျတိုင်း အပို ၁ ကွက် ရတယ်။</li>
+<li>ရန်သူရှိတဲ့အကွက် ရောက်ရင် စားတယ်။ ပန်းပွင့်အကွက်မှာတော့ စားလို့မရဘူး၊ ရပ်လို့လည်းမရဘူး။</li>
+<li>ရန်သူကို တစ်ခါစားပြီးမှ အိမ်ဝင်လမ်း သော့ပွင့်တယ်။</li>
+<li>အရုပ် ၄ ကောင်လုံး အိမ်ဝင်ရင် နိုင်တယ်။</li>
+<li>တစ်လှည့်ထဲမှာ တစ်ဆယ်၊ တစ်ခြောက်၊ အစိတ်ကေ တစ်မျိုးတည်း ၅ ကြိမ်၊ ဘာရာ ၄ ကြိမ်၊ ဒါမှမဟုတ် ၄ မျိုးလုံး ကျရင် ချက်ချင်းနိုင်တယ်။</li>
+<li>အဆင့်တက်ပွဲမှာ နိုင်ရင် ကြယ် ၁ ပွင့် ရပြီး ရှုံးရင် ၁ ပွင့် လျော့တယ်။ ကြယ် ၁၀ ပွင့်ရရင် တစ်ဆင့်တက်တယ်။</li>
+<li>တစ်ခါပစ်ဖို့ ၁ မိနစ် ရတယ်။ အချိန်ကုန်ရင် အလှည့်ပြောင်းတယ်။</li></ul>`;
+
+$("bGo").onclick=()=>{const s=load();s&&play(s)};
+const begin=m=>{const o=fresh(m);if(m==="lvl")o.lvl=level();play(o)};
+const start=m=>()=>{
+  const o=load();if(!o)return begin(m);
+  const lv=o.mode==="lvl";
+  dialog(`<h2>ပွဲသစ် စမလား?</h2><p>မပြီးသေးတဲ့ ပွဲဟောင်း ပျောက်သွားမယ်။${lv?" ရှုံးသလိုပဲ ကြယ် ၁ ပွင့် လျော့မယ်။":""}</p>`,[["ပွဲသစ် စမယ်","r",()=>{record(false,o);begin(m)}],["ပွဲဟောင်း ဆက်ကစားမယ်","",()=>play(o)],["မစတော့ဘူး","q"]]);
+};
+$("bAi").onclick=start("ai");$("bTwo").onclick=start("two");$("lvgo").onclick=start("lvl");
+$("bLv").onclick=()=>show("lv");$("lvx").onclick=()=>show("home");
+
+/* ---------- online: own account, same-level opponents, friends and stakes (Firebase) ----------
+   Each phone shows its own player as red at the bottom. A match is a numbered list of events
+   (throw, move, pass) under matches/<id>/ev; both phones run the same rules over that list, so a
+   phone that reloads or loses its line rebuilds the board from it. Stakes are game cowries only. */
+const FIREBASE={
+  apiKey:"AIzaSyDb19CDbcwNT-4izDDqMr-LBYKvFwusRyE",
+  authDomain:"pasait.firebaseapp.com",
+  databaseURL:"https://pasait-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:"pasait",
+  storageBucket:"pasait.firebasestorage.app",
+  messagingSenderId:"105780471413",
+  appId:"1:105780471413:web:2544d4c29390c2f438fa3c"
+};
+const CDN="https://www.gstatic.com/firebasejs/10.12.2/firebase-",STAKES=[0,100,500,1000,5000],GIFT=500;
+const NETOK=!window.claude;                     // the copy inside Claude cannot reach the server
+let db=null,auth=null,me=null,net={},friends={},asks={},calls={},offs=[],skew=0;
+const T=()=>firebase.database.ServerValue.TIMESTAMP,srv=()=>Date.now()+skew;
+const safe=s=>String(s??"").normalize("NFC").replace(/[^\u1000-\u109F\uAA60-\uAA7FA-Za-z0-9 ]/g,"").replace(/ +/g," ").trim().slice(0,16);
+const each=(s,f)=>s.forEach(c=>{f(c.key,c.val())});
+const score=won=>{const n=prog.net={w:0,l:0,run:0,best:0,...prog.net};if(won){n.w++;n.run++;n.best=Math.max(n.best,n.run)}else{n.l++;n.run=0}};
+const info=(h,p,f,b="နားလည်ပြီ")=>dialog(`<h2>${h}</h2>${p?`<p>${p}</p>`:""}`,[[b,"r",f]]);
+const OFF="အင်တာနက် ရှိမရှိ စစ်ပြီး ပြန်ကြိုးစားပါ။";
+const why=e=>` (${String(e?.code||e?.message||e).replace(/[^\w\/ -]/g,"").slice(0,60)})`;
+const busyBox=(t,stop)=>dialog(`<h2>${t}</h2><svg viewBox="0 0 100 100" width="110" height="110" aria-hidden="true">${doll(50,62,0,70,"sway")}</svg>`,stop?[["မလုပ်တော့ဘူး","q",stop]]:[]);
+
+let fired;
+const fire=()=>fired=fired||(async()=>{
+  for(const n of["app","auth","database"])await new Promise((ok,no)=>{const e=document.createElement("script");e.src=CDN+n+"-compat.js";e.onload=ok;e.onerror=()=>no(Error("net"));document.head.append(e)});
+  firebase.initializeApp(FIREBASE);auth=firebase.auth();db=firebase.database();
+  db.ref(".info/serverTimeOffset").on("value",s=>skew=s.val()||0);
+  return new Promise(ok=>{const un=auth.onAuthStateChanged(u=>{setTimeout(()=>un(),0);ok(u)})});
+})().catch(e=>{fired=null;throw e});
+
+/* account: a name and a password; the name is turned into an address Firebase can use */
+async function nameKey(n){
+  const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(n.toLowerCase()));
+  return[...new Uint8Array(b)].slice(0,20).map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+const WHY={"auth/email-already-in-use":"ဒီအမည်ကို သူများ ယူထားပြီ။ တခြားအမည် ပေးပါ။","auth/weak-password":"စကားဝှက်ကို အနည်းဆုံး ၆ လုံး ပေးပါ။","auth/too-many-requests":"ခဏစောင့်ပြီးမှ ပြန်ကြိုးစားပါ။","auth/network-request-failed":OFF,"auth/operation-not-allowed":"Server မှာ အကောင့်ဖွင့်ခွင့် မဖွင့်ရသေးပါ။"};
+function account(mode="new",err="",name=""){
+  const up=mode==="new";
+  dialog(`<h2>${up?"အကောင့် ဖွင့်မယ်":"အကောင့် ဝင်မယ်"}</h2><p>${up?`ဖုန်း ၂ လုံးပွဲ ကစားဖို့ ကိုယ်ပိုင်အကောင့် လိုပါတယ်။ ဖွင့်တာနဲ့ ကြွေစေ့ ${mm(GIFT)} ရမယ်။`:"အမည်နဲ့ စကားဝှက် ရိုက်ပါ။"}</p><p id="err" role="alert">${err}</p><input id="un" class="in" maxlength="16" autocomplete="username" placeholder="အမည်" aria-label="အမည်"><input id="pw" class="in" type="password" autocomplete="${up?"new":"current"}-password" placeholder="စကားဝှက် (၆ လုံးနဲ့ အထက်)" aria-label="စကားဝှက်">${up?'<p class="tip">စကားဝှက် မေ့ရင် ပြန်ယူလို့မရပါ။ မှတ်ထားပါ။</p>':""}<button class="btn r" id="ok">${up?"ဖွင့်မယ်":"ဝင်မယ်"}</button><button class="btn" id="sw">${up?"အကောင့် ရှိပြီးသား":"အကောင့်သစ် ဖွင့်မယ်"}</button>`,[["နောက်သို့","q"]]);
+  $("un").value=name;$("sw").onclick=()=>account(up?"old":"new","",$("un").value);
+  $("ok").onclick=async()=>{
+    const n=safe($("un").value),pw=$("pw").value;
+    if(n.length<2)return $("err").textContent="အမည်ကို မြန်မာ၊ အင်္ဂလိပ်စာလုံး၊ ဂဏန်းနဲ့ အနည်းဆုံး ၂ လုံး ပေးပါ။";
+    if(pw.length<6)return $("err").textContent=WHY["auth/weak-password"];
+    busyBox("ခဏစောင့်ပါ");
+    try{
+      await fire();const k=await nameKey(n),mail=k+"@paseit.example";
+      if(up){
+        const u=(await auth.createUserWithEmailAndPassword(mail,pw)).user;
+        await db.ref("names/"+k).set(u.uid);await db.ref("users/"+u.uid).set({name:n,lvl:1});
+        await enter(u,true);
+      }else await enter((await auth.signInWithEmailAndPassword(mail,pw)).user);
+      $("dlg").hidden=true;show("net");
+    }catch(e){account(mode,WHY[e.code]||(/wrong-password|user-not-found|invalid/.test(e.code)?"အမည် ဒါမှမဟုတ် စကားဝှက် မှားနေတယ်။":OFF+why(e)),n)}
+  };
+}
+async function enter(u,isNew){
+  const s=(await db.ref("users/"+u.uid).get()).val();
+  if(!s){await auth.signOut();throw Error("no user")}
+  me={uid:u.uid,name:safe(s.name)};
+  const ref=db.ref("prog/"+me.uid),d=(await ref.get()).val(),mineLocal=prog.uid===me.uid;
+  if(d&&(!mineLocal||d.rev>=prog.rev))prog={...EMPTY,...d};else if(prog.uid&&!mineLocal)prog={...EMPTY};
+  prog.uid=me.uid;if(isNew)prog.shells+=GIFT;
+  store={set:v=>ref.set(JSON.parse(JSON.stringify(v)))};keep();
+  try{localStorage.setItem(KEY+"u","1")}catch(e){}
+  db.ref("users/"+me.uid+"/lvl").set(level());
+  const on=(path,f)=>{const r=db.ref(path),h=r.on("value",f,()=>{});offs.push(()=>r.off("value",h))};
+  on(".info/connected",s=>{
+    const live=!!s.val(),was=net.live;
+    if(live){const st=db.ref("status/"+me.uid);st.onDisconnect().remove();st.set(true)}
+    if(net.id){net.live=live;if(live&&was===false)rebuild();else if(!live){note="လိုင်းပြတ်နေတယ်၊ ပြန်ချိတ်နေတယ်";if(!busy&&S)draw()}}
+  });
+  on("friends/"+me.uid,s=>{
+    const now={};each(s,k=>now[k]=friends[k]||{});
+    for(const k in friends)if(!now[k])friends[k].off?.();
+    friends=now;
+    for(const k in friends)if(!friends[k].off){
+      const f=friends[k],a=db.ref("users/"+k),b=db.ref("status/"+k);
+      const h=a.on("value",x=>{const v=x.val()||{};f.name=safe(v.name);f.lvl=+v.lvl||1;drawNet()}),g=b.on("value",x=>{f.on=!!x.val();drawNet()});
+      f.off=()=>{a.off("value",h);b.off("value",g)};
+    }
+    drawNet();
+  });
+  on("freq/"+me.uid,s=>{asks={};each(s,(k,v)=>asks[k]=safe(v));drawNet()});
+  on("inv/"+me.uid,s=>{calls={};each(s,(k,v)=>{if(v&&!v.re&&srv()-v.at<65000)calls[k]=v});if(ringing&&!calls[ringing]){ringing=null;info("ခေါ်တာကို ရုပ်သိမ်းသွားပြီ","")}});
+  if(prog.match)resume();
+}
+function leave(){
+  offs.forEach(f=>f());offs=[];for(const k in friends)friends[k].off?.();friends={};asks={};calls={};
+  db.ref("status/"+me.uid).remove();me=null;store=null;prog={...EMPTY};local();
+  try{localStorage.removeItem(KEY+"u")}catch(e){}auth.signOut();show("home");
+}
+
+/* online screen */
+function drawNet(){
+  if($("net").hidden||!me)return;
+  $("nn").textContent=me.name;$("nl").textContent=`အဆင့် ${mm(level())} – ${rank()}`;$("ns").innerHTML=shellNum(prog.shells);
+  const f=Object.entries(friends).filter(([,v])=>v.name).sort((a,b)=>!!b[1].on-!!a[1].on),q=Object.entries(asks);
+  $("nf").innerHTML=q.map(([k,n])=>`<div class="fr"><svg viewBox="0 0 60 60"><use href="#woman"/></svg><div><b>${n}</b><span>သူငယ်ချင်းဖွဲ့ချင်တယ်</span></div><button class="btn r s" data-y="${k}">လက်ခံ</button><button class="btn q s" data-n="${k}">ငြင်း</button></div>`).join("")+
+    f.map(([k,v])=>`<div class="fr"><svg viewBox="0 0 60 60"><use href="#man"/></svg><div><b>${v.name}</b><span class="${v.on?"on":""}">${v.on?"ဂိမ်းထဲမှာ ရှိတယ်":"ဂိမ်းထဲမှာ မရှိ"} – အဆင့် ${mm(v.lvl)}</span></div><button class="btn s${v.on?"":" q"}" data-c="${k}">ခေါ်မယ်</button></div>`).join("")||
+    `<p class="none">သူငယ်ချင်း မရှိသေးပါ။ သူငယ်ချင်းရဲ့ အမည်နဲ့ ထည့်ပါ။</p>`;
+}
+$("nf").onclick=e=>{
+  const d=e.target.closest("button")?.dataset;if(!d)return;
+  if(d.y)db.ref().update({[`friends/${me.uid}/${d.y}`]:true,[`friends/${d.y}/${me.uid}`]:true,[`freq/${me.uid}/${d.y}`]:null}).catch(()=>info("မအောင်မြင်ပါ",OFF));
+  if(d.n)db.ref(`freq/${me.uid}/${d.n}`).remove();
+  if(d.c)friends[d.c].on?call(d.c):info(`${friends[d.c].name} ဂိမ်းထဲမှာ မရှိသေးပါ`,"သူ ဂိမ်းဖွင့်ထားမှ ခေါ်လို့ရမယ်။");
+};
+$("nadd").onclick=()=>{
+  dialog(`<h2>သူငယ်ချင်း ထည့်မယ်</h2><p>သူငယ်ချင်းရဲ့ အကောင့်အမည် ရိုက်ပါ။</p><p id="err" role="alert"></p><input id="fn" class="in" maxlength="16" autocomplete="off" placeholder="အမည်" aria-label="သူငယ်ချင်းအမည်"><button class="btn r" id="ok">ထည့်မယ်</button>`,[["နောက်သို့","q"]]);
+  $("ok").onclick=async()=>{
+    const n=safe($("fn").value);
+    try{
+      const id=n.length>1&&(await db.ref("names/"+await nameKey(n)).get()).val();
+      if(!id)return $("err").textContent="ဒီအမည်နဲ့ ကစားသူ မတွေ့ပါ။";
+      if(id===me.uid)return $("err").textContent="ကိုယ့်အမည်ကို ထည့်လို့မရပါ။";
+      if(friends[id])return $("err").textContent="သူငယ်ချင်း ဖြစ်ပြီးသားပါ။";
+      await befriend(id);info("ပို့ပြီးပါပြီ",`${n} လက်ခံရင် စာရင်းထဲ ပေါ်လာမယ်။`);
+    }catch(e){$("err").textContent=OFF}
+  };
+};
+const befriend=id=>db.ref(`freq/${id}/${me.uid}`).set(me.name);
+$("nx").onclick=()=>show("home");
+$("nout").onclick=()=>dialog("<h2>အကောင့်က ထွက်မလား?</h2><p>ကြယ်၊ ကြွေစေ့၊ မှတ်တမ်းတွေက အကောင့်ထဲမှာ ကျန်နေမယ်။</p>",[["မထွက်ဘူး","r"],["ထွက်မယ်","q",leave]]);
+
+/* calling a friend: the stake goes with the call */
+let calling=null,ringing=null;
+function call(k){
+  const f=friends[k];let st=0;
+  dialog(`<h2>${f.name} ကို ခေါ်မယ်</h2><p>လောင်ကြေး ရွေးပါ။ နိုင်တဲ့သူက နှစ်ဖက်စာ ရမယ်။</p><div id="stk">${STAKES.map(v=>`<button data-v="${v}" ${v>prog.shells?"disabled":""} class="${v?"":"on"}">${v?shellNum(v):"မပါ"}</button>`).join("")}</div><p class="gift">ကိုယ့်မှာ ${shellNum(prog.shells)}</p><button class="btn r" id="ok">ခေါ်မယ်</button>`,[["နောက်သို့","q"]]);
+  $("stk").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;st=+b.dataset.v;[...$("stk").children].forEach(x=>x.classList.toggle("on",x===b))};
+  $("ok").onclick=()=>{
+    const ref=db.ref(`inv/${k}/${me.uid}`),m=db.ref("matches").push().key,c=calling={};
+    const stop=()=>{if(calling!==c)return;calling=null;clearTimeout(c.t);ref.off("value",c.h);ref.onDisconnect().cancel();ref.remove()};
+    ref.onDisconnect().remove();
+    ref.set({name:me.name,stake:st,m,at:T()}).catch(()=>{stop();info("ခေါ်လို့မရပါ",OFF)});
+    busyBox(`${f.name} ကို ခေါ်နေတယ်`,stop);
+    c.t=setTimeout(()=>{stop();info(`${f.name} မဖြေပါ`,"နောက်မှ ပြန်ခေါ်ကြည့်ပါ။")},60000);
+    c.h=ref.on("value",s=>{
+      const re=s.val()?.re;if(!re||calling!==c)return;stop();
+      if(re==="yes")startMatch(m);
+      else if(re==="poor")info(`သင့်သူငယ်ချင်း (${f.name}) မှာ ကြွေစေ့ မလုံလောက်ပါ`,"လောင်ကြေး လျှော့ပြီး ပြန်ခေါ်ကြည့်ပါ။",()=>call(k));
+      else if(re==="busy")info(`သင့်သူငယ်ချင်း (${f.name}) ပွဲကစားနေတယ်`,"နောက်မှ ပြန်ခေါ်ကြည့်ပါ။");
+      else info(`သင့်သူငယ်ချင်း (${f.name}) လက်မခံပါ`,"");
+    });
+  };
+}
+const answer=(k,re)=>db.ref(`inv/${me.uid}/${k}`).transaction(v=>v&&!v.re?{...v,re}:undefined);
+setInterval(()=>{
+  if(!me)return;
+  for(const k in calls){
+    const v=calls[k];
+    if(srv()-v.at>65000){delete calls[k];if(ringing===k){ringing=null;$("dlg").hidden=true}continue}
+    if(net.id||calling||finding){if(ringing!==k){delete calls[k];answer(k,"busy")}continue}
+    if(ringing||!$("dlg").hidden||busy)continue;
+    ringing=k;const n=safe(v.name),st=STAKES.includes(v.stake)?v.stake:0;buzz([200,100,200,100,200]);
+    const done=()=>{ringing=null;delete calls[k]};
+    dialog(`<h2>${n} က ကစားဖို့ ခေါ်နေတယ်</h2><p>လောင်ကြေး</p><p class="gift">${st?shellNum(st):"မပါ"}</p>`,[
+      ["လက်ခံမယ်","r",async()=>{
+        done();
+        if(prog.shells<st){answer(k,"poor");return info("ကြွေစေ့ မလုံလောက်ပါ",`လောင်ကြေး ${mm(st)} လိုတယ်။ မင်းမှာ ${mm(prog.shells)} ပဲ ရှိလို့ လက်ခံလို့မရပါ။`)}
+        try{
+          await db.ref("matches/"+v.m).set({a:k,b:me.uid,an:n,bn:me.name,stake:st,at:T()});
+          const r=await answer(k,"yes");
+          if(r.committed)startMatch(v.m);else info("ခေါ်တာကို ရုပ်သိမ်းသွားပြီ","");
+        }catch(e){info("ချိတ်လို့မရပါ",OFF)}
+      }],["ငြင်းမယ်","q",()=>{done();answer(k,"no")}]]);
+  }
+},500);
+
+/* finding a player of the same level; after 20 seconds the nearest level will do */
+let finding=null;
+$("nfind").onclick=()=>{
+  const f=finding={t0:Date.now(),all:{}},all=db.ref("queue"),mine=db.ref("queue/"+me.uid);
+  const stop=()=>{if(finding!==f)return;finding=null;clearInterval(f.iv);all.off("value",f.h);mine.onDisconnect().cancel();mine.remove()};
+  busyBox(`အဆင့် ${mm(level())} ကစားသူ ရှာနေတယ်`,stop);
+  mine.onDisconnect().remove();mine.set({lvl:level(),name:me.name,at:T()}).catch(()=>{stop();info("ရှာလို့မရပါ",OFF)});
+  f.h=all.on("value",s=>{f.all={};each(s,(k,v)=>f.all[k]=v)});
+  f.iv=setInterval(async()=>{
+    const own=f.all[me.uid];if(finding!==f||!own||f.work)return;
+    f.work=true;
+    try{
+      if(own.m){                                  // someone picked me: wait for the match to appear
+        const s=await db.ref("matches/"+own.m).get();
+        if(finding!==f)return;
+        if(s.exists()){const m=own.m;stop();startMatch(m)}
+        else if((f.idle=(f.idle||0)+1)>12){f.idle=0;await mine.child("m").remove()}
+        return;
+      }
+      if(Date.now()-f.t0>20000)$("box").querySelector("h2").textContent="အနီးဆုံးအဆင့် ကစားသူ ရှာနေတယ်";
+      const c=Object.entries(f.all).filter(([k,v])=>k<me.uid&&!v.m&&(v.lvl===own.lvl||srv()-Math.min(v.at,own.at)>20000))
+        .sort((x,y)=>Math.abs(x[1].lvl-own.lvl)-Math.abs(y[1].lvl-own.lvl))[0];
+      if(!c)return;
+      const id=db.ref("matches").push().key,claim=k=>db.ref(`queue/${k}/m`).transaction(v=>v===null?id:undefined).then(r=>r.committed,()=>false);
+      if(!await claim(me.uid))return;
+      if(finding!==f)return;
+      if(await claim(c[0])){
+        await db.ref("matches/"+id).set({a:me.uid,b:c[0],an:me.name,bn:safe(c[1].name),stake:0,at:T()});
+        stop();startMatch(id);
+      }else await mine.child("m").remove();
+    }catch(e){}finally{f.work=false}
+  },700);
+};
+
+/* a match */
+async function startMatch(id){
+  busyBox("ပွဲ စတော့မယ်");
+  try{
+    const m=(await db.ref("matches/"+id).get()).val();if(!m)throw 0;
+    const host=m.a===me.uid,stake=STAKES.includes(m.stake)?m.stake:0;
+    if(prog.match?.id!==id){prog.match={id,stake};prog.shells-=stake;keep()}
+    net={id,host,stake,opp:host?m.b:m.a,name:safe(host?m.bn:m.an)||"ကစားဖော်",n:0,log:{},live:true,miss:0};
+    const mine=net,ev=db.ref(`matches/${id}/ev`),end=db.ref(`matches/${id}/end`);
+    await rebuild();
+    const h=ev.on("child_added",s=>{mine.log[s.key]=s.val()}),g=end.on("value",s=>{const v=s.val();if(v&&net===mine){if(S?.phase==="end")return;if(v.why!=="win")settle(v.w===me.uid,v.why);else setTimeout(()=>{if(net===mine)settle(v.w===me.uid,"done")},7000)}});
+    mine.off=()=>{ev.off("child_added",h);end.off("value",g)};
+  }catch(e){net={};info("ပွဲကို ဖွင့်လို့မရပါ",OFF,()=>show("net"))}
+}
+async function resume(){
+  const id=prog.match.id;
+  try{
+    const m=(await db.ref("matches/"+id).get()).val();
+    if(!m){prog.shells+=prog.match.stake;prog.match=null;keep();return}
+    if(m.end){net={id,name:safe(m.a===me.uid?m.bn:m.an),opp:m.a===me.uid?m.b:m.a,stake:prog.match.stake};settle(m.end.w===me.uid,m.end.why==="win"?"done":m.end.why);return}
+    dialog("<h2>မပြီးသေးတဲ့ ပွဲ ရှိတယ်</h2>",[["ဆက်ကစားမယ်","r",()=>startMatch(id)],["ပွဲကို စွန့်လွှတ်မယ်","q",()=>{net={id,stake:prog.match.stake,opp:m.a===me.uid?m.b:m.a,name:safe(m.a===me.uid?m.bn:m.an)};quit()}]]);
+  }catch(e){}
+}
+function tell(e){
+  const mine=net,n=++net.n;mine.log[n]=e;if(e.t!=="pass"||S.turn===0)mine.miss=0;
+  db.ref(`matches/${mine.id}/ev/${n}`).set({...e,at:T()}).catch(()=>{if(net===mine)rebuild()});   // the other side was first
+}
+const okThrow=e=>S.phase==="throw"&&Number.isInteger(e.k)&&e.k>=0&&e.k<=6;
+const okMove=e=>S.phase==="move"&&Number.isInteger(e.n2)&&!!S.pool[e.n2]&&[0,1,2,3].includes(e.i)&&dest(e.i,S.pool[e.n2])!==null;
+async function rebuild(){
+  const mine=net;if(!mine.id||mine.work)return;mine.work=true;gen++;busy=true;
+  let s;for(;;){try{s=await db.ref(`matches/${mine.id}/ev`).get();break}catch(e){await new Promise(r=>setTimeout(r,1500));if(net!==mine)return}}
+  mine.work=false;if(net!==mine)return;
+  const log={};let at=0;each(s,(k,v)=>log[k]=v);
+  S=fresh("net");S.turn=mine.host?0:1;mine.n=0;
+  for(let e;S.phase!=="end"&&(e=log[mine.n+1]);){
+    if(e.t==="throw"&&okThrow(e))applyThrow(e.k);else if(e.t==="move"&&okMove(e))applyMove(e.n2,e.i);else if(e.t==="pass")endTurn();else break;
+    mine.n++;at=e.at;if(S.phase==="move"&&!anyMove())endTurn();
+  }
+  mine.log=log;if(at)S.left=Math.max(5,Math.min(S.total,Math.round(S.total-(srv()-at)/1000)));
+  $("dlg").hidden=true;play(S);awake();
+}
+setInterval(()=>{                               // play the other phone's events one after another
+  if(!isNet()||!net.id||busy||net.work||S.phase==="end")return;
+  const e=net.log[net.n+1];if(!e)return;
+  if(e.t==="pass"){net.n++;timeUp()}
+  else if(S.turn===1&&e.t==="throw"&&okThrow(e)){net.n++;net.miss=0;throwNow(e.k)}
+  else if(S.turn===1&&e.t==="move"&&okMove(e)){net.n++;net.miss=0;go(e.n2,e.i)}
+  else if(!net.bad){net.bad=1;rebuild()}
+},80);
+function overdue(){                             // the other phone is silent: pass for it, and win after three
+  if(++net.miss>=3){claimEnd(me.uid,"gone");return}
+  const m=net.miss;tell({t:"pass"});net.miss=m;timeUp();
+}
+const claimEnd=(w,why)=>db.ref(`matches/${net.id}/end`).set({w,why}).catch(()=>{});
+function settle(won,why){
+  const m=net,st=prog.match?.id===m.id?prog.match.stake:0;
+  if(prog.match?.id===m.id){score(won);if(won)prog.shells+=2*st;prog.match=null;keep()}
+  m.off?.();net={};
+  if(why==="win")return st;
+  gen++;busy=false;const n=m.name||"ကစားဖော်";
+  info(won?"မင်း နိုင်ပါပြီ!":"မင်း ရှုံးသွားပါပြီ",(why==="done"?"":won?(why==="quit"?`${n} ပွဲက ထွက်သွားတယ်။`:`${n} မတုံ့ပြန်တော့ပါ။`):why==="quit"?"ပွဲက ထွက်လိုက်လို့ ရှုံးပွဲအဖြစ် မှတ်ပြီး။":"ကြာကြာ မတုံ့ပြန်လို့ ရှုံးပွဲအဖြစ် မှတ်ပြီး။")+(st?` ကြွေစေ့ ${won?"+"+mm(st):"-"+mm(st)}`:""),()=>{S=null;show("net")});
+  return st;
+}
+function quit(){
+  const m=net;if(m.id){claimEnd(m.opp,"quit");if(prog.match?.id===m.id){score(false);prog.match=null;keep()}m.off?.()}
+  net={};gen++;busy=false;S=null;show("net");
+}
+const awake=()=>{if(isNet())navigator.wakeLock?.request("screen").catch(()=>{})};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)awake()});
+$("bNet").onclick=async()=>{
+  if(!NETOK)return info("ဖုန်း ၂ လုံး ကစားမယ်","ဒီကစားနည်းက ဝဘ်မှာ တင်ထားတဲ့ ဂိမ်းမှာပဲ ရပါတယ်။");
+  if(!FIREBASE)return info("Server မချိတ်ရသေးပါ","ဒီကစားနည်းအတွက် Firebase ချိတ်ဖို့ လိုပါသေးတယ်။");
+  if(me)return show("net");
+  busyBox("ချိတ်နေတယ်");
+  try{const u=await fire();if(u&&!me)await enter(u);if(me){if(!prog.match)$("dlg").hidden=true;show("net")}else account()}
+  catch(e){info("ချိတ်လို့မရပါ",OFF+why(e))}
+};
+(async()=>{let u=0;try{u=localStorage.getItem(KEY+"u")}catch(e){}if(u&&FIREBASE&&NETOK)try{const x=await fire();if(x&&!me)await enter(x)}catch(e){}})();
+$("bRec").onclick=()=>{const n={w:0,l:0,best:0,...prog.net};dialog(`<h2>မှတ်တမ်း</h2><p>ဖုန်း ၂ လုံးပွဲ</p><div class="big"><div>နိုင်ပွဲ<b>${mm(+n.w)}</b></div><div>ရှုံးပွဲ<b>${mm(+n.l)}</b></div><div>ဆက်တိုက်နိုင်ပွဲ အများဆုံး<b>${mm(+n.best)}</b></div></div>`,[["ပိတ်မယ်",""]])};
+$("bHow").onclick=()=>dialog(RULES,[["နားလည်ပြီ",""]]);
+$("bBack").onclick=()=>isNet()?dialog("<h2>ပွဲက ထွက်မလား?</h2><p>ထွက်ရင် ရှုံးပွဲအဖြစ် မှတ်ပြီး လောင်ကြေးလည်း ဆုံးမယ်။ အချိန်က ဆက်သွားနေတယ်။</p>",[["ဆက်ကစားမယ်","r"],["ကစားနည်း","",()=>$("bHow").onclick()],["ထွက်မယ်","q",()=>quit()]]):dialog("<h2>ပွဲကို ရပ်ထားမလား?</h2><p>နောက်မှ ဆက်ကစားလို့ရတယ်။</p>",[["ဆက်ကစားမယ်","r"],["ကစားနည်း","",()=>$("bHow").onclick()],["ပင်မစာမျက်နှာ","q",()=>{gen++;busy=false;show("home")}]]);
+const snd=()=>{$("bSnd").innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>${pref.snd?'<path d="M16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;$("bSnd").setAttribute("aria-pressed",pref.snd)};
+$("bSnd").onclick=()=>{pref.snd=!pref.snd;try{localStorage.setItem(KEY+"s",+pref.snd)}catch(e){}snd()};
+try{pref.snd=localStorage.getItem(KEY+"s")!=="0"}catch(e){}snd();
+$("cup").onclick=()=>{if(!away())throwNow()};
+$("bd").onclick=e=>{                                   // nearest target wins, so small squares are easy to hit
+  if(busy)return;
+  const r=$("bd").getBoundingClientRect(),x=(e.clientX-r.left)/r.width*196-3,y=(e.clientY-r.top)/r.height*196-3;
+  let b=null,d=15;for(const t of targets){const q=Math.hypot(t.x-x,t.y-y)-(t.n!==undefined?2:0);if(q<d)d=q,b=t}
+  if(!b){if(focus!==null){focus=null;draw()}return}
+  buzz(15);
+  if(b.n!==undefined)go(b.n,b.i);else{focus=focus===b.piece?null:b.piece;note="";draw()}
+};
+document.addEventListener("click",e=>{if(e.target.closest(".btn"))buzz(15)});
+const boot=d=>{if(d?.s)mem=d.s;if(d?.p?.rev>prog.rev)prog=d.p;show("home");if(d?.on){const s=load();s&&play(s)}};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({s:mem,p:prog,on:!$("game").hidden&&!isNet()}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+</script></body></html>
