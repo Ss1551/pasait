@@ -57,7 +57,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section id="home" class="scr">
 <style>
 #home>svg{position:absolute;inset:0;width:100%;height:100%}
-#bMe{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));display:grid;justify-items:center;gap:2px;z-index:1}#bMe .av{width:46px;height:46px}#bMe span{font-size:13px;font-weight:700;line-height:1.5;max-width:92px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 4px #5a1206}#bMe:active .av{box-shadow:0 0 0 4px #fff}
+#bMus{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:46px;height:46px;border-radius:50%;background:#7a1c10aa;border:2px solid #e8b84a;z-index:1;display:grid;place-items:center}#bMus svg{width:25px;height:25px;fill:none;stroke:#ffe9a8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#bMe{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));display:grid;justify-items:center;gap:2px;z-index:1}#bMe .av{width:46px;height:46px}#bMe span{font-size:13px;font-weight:700;line-height:1.5;max-width:92px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 4px #5a1206}#bMe:active .av{box-shadow:0 0 0 4px #fff}
 #menu .t{grid-column:span 4;font-size:15px!important;padding:6px 2px!important}#menu .h{grid-column:span 3;font-size:13px!important;padding:5px 0 3px!important;line-height:1.5;position:relative}#menu .h svg{display:block;width:28px;height:28px;margin:0 auto}#menu .new::after{content:"";position:absolute;top:-5px;right:-3px;width:17px;height:17px;border-radius:50%;background:#ff3b30;border:2px solid #fff}#menu .new svg{animation:sway 1s ease-in-out infinite;transform-origin:50% 90%}
 #menu{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(12,1fr);gap:12px 8px;width:min(90%,390px);margin:auto}
 #menu .btn{width:100%;min-height:50px;padding:6px 8px;font-size:16px}#menu .w{grid-column:1/-1}
@@ -80,6 +80,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <g class="sway"><use href="#dollR" x="6" y="394" width="98" height="118"/></g><g class="sway" style="animation-delay:-1.600s"><use href="#dollG" x="286" y="394" width="98" height="118"/></g>
 </svg>
 <h1>Pa Seit<small>မြန်မာ့ရိုးရာ ကြွေစေ့ပစ်ကစားပွဲ</small></h1>
+<button id="bMus" aria-label="အသံ"></button>
 <button id="bMe" aria-label="ကိုယ်ရေးနဲ့ ပုံ"></button>
 <div id="menu">
 <button class="btn w" id="bGo" hidden>ပွဲဟောင်း ဆက်ကစားမယ်</button>
@@ -207,7 +208,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #box li{padding:8px 0;border-top:1px solid #8a5a2666;font-size:15px}
 .gift{display:flex;justify-content:center;align-items:center;gap:6px;font-size:20px;font-weight:700;color:#ffd662}
 #box .big{display:grid;gap:8px;margin-top:6px}#box .big div{display:flex;justify-content:space-between;align-items:center;background:#2a1008;border-radius:12px;padding:9px 14px}#box .big b{font-size:21px;color:#ffd662}
-.cb{display:grid;justify-items:center;width:100%;padding:4px 0}.cs{display:grid;width:min(230px,64vw)}.cs img{grid-area:1/1;width:100%;height:auto;transition:opacity .25s}.cs img:last-child{opacity:0}.cb:not(.op) .cs{animation:wig 1.6s ease-in-out infinite}@keyframes wig{0%,60%,100%{transform:none}66%,78%{transform:rotate(-3deg)}72%,84%{transform:rotate(3deg)}}.op .cs{animation:pop .45s both}@keyframes pop{0%{transform:scale(.92)}55%{transform:scale(1.1)}100%{transform:none}}.op .cs img:first-child{opacity:0}.op .cs img:last-child{opacity:1}.op .cs{filter:drop-shadow(0 0 16px #ffd34d99)}.ct,.cp{grid-row:2;grid-column:1;min-height:38px;font-weight:700}.ct{color:#ffe9c0;font-size:16px}.cp{visibility:hidden;color:#ffd662;font-size:24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}.cp small{flex-basis:100%;font-size:15px;color:#ffe9c0;font-weight:400}.op .cp{visibility:visible;animation:pop .45s .1s both}.op .ct{visibility:hidden}#bws{display:grid;grid-template-columns:1fr 1fr;gap:8px}#bws button{background:#2a1008;border:2px solid #6b4218;border-radius:14px;padding:8px 6px;display:grid;justify-items:center;align-content:start;gap:3px;font-size:14px;line-height:1.6}#bws img{width:100%;height:88px;object-fit:contain}#bws .on{border-color:#8be36a;background:#40200c}#bws i{font-style:normal}#bws .us{color:#8be36a;visibility:hidden}#bws .on .us{visibility:visible}#bws .lk img{opacity:.55}#bws .lk b{color:#d9b383}#bws span{display:flex;align-items:center;gap:5px;color:#ffd662;font-weight:700}.nb{display:grid;justify-items:center;background:#2a1008;border-radius:16px;padding:10px;margin:8px 0}.nb p{margin:0;font-weight:700;color:#ffd662;font-size:18px}.nb svg{width:200px;height:133px}#pv .av{width:112px;height:112px}#phl{display:grid;place-items:center;position:relative;cursor:pointer}#fpic{position:absolute;inset:0;opacity:0;font-size:0;cursor:pointer}#phl:focus-within{outline:3px solid #fff}#fs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;justify-items:center;margin-top:10px}#fs button{border-radius:50%;width:58px;height:58px}#fs .av{width:58px;height:58px;display:block}#fs .on .av{box-shadow:0 0 0 5px #8be36a}
+.cb{display:grid;justify-items:center;width:100%;padding:4px 0}.cs{display:grid;width:min(230px,64vw)}.cs img{grid-area:1/1;width:100%;height:auto;transition:opacity .25s}.cs img:last-child{opacity:0}.cb:not(.op) .cs{animation:wig 1.6s ease-in-out infinite}@keyframes wig{0%,60%,100%{transform:none}66%,78%{transform:rotate(-3deg)}72%,84%{transform:rotate(3deg)}}.op .cs{animation:cpop .45s both}@keyframes cpop{0%{transform:scale(.92)}55%{transform:scale(1.1)}100%{transform:none}}.op .cs img:first-child{opacity:0}.op .cs img:last-child{opacity:1}.op .cs{filter:drop-shadow(0 0 16px #ffd34d99)}.ct,.cp{grid-row:2;grid-column:1;min-height:38px;font-weight:700}.ct{color:#ffe9c0;font-size:16px}.cp{visibility:hidden;color:#ffd662;font-size:24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}.cp small{flex-basis:100%;font-size:15px;color:#ffe9c0;font-weight:400}.op .cp{visibility:visible;animation:cpop .45s .1s both}.op .ct{visibility:hidden}#tks>div{display:flex;align-items:center;gap:10px;background:#2a1008;border-radius:12px;padding:8px 12px;margin-bottom:7px;text-align:start;font-size:15px;line-height:1.6}#tks p{flex:1;margin:0!important}#tks b{color:#ffd662;white-space:nowrap}#tks .got{opacity:.5}#tks .btn{width:auto;margin:0;min-height:42px;padding:4px 12px;display:flex;align-items:center;gap:4px}.pb{display:block;height:7px;border-radius:4px;background:#6b4218;margin-top:3px;overflow:hidden}.pb i{display:block;height:100%;background:#8be36a}#tops ol{list-style:none;margin:0;padding:0}#tops li{display:flex;align-items:center;gap:10px;padding:7px 10px;text-align:start;border-radius:10px;border:0}#tops li:nth-child(odd){background:#2a1008}#tops li b{min-width:34px;text-align:center;color:#d9b383}#tops .r0,#tops .r1,#tops .r2{color:#3a1405!important;background:#ffd24a;border-radius:9px}#tops .r1{background:#d9d9e0}#tops .r2{background:#d99a5c}#tops span{flex:1;font-weight:600}#tops small{display:block;font-size:13px;color:#d9b383;font-weight:400}#tops em{font-style:normal;font-weight:700;color:#ffd662;display:flex;align-items:center;gap:4px}#tops em svg{width:18px;height:18px}#tops .me{outline:2px solid #8be36a}#rcode{font:700 24px/1.5 ui-monospace,monospace;letter-spacing:1px;background:#1c0a05;border:2px dashed #e8b84a;border-radius:14px;padding:12px 6px;color:#fff3c4;user-select:all;-webkit-user-select:all}.sw2{display:grid;gap:10px;margin:10px 0}.sw2 button{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;border-radius:14px;background:#2a1008;font-size:17px;font-weight:600}.sw2 i{width:54px;height:30px;border-radius:15px;background:#6b4218;position:relative;transition:.2s}.sw2 i::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}.sw2 [aria-checked=true] i{background:#4fae3a}.sw2 [aria-checked=true] i::after{left:27px}#bws{display:grid;grid-template-columns:1fr 1fr;gap:8px}#bws button{background:#2a1008;border:2px solid #6b4218;border-radius:14px;padding:8px 6px;display:grid;justify-items:center;align-content:start;gap:3px;font-size:14px;line-height:1.6}#bws img{width:100%;height:88px;object-fit:contain}#bws .on{border-color:#8be36a;background:#40200c}#bws i{font-style:normal}#bws .us{color:#8be36a;visibility:hidden}#bws .on .us{visibility:visible}#bws .lk img{opacity:.55}#bws .lk b{color:#d9b383}#bws span{display:flex;align-items:center;gap:5px;color:#ffd662;font-weight:700}.nb{display:grid;justify-items:center;background:#2a1008;border-radius:16px;padding:10px;margin:8px 0}.nb p{margin:0;font-weight:700;color:#ffd662;font-size:18px}.nb svg{width:200px;height:133px}#pv .av{width:112px;height:112px}#phl{display:grid;place-items:center;position:relative;cursor:pointer}#fpic{position:absolute;inset:0;opacity:0;font-size:0;cursor:pointer}#phl:focus-within{outline:3px solid #fff}#fs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;justify-items:center;margin-top:10px}#fs button{border-radius:50%;width:58px;height:58px}#fs .av{width:58px;height:58px;display:block}#fs .on .av{box-shadow:0 0 0 5px #8be36a}
 #box h3{margin:10px 0 5px;font-size:15px;color:#d9b383;text-align:start}.sy{display:grid;grid-template-columns:1fr 1fr;gap:7px}.sy button{min-height:46px;border-radius:12px;background:#2a1008;border:1.5px solid #8a5a26;font-weight:600;font-size:15px;line-height:1.5}.sy button:active{background:#fff3c4;color:#7d1a12}.em{grid-template-columns:repeat(4,1fr)}.em button{font-size:26px}
 #days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#days div{background:#2a1008;border:2px solid #6b4218;border-radius:12px;padding:6px 2px;display:grid;justify-items:center;align-content:center;font-size:13px;line-height:1.500}#days div:last-child{grid-column:span 2}#days b{color:#ffd662;font-size:15px}#days .now{border-color:#fff0bd;background:#a3231a}#days .got{opacity:.45}
 #tbl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 12px}
@@ -292,7 +293,7 @@ function think(){
 const mm=n=>String(n).replace(/\B(?=(\d{3})+$)/g,",").replace(/\d/g,d=>"၀၁၂၃၄၅၆၇၈၉"[d]);
 
 /* ---------- screens ---------- */
-const $=i=>document.getElementById(i),KEY="paseit2",pref={snd:true};
+const $=i=>document.getElementById(i),KEY="paseit2",pref={snd:true,mus:true};
 let gen=0,busy=false,focus=null,targets=[],note="",mem=null;
 const later=(f,ms)=>{const g=gen;setTimeout(()=>{if(g===gen)f()},ms)};
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -383,6 +384,68 @@ function rattle(){
       o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.08);
     }
   }catch(e){}
+}
+
+/* ---------- sound: everything is played from notes made here, no audio files ---------- */
+const TUNE=(()=>{
+  // Burmese hnyin-lon scale (steps 1 3 4 5 7), written as scale steps for a pattala; "." holds
+  const deg=[60,64,65,67,71],P=["5 . 7 8 7 5 4 . 5 . 3 4 3 2 0 .","0 1 2 3 . 3 4 5 . 7 5 4 3 . 5 .","8 . 8 9 10 . 9 8 7 . 8 7 6 5 4 .","5 6 7 5 . 4 3 . 2 3 4 3 5 . . .","3 . 3 4 5 5 . 4 3 . 2 1 2 . 3 .","10 9 8 . 9 8 7 . 8 7 6 . 5 4 5 ."];
+  return[1,2,1,4,3,6,3,4,5,2,5,4].flatMap(n=>P[n-1].split(" ")).map(x=>x==="."?0:deg[x%5]+12*(x/5|0));
+})();
+const EIGHTH=.29;
+function strike(c,out,t,hz,v,d,kind){               // one struck note: bamboo bar, small bell, clapper, gong or drum
+  const tone=(f,a,dur,type="sine",to)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(out);o.start(t);o.stop(t+dur+.02)};
+  if(kind==="bell"){tone(2093,v,d);tone(5650,v*.35,d*.5)}
+  else if(kind==="wood"){tone(980,v,.06,"triangle",620);tone(1710,v*.5,.035)}
+  else if(kind==="gong"){tone(hz,v,d);tone(hz*2.02,v*.4,d*.7);tone(hz*2.71,v*.22,d*.45)}
+  else if(kind==="drum")tone(hz*1.7,v,d,"sine",hz);
+  else{tone(hz,v,d);tone(hz*3.93,v*.22,d*.22);tone(hz*9.2,v*.06,.03)}
+}
+const hz=m=>440*2**((m-69)/12);
+function bar(c,out,t,i){                            // what sounds on eighth number i of the tune
+  const n=TUNE[i%TUNE.length],b=i%8;
+  if(n){strike(c,out,t,hz(n),.30,.75);if(b%4===0)strike(c,out,t+.012,hz(n-12),.20,.8)}
+  else if(b%2===0)strike(c,out,t,hz(48),.10,.6);
+  if(b===2)strike(c,out,t,0,.035,.9,"bell");
+  if(b===6)strike(c,out,t,0,.09,.06,"wood");
+  if(b===0||b===3)strike(c,out,t,92,b?.14:.24,.26,"drum");
+  if(i%16===14)strike(c,out,t,98,.22,2.6,"gong");
+}
+const SFX={
+  step:(c,o,t)=>strike(c,o,t,hz(79),.16,.12),
+  eat:(c,o,t)=>{[79,76,72,67].forEach((m,i)=>strike(c,o,t+i*.06,hz(m),.3,.22));strike(c,o,t+.26,80,.5,.3,"drum")},
+  home:(c,o,t)=>[72,76,79,84].forEach((m,i)=>strike(c,o,t+i*.09,hz(m),.28,.7)),
+  out:(c,o,t)=>[67,72].forEach((m,i)=>strike(c,o,t+i*.09,hz(m),.24,.4)),
+  win:(c,o,t)=>{[72,76,77,79,83,84,83,84,88].forEach((m,i)=>{strike(c,o,t+i*.13,hz(m),.3,.8);strike(c,o,t+i*.13,hz(m-12),.16,.8)});strike(c,o,t,98,.4,3,"gong");strike(c,o,t+1.04,98,.4,3,"gong");for(let i=0;i<8;i++)strike(c,o,t+i*.13,100,.25,.16,"drum")},
+  lose:(c,o,t)=>[71,67,65,64,60].forEach((m,i)=>strike(c,o,t+i*.2,hz(m),.22,.9)),
+  chest:(c,o,t)=>{strike(c,o,t,0,.3,.06,"wood");strike(c,o,t+.1,70,.35,.3,"drum");[72,76,79,84,88,91,96].forEach((m,i)=>strike(c,o,t+.18+i*.06,hz(m),.2,.9));strike(c,o,t+.6,0,.07,1.4,"bell")},
+  coin:(c,o,t)=>[84,88].forEach((m,i)=>strike(c,o,t+i*.07,hz(m),.2,.35))
+};
+let bus,mus;
+function audio(){
+  ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=="running")ac.resume();
+  if(!bus){const k=ac.createDynamicsCompressor();k.connect(ac.destination);bus=ac.createGain();bus.gain.value=.7;bus.connect(k);mus=ac.createGain();mus.gain.value=0;mus.connect(k)}
+  return ac;
+}
+const sfx=n=>{if(pref.snd)try{SFX[n](audio(),bus,ac.currentTime+.01)}catch(e){}};
+let mi=0,mt=0,woke=false;
+const talking=()=>!!(voice.track||net.omic);         // music gives way to voices
+setInterval(()=>{
+  if(!woke)return;
+  const on=pref.mus&&!document.hidden&&!talking();
+  if(!on&&!bus)return;
+  try{
+    audio();mus.gain.setTargetAtTime(on?($("game").hidden?.34:.17):0,ac.currentTime,.25);
+    if(!on||ac.state!=="running"){mt=0;return}
+    if(mt<ac.currentTime){mt=ac.currentTime+.12;mi=Math.floor(mi/16)*16}
+    while(mt<ac.currentTime+1.3){bar(ac,mus,mt,mi);mi=(mi+1)%TUNE.length;mt+=EIGHTH}
+  }catch(e){}
+},300);
+document.addEventListener("pointerdown",()=>{woke=true;if(pref.mus||pref.snd)try{audio()}catch(e){}},{passive:true});
+function soundBox(){
+  dialog(`<h2>အသံ</h2><div class="sw2"><button data-k="mus" role="switch">တေးသွား<i></i></button><button data-k="snd" role="switch">ဂိမ်းအသံ<i></i></button></div><p class="tip">စကားပြောနေချိန်မှာ တေးသွား ခဏရပ်ထားမယ်။</p>`,[["ပိတ်မယ်","r"]]);
+  const p=()=>$("box").querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-checked",pref[b.dataset.k]));p();
+  $("box").querySelector(".sw2").onclick=e=>{const k=e.target.closest("[data-k]")?.dataset.k;if(!k)return;pref[k]=!pref[k];try{localStorage.setItem(KEY+k[0],+pref[k])}catch(x){}p();snd();if(k==="snd")sfx("coin")};
 }
 
 /* board that never changes */
@@ -485,7 +548,7 @@ function throwNow(given){
   drawShells(true);draw();rattle();buzz([0,380,30,40,30,60,20]);
   later(()=>{
     const was=[...S.pos[S.turn]];
-    applyThrow(k);busy=false;
+    const mineT=S.turn===0;applyThrow(k);busy=false;{const o=S.pos[mineT?0:1].filter((x,i)=>x!==was[i]).length;if(o)sfx("out");if(mineT){count("t"+k);count("out",o)}}
     note=NAME[k]+(S.pos[S.turn].some((p,i)=>p!==was[i])?" – အရုပ်တစ်ကောင် တက်ပြီ":"")+(S.phase==="throw"?" – ထပ်ပစ်ပါ":"");
     if(S.phase==="move"&&anyMove()){draw();later(()=>{note="";draw()},1100)}
     step();
@@ -495,11 +558,11 @@ function go(n,i){
   const t=S.turn,from=S.pos[t][i],to=dest(i,S.pool[n]);if(to===null||busy)return;
   if(isNet()&&t===0)tell({t:"move",n2:n,i});
   busy=true;note="";focus=null;
-  const enemy=[...S.pos[1-t]],hit=applyMove(n,i),end=S.phase;
+  const enemy=[...S.pos[1-t]],hit=applyMove(n,i),end=S.phase;if(t===0){count("eat",hit.length);if(to===HOME)count("home")}
   const cnt=to-from,ms=calm?1:Math.min(1100,Math.max(260,cnt*85)),t0=performance.now(),g=gen;
   const later2=()=>{
     if(!hit.length)return done();
-    buzz(120);note="ရန်သူကို စားလိုက်ပြီ";
+    buzz(120);sfx("eat");note="ရန်သူကို စားလိုက်ပြီ";
     const h2=hit.map(j=>[1-t,j]);draw(h2);
     const a=mid(1-t,enemy[hit[0]]),q0=performance.now();
     (function f(now){if(g!==gen)return;const q=Math.min(1,(now-q0)/(calm?1:520));
@@ -514,6 +577,8 @@ function go(n,i){
     if(g!==gen)return;
     const q=Math.min(1,Math.max(0,(now-t0)/ms))*cnt,k=Math.min(cnt-1,q|0),r=q-k,a=mid(t,from+k),b=mid(t,from+k+1);
     $("fly").innerHTML=still+doll(a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r+2-Math.sin(r*3.14)*4,t,14.5);
+    if(k!==f.k){f.k=k;sfx("step")}
+    if(q>=cnt&&to===HOME&&!hit.length)sfx("home");
     q<cnt?frame(f):later2();
   })(t0);
 }
@@ -541,7 +606,7 @@ function dialog(html,acts){
   $("dlg").hidden=false;$("box").scrollTop=0;
 }
 function win(){
-  busy=false;draw();buzz([80,60,80,60,200]);
+  busy=false;draw();buzz([80,60,80,60,200]);sfx(S.turn&&S.mode!=="two"?"lose":"win");count("play");if(!S.turn)count("win");
   const w=S.turn,mode=S.mode,isN=mode==="net";let g=null,rank=false;
   let st=0;const foe=net.opp;if(mode==="net"){const f=net;S.opp=f.name;S.opic=f.pic;claimEnd(w?f.opp:me.uid,"win");S.foe=f.opp;rank=!!f.rank;({st,g}=settle(w===0,"win"))}
   let more="";
@@ -626,8 +691,8 @@ async function nameKey(n){
 const WHY={"auth/email-already-in-use":"ဒီအမည်ကို သူများ ယူထားပြီ။ တခြားအမည် ပေးပါ။","auth/weak-password":"စကားဝှက်ကို အနည်းဆုံး ၆ လုံး ပေးပါ။","auth/too-many-requests":"ခဏစောင့်ပြီးမှ ပြန်ကြိုးစားပါ။","auth/network-request-failed":OFF,"auth/operation-not-allowed":"Server မှာ အကောင့်ဖွင့်ခွင့် မဖွင့်ရသေးပါ။"};
 function account(mode="new",err="",name=""){
   const up=mode==="new";
-  dialog(`<h2>${up?"အကောင့် ဖွင့်မယ်":"အကောင့် ဝင်မယ်"}</h2><p>${up?`အွန်လိုင်းပွဲ ကစားဖို့ ကိုယ်ပိုင်အကောင့် လိုပါတယ်။ ဖွင့်တာနဲ့ ကြွေစေ့ ${mm(GIFT)} ရမယ်။`:"အမည်နဲ့ စကားဝှက် ရိုက်ပါ။"}</p><p id="err" role="alert">${err}</p><input id="un" class="in" maxlength="16" autocomplete="username" placeholder="အမည်" aria-label="အမည်"><input id="pw" class="in" type="password" autocomplete="${up?"new":"current"}-password" placeholder="စကားဝှက် (၆ လုံးနဲ့ အထက်)" aria-label="စကားဝှက်">${up?'<p class="tip">စကားဝှက် မေ့ရင် ပြန်ယူလို့မရပါ။ မှတ်ထားပါ။</p>':""}<button class="btn r" id="ok">${up?"ဖွင့်မယ်":"ဝင်မယ်"}</button><button class="btn" id="sw">${up?"အကောင့် ရှိပြီးသား":"အကောင့်သစ် ဖွင့်မယ်"}</button>`,[["နောက်သို့","q"]]);
-  $("un").value=name;$("sw").onclick=()=>account(up?"old":"new","",$("un").value);
+  dialog(`<h2>${up?"အကောင့် ဖွင့်မယ်":"အကောင့် ဝင်မယ်"}</h2><p>${up?`အွန်လိုင်းပွဲ ကစားဖို့ ကိုယ်ပိုင်အကောင့် လိုပါတယ်။ ဖွင့်တာနဲ့ ကြွေစေ့ ${mm(GIFT)} ရမယ်။`:"အမည်နဲ့ စကားဝှက် ရိုက်ပါ။"}</p><p id="err" role="alert">${err}</p><input id="un" class="in" maxlength="16" autocomplete="username" placeholder="အမည်" aria-label="အမည်"><input id="pw" class="in" type="password" autocomplete="${up?"new":"current"}-password" placeholder="စကားဝှက် (၆ လုံးနဲ့ အထက်)" aria-label="စကားဝှက်">${up?'<p class="tip">အကောင့်ဖွင့်ပြီးရင် ပြန်ယူဖို့ ကုဒ်တစ်ခု ပေးမယ်။</p>':""}<button class="btn r" id="ok">${up?"ဖွင့်မယ်":"ဝင်မယ်"}</button><button class="btn" id="sw">${up?"အကောင့် ရှိပြီးသား":"အကောင့်သစ် ဖွင့်မယ်"}</button>${up?"":'<button class="btn q" id="fg">စကားဝှက် မေ့နေတယ်</button>'}`,[["နောက်သို့","q"]]);
+  $("un").value=name;if($("fg"))$("fg").onclick=()=>forgot($("un").value);$("sw").onclick=()=>account(up?"old":"new","",$("un").value);
   $("ok").onclick=async()=>{
     const n=safe($("un").value),pw=$("pw").value;
     if(n.length<2)return $("err").textContent="အမည်ကို မြန်မာ၊ အင်္ဂလိပ်စာလုံး၊ ဂဏန်းနဲ့ အနည်းဆုံး ၂ လုံး ပေးပါ။";
@@ -640,7 +705,8 @@ function account(mode="new",err="",name=""){
         await db.ref("names/"+k).set(u.uid);await db.ref("users/"+u.uid).set({name:n,lvl:1});
         await enter(u,true);
       }else await enter((await auth.signInWithEmailAndPassword(mail,pw)).user);
-      $("dlg").hidden=true;show(goal);
+      const code=await giveCode(k,pw,!up);
+      if(prog.match)return;$("dlg").hidden=true;show(goal);if(code)codeBox(code);
     }catch(e){account(mode,WHY[e.code]||(/wrong-password|user-not-found|invalid/.test(e.code)?"အမည် ဒါမှမဟုတ် စကားဝှက် မှားနေတယ်။":OFF+why(e)),n)}
   };
 }
@@ -651,7 +717,7 @@ async function enter(u,isNew){
   const ref=db.ref("prog/"+me.uid),d=(await ref.get()).val(),mineLocal=prog.uid===me.uid;
   if(d&&(!mineLocal||d.rev>=prog.rev))prog=renew({...EMPTY,season:0,...d});else if(prog.uid&&!mineLocal)prog={...EMPTY};
   prog.uid=me.uid;if(isNew)prog.shells+=GIFT;
-  store={set:v=>ref.set(JSON.parse(JSON.stringify(v)))};keep();
+  store={set:v=>ref.set(JSON.parse(JSON.stringify(v))).catch(async e=>{if(!/denied/i.test((e.code||"")+(e.message||""))||me?.uid!==v.uid)throw e;const d=(await ref.get()).val();if(d&&me?.uid===v.uid){prog=renew({...EMPTY,season:0,...d});local()}})};keep();
   try{localStorage.setItem(KEY+"u","1")}catch(e){}
   db.ref("users/"+me.uid+"/lvl").set(level());shareSkin();shareBowl();sharePic();drawMe();
   const on=(path,f)=>{const r=db.ref(path),h=r.on("value",f,()=>{});offs.push(()=>r.off("value",h))};
@@ -673,10 +739,10 @@ async function enter(u,isNew){
   });
   on("freq/"+me.uid,s=>{asks={};each(s,(k,v)=>asks[k]=safe(v));drawNet()});
   on("inv/"+me.uid,s=>{calls={};each(s,(k,v)=>{if(v&&!v.re&&srv()-v.at<65000)calls[k]=v});if(ringing&&!calls[ringing]){ringing=null;info("ခေါ်တာကို ရုပ်သိမ်းသွားပြီ","")}});
-  if(prog.match)resume();
+  if(prog.match)resume();toBoard();
 }
 function leave(){
-  offs.forEach(f=>f());offs=[];for(const k in friends)friends[k].off?.();friends={};asks={};calls={};
+  clearTimeout(soon);  offs.forEach(f=>f());offs=[];for(const k in friends)friends[k].off?.();friends={};asks={};calls={};
   db.ref("status/"+me.uid).remove();me=null;store=null;prog={...EMPTY};local();
   try{localStorage.removeItem(KEY+"u")}catch(e){}auth.signOut();show("home");
 }
@@ -853,9 +919,10 @@ const claimEnd=(w,why)=>db.ref(`matches/${net.id}/end`).set({w,why}).catch(()=>{
 const starText=g=>!g?"":g.lost!==undefined?(g.down?`ကြယ် ၁ ပွင့် လျော့ပြီး အဆင့် ${mm(level())} ကို ပြန်ကျသွားတယ်။`:g.lost?"ကြယ် ၁ ပွင့် လျော့သွားတယ်။":""):(g.prize?`ကြွေစေ့ +${mm(g.prize)} ရပြီ။ `:"")+(g.up?`အဆင့် ${mm(g.up)} အောင်ပါပြီ။${g.sh?` ကြွေစေ့ +${mm(g.sh)}`:""}`:"ကြယ် ၁ ပွင့် ရပြီ။");
 function settle(won,why){                        // pays out once; only level matches move stars and records
   const m=net,mine=prog.match?.id===m.id,st=mine?prog.match.stake:0;let g=null;
-  if(mine){if(won)prog.shells+=2*st;prog.match=null;if(m.rank)g=record(won);else keep()}
+  if(mine){if(won)prog.shells+=2*st;prog.match=null;if(m.rank){g=record(won);toBoard(m.id,won)}else keep()}
   m.off?.();net={};
   if(why==="win")return{st,g};
+  sfx(won?"win":"lose");if(won){count("play");count("win")}
   gen++;busy=false;const n=m.name||"ကစားဖော်";
   info(won?"မင်း နိုင်ပါပြီ!":"မင်း ရှုံးသွားပါပြီ",(why==="done"?"":won?(why==="quit"?`${n} ပွဲက ထွက်သွားတယ်။ `:`${n} မတုံ့ပြန်တော့ပါ။ `):why==="quit"?"ပွဲက ထွက်လိုက်လို့ ရှုံးတယ်။ ":"ကြာကြာ မတုံ့ပြန်လို့ ရှုံးတယ်။ ")+starText(g)+(st?` ကြွေစေ့ ${won?"+"+mm(st):"-"+mm(st)}`:""),()=>{S=null;show(m.rank?"lv":"net")});
   if(g?.bowl)$("box").querySelector(":scope>.btn").insertAdjacentHTML("beforebegin",wonBowl(g.bowl));
@@ -864,7 +931,7 @@ function settle(won,why){                        // pays out once; only level ma
 }
 function quit(){
   const m=net;let g=null;
-  if(m.id){claimEnd(m.opp,"quit");if(prog.match?.id===m.id){prog.match=null;if(m.rank)g=record(false);else keep()}m.off?.()}
+  if(m.id){claimEnd(m.opp,"quit");if(prog.match?.id===m.id){prog.match=null;if(m.rank){g=record(false);toBoard(m.id,false)}else keep()}m.off?.()}
   net={};gen++;busy=false;S=null;show(m.rank?"lv":"net");if(g?.lost)info("ပွဲက ထွက်လိုက်ပြီ",starText(g));
 }
 const awake=()=>{if(isNet())navigator.wakeLock?.request("screen").catch(()=>{})};
@@ -978,7 +1045,7 @@ const CHEST=[
 const chestOf=L=>Math.min(3,Math.max(1,L/10|0));
 /* a won chest waits closed and opens when it is pressed; the cowries are already in the account */
 const prizeBox=(i,n,after="")=>`<button class="cb" data-chest aria-label="ဆုသေတ္တာ ဖွင့်မယ်"><span class="cs"><img src="${CHEST[i][0]}" alt=""><img src="${CHEST[i][1]}" alt=""></span><span class="ct">သေတ္တာကို နှိပ်ဖွင့်ပါ</span><span class="cp">${shellNum("+"+n)}${after}</span></button>`;
-$("box").addEventListener("click",e=>{const b=e.target.closest("[data-chest]");if(!b||b.classList.contains("op"))return;b.classList.add("op");b.setAttribute("aria-label","ဆုသေတ္တာ ပွင့်ပြီ");buzz([40,40,40,40,160])});
+$("box").addEventListener("click",e=>{const b=e.target.closest("[data-chest]");if(!b||b.classList.contains("op"))return;b.classList.add("op");b.setAttribute("aria-label","ဆုသေတ္တာ ပွင့်ပြီ");buzz([40,40,40,40,160]);sfx("chest")});
 $("bGift").querySelector("img").src=CHEST[0][0];
 /* ---------- bowls: never sold, only won by the number of level matches won ---------- */
 const BOWLS=[
@@ -1030,7 +1097,7 @@ function drawPot(){
 function profile(){
   let p=picOf(prog.pic),bw=myBowl();
   dialog(`<h2>${me?me.name:"ကိုယ်ရေး"}</h2><div id="pv"></div><p id="err" role="alert"></p><label class="btn r" id="phl">ဓာတ်ပုံ ရွေးမယ်<input id="fpic" type="file" accept="image/*"></label><p class="tip">ပုံတစ်ပုံကို နှိပ်ပြီးလည်း ရွေးလို့ရတယ်။ ဓာတ်ပုံကို ကစားဖက်တိုင်း မြင်ရမယ်။</p><div id="fs">${FACES.map(f=>`<button data-p="${f}" aria-label="ပုံ">${face(f)}</button>`).join("")}</div><h3>ခွက် – နိုင်ပွဲ ${mm(wins())} ပွဲ</h3><p class="tip">အဆင့်တက်ပွဲ နိုင်ရင် ခွက်အသစ်တွေ ရမယ်။ ရပြီးသားခွက်ကို နှိပ်ရင် သုံးလို့ရတယ်။</p><div id="bws">${BOWLS.map(b=>`<button data-w="${b.id}" class="${hasBowl(b.id)?"":"lk"}"><img src="${BPICS[b.id]}" alt=""><b>${b.n}</b>${hasBowl(b.id)?"<span class=us>သုံးနေတယ်</span>":`<span><svg viewBox="0 0 20 22" width="13" height="15" aria-hidden="true"><path d="M5 10V7a5 5 0 0110 0v3" fill="none" stroke="currentColor" stroke-width="2.500"/><rect x="2" y="9.500" width="16" height="11" rx="2.500" fill="currentColor"/></svg><i>နိုင်ပွဲ ${mm(b.w)}</i></span>`}</button>`).join("")}</div>`,
-    [["သိမ်းမယ်","",()=>{prog.pic=p==="guest"?null:p;keep();sharePic();drawMe()}],["မပြောင်းတော့ဘူး","q"]]);
+    [["သိမ်းမယ်","",()=>{prog.pic=p==="guest"?null:p;keep();sharePic();drawMe()}],...(me?[["စကားဝှက်နဲ့ ကုဒ်","q",()=>security()]]:[]),["မပြောင်းတော့ဘူး","q"]]);
   const paint=()=>{$("pv").innerHTML=face(p);[...$("fs").children].forEach(b=>b.classList.toggle("on",b.dataset.p===p));[...$("bws").children].forEach(b=>b.classList.toggle("on",b.dataset.w===bw))};paint();
 
   $("bws").onclick=e=>{const b=e.target.closest("button");if(!b)return;const x=BOWLS.find(o=>o.id===b.dataset.w);if(hasBowl(x.id)){bw=x.id;useBowl(bw);drawHomeBowl();buzz(30);paint()}else b.querySelector("i").textContent=`နောက် ${mm(x.w-wins())} ပွဲ လိုသေးတယ်`};
@@ -1131,21 +1198,130 @@ function gift(){
   const d=prog.day||{},today=day(now),run=d.last===today||d.last===day(y);
   return{today,ready:!(d.last>=today),n:d.last>=today?d.n:run?d.n%7+1:1};
 }
-const badge=()=>$("bGift").classList.toggle("new",gift().ready);
+/* ---------- daily tasks: three a day, the same for everyone ---------- */
+const TASKS=[
+  [["play",2,"ပွဲ ၂ ပွဲ ပြီးအောင် ကစားပါ"],["win",1,"တစ်ပွဲ နိုင်ပါ"],["play",3,"ပွဲ ၃ ပွဲ ပြီးအောင် ကစားပါ"],["win",2,"၂ ပွဲ နိုင်ပါ"]],
+  [["eat",3,"ရန်သူ့အရုပ် ၃ ကောင် စားပါ"],["home",4,"အရုပ် ၄ ကောင် အိမ်ပို့ပါ"],["eat",5,"ရန်သူ့အရုပ် ၅ ကောင် စားပါ"],["out",6,"အရုပ် ၆ ကောင် တက်အောင် လုပ်ပါ"],["home",3,"အရုပ် ၃ ကောင် အိမ်ပို့ပါ"]],
+  [["t5",6,"အစိတ်ကေ ၆ ကြိမ် ပစ်ပါ"],["t1",5,"တစ်ဆယ် ၅ ကြိမ် ပစ်ပါ"],["t2",8,"ပါချေ ၈ ကြိမ် ပစ်ပါ"],["t6",2,"ဘာရာ ၂ ကြိမ် ပစ်ပါ"],["t0",1,"တစ်ခြောက် ၁ ကြိမ် ပစ်ပါ"]]
+],TPAY=100;
+function tasks(){                                   // today's list and how far along it is
+  const d=day(srv()),n=Math.round(Date.parse(d+"T00:00:00Z")/864e5);
+  if(prog.task?.d!==d)prog.task={d,c:[0,0,0],g:[0,0,0]};
+  return TASKS.map((l,i)=>{const[k,max,t]=l[n%l.length];return{k,max,t,c:Math.min(max,prog.task.c[i]||0),got:!!prog.task.g[i]}});
+}
+let soon;
+const keepSoon=()=>{local();clearTimeout(soon);soon=setTimeout(keep,12000)};
+function count(k,n=1){
+  if(n<1||S&&S.mode==="two")return;
+  let hit=false;tasks().forEach((t,i)=>{if(t.k===k&&t.c<t.max){prog.task.c[i]=Math.min(t.max,t.c+n);hit=true}});
+  if(hit)keepSoon();
+}
+const taskReady=()=>tasks().some(t=>t.c>=t.max&&!t.got);
+const taskHtml=()=>`<h3>ဒီနေ့ တာဝန်</h3><div id="tks">${tasks().map((t,i)=>`<div class="${t.got?"got":""}"><p>${t.t}<span class="pb"><i style="width:${t.c/t.max*100}%"></i></span></p>${t.got?"<b>ရပြီး</b>":t.c>=t.max?`<button class="btn r s" data-t="${i}">${shellNum(TPAY)}</button>`:`<b>${mm(t.c)}/${mm(t.max)}</b>`}</div>`).join("")}</div>`;
+$("box").addEventListener("click",e=>{
+  const b=e.target.closest("[data-t]");if(!b)return;const i=+b.dataset.t,t=tasks()[i];
+  if(!t||t.got||t.c<t.max)return;
+  prog.task.g[i]=1;prog.shells+=TPAY;keep();sfx("coin");buzz(60);badge();
+  $("tks").children[i].className="got";b.outerHTML="<b>ရပြီး</b>";
+});
+
+/* ---------- top players: a star counts here only with a match the server has seen won ---------- */
+async function toBoard(id,won){
+  if(!me)return;
+  try{
+    const r=db.ref("board/"+me.uid);let c=(await r.get()).val();
+    if(!c){c={n:me.name,s:Math.min(20,prog.stars),t:0};await r.set(c);return}
+    if(prog.stars<c.s||c.n!==me.name){c={...c,n:me.name,s:Math.min(c.s,prog.stars)};await r.set(c)}
+    if(!won||!id||prog.stars<=c.s)return;
+    const uid=me.uid,m=db.ref("matches/"+id);
+    for(let i=0;i<10&&me?.uid===uid;i++){
+      const v=(await m.get()).val();if(!v)return;
+      if(v.end)return v.end.w===uid&&await r.set({n:me.name,s:c.s+1,t:v.at,m:id});
+      m.child("end").set({w:uid,why:"win"}).catch(()=>{});await new Promise(k=>setTimeout(k,8000));
+    }
+  }catch(e){}
+}
+function topList(){
+  if(!NETOK)return info("ထိပ်တန်း ကစားသူများ","ဝဘ်မှာ တင်ထားတဲ့ ဂိမ်းမှာပဲ ကြည့်လို့ရပါတယ်။");
+  if(!me){goal="home";return online("home",topList)}
+  dialog(`<h2>ထိပ်တန်း ကစားသူများ</h2><div id="tops"><p>ခဏစောင့်ပါ</p></div>`,[["ပိတ်မယ်","r"]]);
+  db.ref("board").orderByChild("s").limitToLast(50).get().then(s=>{
+    const l=[];each(s,(k,v)=>l.push({k,n:safe(v.n),s:Math.max(0,Math.min(300,+v.s||0))}));l.sort((a,b)=>b.s-a.s);
+    const row=(x,i)=>`<li class="${x.k===me.uid?"me":""}"><b class="r${i}">${i<0?"–":mm(i+1)}</b><span>${x.n}<small>အဆင့် ${mm(Math.min(MAXL,(x.s/10|0)+1))}</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z" fill="#ffd24a"/></svg>${mm(x.s)}</em></li>`;
+    if($("tops"))$("tops").innerHTML=l.length?`<ol>${l.map(row).join("")}${l.some(x=>x.k===me.uid)?"":row({k:me.uid,n:me.name,s:prog.stars},-1)}</ol>`:"<p>ကစားသူ မရှိသေးပါ။</p>";
+  }).catch(()=>{if($("tops"))$("tops").innerHTML="<p>စာရင်းကို ဖွင့်လို့မရသေးပါ။ ခဏနေမှ ပြန်ကြည့်ပါ။</p>"});
+}
+
+/* ---------- forgotten password: a recovery code only the player has ----------
+   The password is locked with the code on this phone (AES-GCM) and only the locked copy is stored. */
+const ABC="23456789ABCDEFGHJKLMNPQRSTUVWXYZ",b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const newCode=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>ABC[x&31]).join("");
+const tidy=c=>String(c).toUpperCase().replace(/[^0-9A-Z]/g,"").replace(/O/g,"0").replace(/I|1/g,"L");
+const lockKey=async(code,salt)=>crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:200000,hash:"SHA-256"},await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+async function lockUp(k,pw,code){
+  const s=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12));
+  const c=await crypto.subtle.encrypt({name:"AES-GCM",iv:i},await lockKey(code,s),new TextEncoder().encode(pw));
+  await db.ref("rec/"+k).set({s:b64(s),i:b64(i),c:b64(c)});
+}
+async function unlock(k,code){
+  const r=(await db.ref("rec/"+k).get()).val();if(!r)throw Error("norec");
+  try{return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(r.i)},await lockKey(code,un64(r.s)),un64(r.c)))}catch(e){throw Error("badcode")}
+}
+const show4=c=>c.replace(/(.{4})(?=.)/g,"$1-");
+function codeBox(code,h="အကောင့်ပြန်ယူဖို့ ကုဒ်"){
+  dialog(`<h2>${h}</h2><p>စကားဝှက် မေ့ရင် ဒီကုဒ်နဲ့ အကောင့်ကို ပြန်ယူလို့ရမယ်။</p><div id="rcode">${show4(code)}</div><p class="tip">အခုပဲ ရေးမှတ်ပါ ဒါမှမဟုတ် screenshot ရိုက်ထားပါ။ နောက်မှ ပြန်ကြည့်လို့မရပါ။ ဘယ်သူ့ကိုမှ မပြပါနဲ့။</p><button class="btn" id="cp">ကူးယူမယ်</button>`,[["မှတ်ပြီးပြီ","r"]]);
+  $("cp").onclick=()=>{const ok=()=>$("cp").textContent="ကူးပြီးပြီ";navigator.clipboard?.writeText(show4(code)).then(ok,()=>{getSelection().selectAllChildren($("rcode"));$("cp").textContent="စာလုံးကို ဖိပြီး ကူးပါ"})};
+}
+async function giveCode(k,pw,only){                 // after signing in with a password; "only" = just when there is none yet
+  try{if(only&&(await db.ref("rec/"+k).get()).exists())return;const c=newCode();await lockUp(k,pw,c);return c}catch(e){}
+}
+const pwField=(id,t,a)=>`<input id="${id}" class="in" type="password" autocomplete="${a}" placeholder="${t}" aria-label="${t}">`;
+const badPw=e=>WHY[e.code]||(/wrong-password|user-not-found|invalid/.test(e.code||"")?"အခုသုံးနေတဲ့ စကားဝှက် မှားနေတယ်။":OFF+why(e));
+function security(err="",tab=0){
+  dialog(`<h2>${tab?"ကုဒ်အသစ် ယူမယ်":"စကားဝှက် ပြောင်းမယ်"}</h2><p>${tab?"ကုဒ်အသစ် ယူရင် ကုဒ်ဟောင်းက သုံးလို့မရတော့ပါ။":"စကားဝှက် ပြောင်းရင် ကုဒ်အသစ်လည်း ရမယ်။"}</p><p id="err" role="alert">${err}</p>${pwField("p0","အခုသုံးနေတဲ့ စကားဝှက်","current-password")}${tab?"":pwField("p1","စကားဝှက်အသစ် (၆ လုံးနဲ့ အထက်)","new-password")}<button class="btn r" id="ok">${tab?"ကုဒ်အသစ် ယူမယ်":"ပြောင်းမယ်"}</button><button class="btn" id="sw">${tab?"စကားဝှက် ပြောင်းမယ်":"ကုဒ်အသစ်ပဲ ယူမယ်"}</button>`,[["နောက်သို့","q"]]);
+  $("sw").onclick=()=>security("",tab?0:1);
+  $("ok").onclick=async()=>{
+    const a=$("p0").value,b=tab?a:$("p1").value;if(b.length<6)return $("err").textContent=WHY["auth/weak-password"];
+    busyBox("ခဏစောင့်ပါ");
+    try{
+      const k=await nameKey(me.name),u=(await auth.signInWithEmailAndPassword(k+"@paseit.example",a)).user;
+      if(!tab)await u.updatePassword(b);
+      const c=await giveCode(k,b);
+      if(c)codeBox(c,tab?"ကုဒ်အသစ်":"စကားဝှက် ပြောင်းပြီးပါပြီ");
+      else info(tab?"ကုဒ် ယူလို့မရသေးပါ":"စကားဝှက် ပြောင်းပြီးပါပြီ",tab?OFF:"ကုဒ်အသစ်ကိုတော့ ယူလို့မရသေးပါ။ ခဏနေမှ ကုဒ်အသစ် ထပ်ယူပါ။");
+    }catch(e){security(badPw(e),tab)}
+  };
+}
+function forgot(name="",err=""){
+  dialog(`<h2>စကားဝှက် မေ့နေတယ်</h2><p>အကောင့်ဖွင့်တုန်းက ရထားတဲ့ ကုဒ် ၁၂ လုံးကို ရိုက်ပါ။</p><p id="err" role="alert">${err}</p><input id="un" class="in" maxlength="16" autocomplete="username" placeholder="အမည်" aria-label="အမည်"><input id="rc" class="in" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="ကုဒ် ၁၂ လုံး" aria-label="ကုဒ်">${pwField("p1","စကားဝှက်အသစ် (၆ လုံးနဲ့ အထက်)","new-password")}<button class="btn r" id="ok">အကောင့် ပြန်ယူမယ်</button>`,[["နောက်သို့","q",()=>account("old","",name)]]);
+  $("un").value=name;
+  $("ok").onclick=async()=>{
+    const n=safe($("un").value),c=tidy($("rc").value),b=$("p1").value;
+    if(n.length<2||c.length!==12)return $("err").textContent="အမည်နဲ့ ကုဒ် ၁၂ လုံးကို ပြန်စစ်ပါ။";
+    if(b.length<6)return $("err").textContent=WHY["auth/weak-password"];
+    busyBox("ခဏစောင့်ပါ");
+    try{
+      await fire();const k=await nameKey(n),old=await unlock(k,c),u=(await auth.signInWithEmailAndPassword(k+"@paseit.example",old)).user;
+      await u.updatePassword(b);await lockUp(k,b,c).catch(()=>{});
+      await enter(u);if(!prog.match)info("အကောင့် ပြန်ရပါပြီ","စကားဝှက်အသစ်နဲ့ ဝင်လို့ရပြီ။ အရင်ကုဒ်ကိုပဲ ဆက်သိမ်းထားပါ။",()=>show(goal));
+    }catch(e){forgot(n,/norec|badcode|invalid|wrong|not-found/.test((e.message||"")+(e.code||""))?"အမည် ဒါမှမဟုတ် ကုဒ် မှားနေတယ်။":WHY[e.code]||OFF+why(e))}
+  };
+}
+const badge=()=>$("bGift").classList.toggle("new",gift().ready||taskReady());
 $("bGift").onclick=()=>{
   const g=gift(),box=()=>GIFTS.map((v,i)=>{const got=i+1<g.n||(!g.ready&&i+1===g.n);return`<div class="${got?"got":i+1===g.n?"now":""}"><span>${mm(i+1)} ရက်</span>${i===6?`<img src="${CHEST[0][0]}" width="60" height="55" alt="">`:`<svg viewBox="0 0 60 44" width="36" height="26"><use href="#shUp"/></svg>`}<b>${got?"ရပြီး":mm(v)}</b></div>`}).join("");
-  dialog(`<h2>နေ့စဉ်လက်ဆောင်</h2><p>${g.ready?"နေ့တိုင်းလာယူရင် ပိုရမယ်။ တစ်ရက်ပျက်ရင် ၁ ရက်က ပြန်စမယ်။":"ဒီနေ့ ယူပြီးပြီ။ မနက်ဖြန် ပြန်လာပါ။"}</p><div id="days">${box()}</div>`,g.ready?[[`${mm(GIFTS[g.n-1])} ယူမယ်`,"r",()=>{
+  dialog(`<h2>နေ့စဉ်လက်ဆောင်</h2><p>${g.ready?"နေ့တိုင်းလာယူရင် ပိုရမယ်။ တစ်ရက်ပျက်ရင် ၁ ရက်က ပြန်စမယ်။":"ဒီနေ့ ယူပြီးပြီ။ မနက်ဖြန် ပြန်လာပါ။"}</p><div id="days">${box()}</div>${taskHtml()}`,g.ready?[[`${mm(GIFTS[g.n-1])} ယူမယ်`,"r",()=>{
     const h=gift();if(!h.ready)return;
     prog.day={n:h.n,last:h.today};prog.shells+=GIFTS[h.n-1];keep();badge();buzz([60,50,120]);
     dialog(`<h2>လက်ဆောင် ရပါပြီ!</h2>${prizeBox(0,GIFTS[h.n-1],`<small>စုစုပေါင်း ${mm(prog.shells)}</small>`)}`,[["ကောင်းပြီ","r"]]);
   }],["နောက်မှ","q"]]:[["ပိတ်မယ်","q"]]);
 };
-$("bRec").onclick=()=>{const n={w:0,l:0,best:0,...prog.rec};dialog(`<h2>မှတ်တမ်း</h2><p>အဆင့်တက်ပွဲ</p><div class="big"><div>နိုင်ပွဲ<b>${mm(+n.w)}</b></div><div>ရှုံးပွဲ<b>${mm(+n.l)}</b></div><div>ဆက်တိုက်နိုင်ပွဲ အများဆုံး<b>${mm(+n.best)}</b></div></div>`,[["ပိတ်မယ်",""]])};
+$("bRec").onclick=()=>{const n={w:0,l:0,best:0,...prog.rec};dialog(`<h2>မှတ်တမ်း</h2><p>အဆင့်တက်ပွဲ</p><div class="big"><div>နိုင်ပွဲ<b>${mm(+n.w)}</b></div><div>ရှုံးပွဲ<b>${mm(+n.l)}</b></div><div>ဆက်တိုက်နိုင်ပွဲ အများဆုံး<b>${mm(+n.best)}</b></div></div>`,[["ထိပ်တန်း ကစားသူများ","r",topList],["ပိတ်မယ်","q"]])};
 $("bHow").onclick=()=>dialog(RULES,[["နားလည်ပြီ",""]]);
 $("bBack").onclick=()=>isNet()?dialog("<h2>ပွဲက ထွက်မလား?</h2><p>"+(net.rank?"ထွက်ရင် ရှုံးပွဲဖြစ်ပြီး ကြယ် ၁ ပွင့် လျော့မယ်။":"ထွက်ရင် ရှုံးပြီး လောင်ကြေး ဆုံးမယ်။")+" အချိန်က ဆက်သွားနေတယ်။</p>",[["ဆက်ကစားမယ်","r"],["ကစားနည်း","",()=>$("bHow").onclick()],["ထွက်မယ်","q",()=>quit()]]):dialog("<h2>ပွဲကို ရပ်ထားမလား?</h2><p>နောက်မှ ဆက်ကစားလို့ရတယ်။</p>",[["ဆက်ကစားမယ်","r"],["ကစားနည်း","",()=>$("bHow").onclick()],["ပင်မစာမျက်နှာ","q",()=>{gen++;busy=false;show("home")}]]);
-const snd=()=>{$("bSnd").innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>${pref.snd?'<path d="M16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;$("bSnd").setAttribute("aria-pressed",pref.snd)};
-$("bSnd").onclick=()=>{pref.snd=!pref.snd;try{localStorage.setItem(KEY+"s",+pref.snd)}catch(e){}snd()};
-try{pref.snd=localStorage.getItem(KEY+"s")!=="0"}catch(e){}snd();
+const snd=()=>{$("bSnd").innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>${pref.snd||pref.mus?'<path d="M16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;$("bMus").innerHTML=$("bSnd").innerHTML};
+$("bSnd").onclick=$("bMus").onclick=soundBox;
+try{pref.snd=localStorage.getItem(KEY+"s")!=="0";pref.mus=localStorage.getItem(KEY+"m")!=="0"}catch(e){}snd();
 $("cup").onclick=()=>{if(!away())throwNow()};
 $("bd").onclick=e=>{                                   // nearest target wins, so small squares are easy to hit
   if(busy)return;
