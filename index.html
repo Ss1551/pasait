@@ -315,6 +315,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #cws,#cwf.tx #cwm{display:none}#cwf.tx #cws{display:block}#cwf.rcg>:not(#cwv):not(#cwe){display:none}#cwv{grid-column:1/-1;display:flex;align-items:center;gap:9px;min-height:42px}#cwv[hidden]{display:none}#cwv .btn{width:auto;margin:0;flex:none}
 .vw{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:14px;color:#ffe9c8}.vw b{min-width:32px}.vw small{color:#c79a6a}.vw .rd{width:11px;height:11px;border-radius:50%;background:#ff3b30;animation:rdb 1s infinite alternate}@keyframes rdb{to{opacity:.25}}.vm{flex:1;height:6px;border-radius:3px;background:#5c2c14;overflow:hidden}.vm u{display:block;height:100%;width:0;background:#ff6a4d}
 .vo{display:flex;align-items:center;gap:9px;min-width:170px;padding:2px 2px 2px 0;font-size:13.5px;font-weight:700;color:inherit;text-align:left}#cwv .vo{flex:1;min-width:0}.vo em{width:34px;height:34px;border-radius:50%;background:#e8b84a;display:grid;place-items:center;flex:none}.vo em svg,#cwv .vo em svg{width:20px;height:20px;fill:#3a1405;stroke:none}.vo i{flex:1;min-width:50px;height:5px;border-radius:3px;background:#0004;box-shadow:inset 0 0 0 1px #ffffff30;overflow:hidden}.vo u{display:block;height:100%;width:0;background:#ffd662}
+#dlg.nv #box:has(>#tops){display:flex;flex-direction:column;overflow:hidden;height:calc(100dvh - 112px);padding-bottom:14px}#box:has(>#tops)>*{flex:none}#box>#tops{flex:1;min-height:0;display:flex;flex-direction:column}#box>#tops .tl{margin-bottom:8px!important}#tops #pod{flex:none;margin-bottom:8px}#tops ol{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:10px}#tops ul{flex:none;list-style:none;margin:8px 0 0;padding:8px 2px 2px;border-top:2px solid #e8b84a}#tops ol .me{outline-offset:-2px}#tops ul li{background:#3f5a1c!important}
+#tops .nm{display:flex;align-items:center;gap:7px;min-width:0}#tops li>span{min-width:0}#tops .nm u{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tops [data-xl]{font-style:normal;font-size:12px;font-weight:700;line-height:1;color:#c9f0ff;white-space:nowrap}#tops .nm [data-xl]:not(:empty){padding:4px 7px;border-radius:9px;background:#1d4a5e}#pod [data-xl]{min-height:13px;margin-bottom:3px}
+@media (max-height:720px) and (max-aspect-ratio:7/5){#tops #pod .ph{max-width:84px}#tops #pod .p2 .ph,#tops #pod .p3 .ph{max-width:68px}#tops #pod button{padding-top:4px;padding-bottom:4px}#tops #pod .p1{padding-bottom:10px}#tops #pod b{line-height:1.45;font-size:13.5px}#tops li{padding:4px 9px}#tops ul{margin-top:5px;padding-top:6px}}
+.tt{display:inline-flex;align-items:center;gap:6px;margin:4px auto 9px;padding:4px 14px;border-radius:16px;background:linear-gradient(#ffe48a,#d99a1c);color:#3a1405;font-size:14px;font-weight:700}.tt svg{width:18px;height:18px;fill:#7a3a05}.tt b{font-size:17px!important;color:#7a1c10!important}
+.xp{margin:0 0 11px;padding:8px 12px;border-radius:12px;background:#122c38;text-align:start;color:#c9f0ff}.xp>div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px}.xp em{font-style:normal;color:#7fe0ff}.xp .up{color:#8be36a;font-weight:700}.xp .dn{color:#ff9d85;font-weight:700}.xp small{display:block;font-size:12.5px;line-height:1.5;text-align:end}.xp u{text-decoration:none;font-weight:700;color:#ffd662;float:left}.xb{display:block;height:8px;margin:5px 0 3px;border-radius:4px;background:#06161d;overflow:hidden}.xb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#2f9fc4,#7fe0ff);animation:xbg 1.1s .3s ease-out backwards}@keyframes xbg{from{width:var(--f)}}
 /* smaller buttons and goods */
 #nav{height:calc(84px + env(safe-area-inset-bottom,0px));padding:7px max(9%,calc(50% - 150px)) 0;gap:12px}#nav .ic{height:46px;border-radius:12px;margin-bottom:2px}#nav .ic img,#nav .ic svg{width:44px;height:35px}#nav .h{font-size:12.5px}#nav .new::after{width:14px;height:14px}
 #shop,#pm{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}#dlg.nv{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}#dlg.nv #box{max-height:calc(100dvh - 112px)}
@@ -342,7 +347,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #nav{right:auto;top:0;width:var(--rail);height:auto;padding:calc(6px + var(--it)) 6px calc(6px + var(--ib)) calc(6px + var(--il));grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,64px));gap:4px;align-content:space-evenly}
 #nav .h{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;font-size:11.5px;line-height:1.45}#nav .ic{height:auto;min-height:0;margin:0 3px 2px}#nav .ic img,#nav .ic svg{width:100%;height:100%;min-height:0;max-height:32px;position:static}#nav .ic{grid-template-rows:minmax(0,1fr)}
 #nav,#nav.hm,#nav:not(.hm),#dlg.nv:not([hidden])~#nav{background:linear-gradient(90deg,#4a1f0d,#260f07);box-shadow:2px 0 0 #e8b84a,6px 0 16px #0007}
-#shop,#pm{padding-bottom:var(--ib)!important;padding-left:var(--rail)}#dlg.nv{padding-bottom:var(--ib);padding-left:var(--rail)}#dlg.nv #box{max-height:calc(100dvh - 20px)}
+#shop,#pm{padding-bottom:var(--ib)!important;padding-left:var(--rail)}#dlg.nv{padding-bottom:var(--ib);padding-left:var(--rail)}#dlg.nv #box{max-height:calc(100dvh - 20px)}#dlg.nv #box:has(>#tops){height:calc(100dvh - 20px);padding:10px 14px}#box:has(>#tops)>.tl{margin:0 0 4px!important;font-size:16px!important}#box>#tops:has(#pod){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr) auto;column-gap:12px}#tops #pod{grid-row:1/3;align-self:end;margin:0}#pod .ph{max-width:92px}#tops ul{margin-top:5px;padding-top:6px}#tops li{padding:3px 8px}#tops ol{margin-right:26px}#pod .rk{font-size:10.5px}#pod .rk .em{width:16px;height:16px}
 /* home */
 #bMe{left:calc(var(--rail) + 12px)}#bSet{right:calc(12px + var(--ir))}#bMus{right:calc(62px + var(--ir))}#bCoin{right:calc(114px + var(--ir))}#bGift,#bLuck,#bMail{right:calc(6px + var(--ir))}#bLuck{top:calc(128px + var(--it))}#bMail{top:calc(200px + var(--it))}#bLuck svg{width:44px;height:44px}#bMail img{width:46px;height:38px}.mg{max-width:860px}#vs>div:not(.vh):not(.vb){grid-auto-flow:column;gap:14px;padding:44px 40px 12px}.vl.two .av,.vr.two .av{width:70px;height:70px}.vc b{max-width:19vw}.mh{min-height:48px;padding-top:2px;padding-bottom:2px}#mlt{margin-top:7px}
 #menu{left:var(--rail);right:var(--ir);bottom:calc(16px + var(--ib));width:220px}
@@ -627,9 +632,17 @@ const star1=(on,cls="")=>`<svg class="${cls}" fill="${on?"#ffd24a":"#3a0c06"}" s
 /* the row of stars; the last rank has no end, so there it is one star and a number */
 const stars=(l,n,fresh)=>{const s=dv(l).s;return s?Array.from({length:s},(_,i)=>star1(i<n,fresh&&i===n-1?"new":"")).join(""):star1(1,fresh?"new":"")+`<b>×${mm(n)}</b>`};
 const shellNum=n=>`<svg class="coin" viewBox="0 0 44 44" width="22" height="22"><use href="#coin"/></svg>${mm(n)}`;
+/* skill: 30 for a win, 5 for a loss, 10 for every star gained and 10 back for every star lost.
+   Stars gained less stars lost are the stars one has, so it follows from the record and the stars alone. */
+const xpOf=(r,st)=>{const n=x=>Math.max(0,Math.min(99999,Math.round(+x)||0));return 30*n(r?.w)+5*n(r?.l)+10*n(st)},xpAt=l=>100*(l-1)+10*(l-1)*(l-2),XMAX=100;
+const xpLv=x=>{let l=1;while(l<XMAX&&x>=xpAt(l+1))l++;return l},xpNow=()=>xpOf(prog.rec,prog.stars);
+function xpHtml(x,was){                             // was: before this match, for the end of a match
+  const l=xpLv(x),a=xpAt(l),n=xpAt(l+1)-a,top=l>=XMAX,pc=v=>top?100:Math.max(0,Math.min(100,(v-a)/n*100)),d=x-was,up=was!==undefined&&xpLv(was)<l;
+  return`<div class="xp"><div><b>${L("ကျွမ်းကျင်မှု","Skill")} <em>Lv ${mm(l)}</em></b>${was===undefined?"":`<span class="${d<0?"dn":"up"}">${d<0?"−":"+"}${mm(Math.abs(d))} EXP</span>`}</div><span class="xb"><i style="width:${pc(x)}%;--f:${pc(was??x)}%"></i></span><small>${up?`<u>${L("Level တက်သွားပြီ!","Level up!")}</u> `:""}${top?"MAX":`${mm(x-a)}/${mm(n)} EXP`}</small></div>`;
+}
 /* each division pays its reward once, however often it is lost and won back */
 function record(won,left){
-  oldRanks();
+  oldRanks();const x0=xpNow();
   prog.rt=prog.rt??lvOf(Math.max(prog.stars,(prog.top||0)*10));
   let g=null;const L=level();
   if(!won){const had=prog.stars,n=(prog.ls||0)+1,off=left||n>1?1:0;prog.ls=off?0:n;prog.stars=Math.max(0,had-off);g={lost:off&&had>0,near:!off&&had>0,down:level()<L};if(left)g.wait=punish()}
@@ -643,7 +656,7 @@ function record(won,left){
       }
     }
   }
-  score(won);if(won){g.bowl=BOWLS.find(b=>b.w===wins());if(g.bowl)shareBowl()}keep();return g;
+  score(won);g.xp=[xpNow(),x0];if(won){g.bowl=BOWLS.find(b=>b.w===wins());if(g.bowl)shareBowl()}keep();return g;
 }
 const nextText=()=>{const l=level(),d=dv(l);return done()?"အမြင့်ဆုံး ရောက်နေပါပြီ":d.s?`ကြယ် ${mm(d.s-inLv())} ပွင့် ရရင် ${rkName(l+1)}`:"အမြင့်ဆုံးအဆင့်"};
 /* the rank page: one big emblem at a time, swiped left and right; it opens on the player's own rank */
@@ -1076,7 +1089,7 @@ function win(){
     if(g.prize)more+=`<p class="gift">${shellNum("+"+g.prize)}</p>`;
     more+=rankBox(g,w===0);
   }
-  more+=endRow();
+  more+=xpEnd(g)+endRow();
   const good=w===0||mode==="two";later(()=>{dialog(`${g?.up?"":endPic(good)}<h2>${S.four?(w?L("မင်းတို့အဖွဲ့ ရှုံးသွားပါပြီ","Your team lost"):"မင်းတို့အဖွဲ့ နိုင်ပါပြီ!"):good?who(w)+" နိုင်ပါပြီ!":"မင်း ရှုံးသွားပါပြီ"}</h2>${good||S.four?"":`<p class="wh">${vsAi()?"ကွန်ပျူတာ နိုင်သွားပါပြီ":who(w)+" နိုင်ပါပြီ!"}</p>`}<p>${S.why}</p>${more}`,
     isN?[...(page==="lv"?[["နောက်တစ်ပွဲ ရှာမယ်","r",()=>{show("lv");q4?find4():find()}]]:[]),...(syncBots(),S.four||friends[S.foe]?[]:[["သူငယ်ချင်း ထည့်မယ်","",()=>{befriend(foe).then(()=>info("ပို့ပြီးပါပြီ",""),()=>{});show(page)}]]),["ပြီးပြီ",page==="lv"?"q":"r",()=>show(page)]]:[["နောက်တစ်ပွဲ","r",()=>begin(mode)],["ပင်မစာမျက်နှာ","q",()=>{gen++;show("home")}]]);ending(good)},900);
 }
@@ -1440,6 +1453,10 @@ async function realPlayers(){
   if(Date.now()-board1.t>60000){const l=[];each(await db.ref("board").orderByChild("s").limitToLast(50).get(),(k,v)=>l.push({k,s:Math.max(0,Math.min(MAXS,+v.s||0))}));board1={t:Date.now(),l}}
   return board1.l;
 }
+const byRank=l=>[...l,...botList(l)].sort((a,b)=>b.s-a.s).slice(0,50),ranked=async()=>byRank(await realPlayers());
+const top10=n=>n?`<div class="tt r${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3.500v3.500A4.500 4.500 0 0116.300 13 5.500 5.500 0 0113.200 15.200V18H16.500v3h-9v-3h3.300v-2.800A5.500 5.500 0 017.700 13 4.500 4.500 0 013.500 8.500V5H7zm0 4H5.500v1.500A2.500 2.500 0 007 10.700zm10 0v3.700a2.500 2.500 0 001.500-2.200V7z"/></svg>${L("ထိပ်တန်း ၁၀ ယောက်ထဲမှာ","In the top 10")} – <b>${mm(n)}</b></div>`:"";
+const recAt=new Map();                              // records of the players on the list, read again after five minutes
+const recOf=async k=>{if(k===me?.uid)return prog.rec;if(isBot(k))return(await userOf(k)).rec;const c=recAt.get(k);if(c&&Date.now()-c.t<3e5)return c.r;const v=(await db.ref("users/"+k+"/rec").get()).val();recAt.set(k,{t:Date.now(),r:v});return v};
 const metAt={};                                     // the stars a house player was met with, for its card
 function botUser(id,s){
   const i=+id.slice(1),b=BOTS[i],d=Math.max(0,hourNow()/24-DAY0),g=d*(1.2+i%4*.6),e=.01*(i%5),w=(9+i*11%37)+Math.max(0,Math.floor(g*(.5+e))),q=BOWLS.filter(x=>x.w<=w);
@@ -1529,7 +1546,7 @@ const wreath=i=>{
 };
 function podium(l){
   const at=[1,0,2].filter(i=>l[i]);
-  const h=at.map(i=>`<button data-v="${l[i].k}" class="p${i+1}${l[i].k===me.uid?" me":""}"><span class="ph" style="aspect-ratio:${HG[i][0]}/${HG[i][1]};--t:${((HG[i][2]-385)/HG[i][1]*100).toFixed(2)}%">${face(l[i].pic)}${wreath(i)}</span><b data-nt>${l[i].n}</b>${rkTag(lvOf(l[i].s))}<em>${star1(1)}${mm(l[i].s)}</em></button>`).join("");
+  const h=at.map(i=>`<button data-v="${l[i].k}" class="p${i+1}${l[i].k===me.uid?" me":""}"><span class="ph" style="aspect-ratio:${HG[i][0]}/${HG[i][1]};--t:${((HG[i][2]-385)/HG[i][1]*100).toFixed(2)}%">${face(l[i].pic)}${wreath(i)}</span><b data-nt>${l[i].n}</b><i data-xl="${l[i].k}" data-s="${l[i].k===me.uid?prog.stars:l[i].s}"></i>${rkTag(lvOf(l[i].s))}<em>${star1(1)}${mm(l[i].s)}</em></button>`).join("");
   at.forEach(i=>userOf(l[i].k).then(v=>{const e=$("tops")?.querySelector(`#pod .p${i+1} .av`);if(v&&e)e.outerHTML=face(v.pic)}).catch(()=>{}));
   return`<div id="pod">${h}</div>`;
 }
@@ -1645,6 +1662,7 @@ function overdue(){                             // the other phone is silent: pa
   const m=net.miss;tell({t:"pass"});net.miss=m;timeUp();
 }
 const claimEnd=(w,why)=>mref(net.id,"/end").set({w,why}).catch(()=>{});
+const xpEnd=g=>g?.xp?xpHtml(...g.xp):"";
 const starText=g=>!g?"":g.lost!==undefined?(g.down?`ကြယ် ၁ ပွင့် လျော့ပြီး ${rkName(level())} ကို ပြန်ကျသွားတယ်။`:g.lost?"ကြယ် ၁ ပွင့် လျော့သွားတယ်။":g.near?"နောက်တစ်ပွဲ ဆက်ရှုံးရင် ကြယ် ၁ ပွင့် လျော့မယ်။":"")+(g.wait?` နောက်ပွဲအတွက် ${mm(g.wait)} မိနစ် စောင့်ရမယ်။`:""):(g.prize?`ရွှေဒင်္ဂါး +${mm(g.prize)} ရပြီ။ `:"")+(g.up?`${upText(g)}။${g.sh?` ရွှေဒင်္ဂါး +${mm(g.sh)}`:""}`:"ကြယ် ၁ ပွင့် ရပြီ။");
 function settle(won,why){                        // pays out once; only level matches move stars and records
   const m=net,mine=prog.match?.id===m.id,st=mine?prog.match.stake:0;let g=null;
@@ -1656,7 +1674,7 @@ function settle(won,why){                        // pays out once; only level ma
   gen++;busy=false;const n=m.name||"ကစားဖော်";
   info(won?"မင်း နိုင်ပါပြီ!":"မင်း ရှုံးသွားပါပြီ",(why==="done"?"":won?(why==="quit"?`${n} ပွဲက ထွက်သွားတယ်။ `:`${n} မတုံ့ပြန်တော့ပါ။ `):why==="quit"?"ပွဲက ထွက်လိုက်လို့ ရှုံးတယ်။ ":"ကြာကြာ မတုံ့ပြန်လို့ ရှုံးတယ်။ ")+starText(g)+(st?` ရွှေဒင်္ဂါး ${won?"+"+mm(st):"-"+mm(st)}`:""),()=>{S=null;show(m.page||(m.rank?"lv":"net"))});
   if(!g?.up)$("box").insertAdjacentHTML("afterbegin",endPic(won));ending(won);
-  $("box").querySelector(":scope>.btn").insertAdjacentHTML("beforebegin",endRow());
+  $("box").querySelector(":scope>.btn").insertAdjacentHTML("beforebegin",xpEnd(g)+endRow());
   if(g?.bowl)$("box").querySelector(".er").insertAdjacentHTML("beforebegin",wonBowl(g.bowl));
   if(g?.up)$("box").querySelector("p").insertAdjacentHTML("beforebegin",`<div class="ru${g.big?" bg":""}">${emb(g.up,"big")}</div>`);
   if(g?.chest)$("box").querySelector(".er").insertAdjacentHTML("beforebegin",rankChest(g.chest));
@@ -1665,7 +1683,7 @@ function settle(won,why){                        // pays out once; only level ma
 function quit(){
   const m=net;let g=null;
   if(m.id){if(m.seats)leave4(m.id,m.me);else claimEnd(m.opp,"quit");if(prog.match?.id===m.id){prog.match=null;if(m.rank){g=record(false,true);toBoard(m.id,false)}else keep()}remember(m.id);keep();m.off?.()}
-  net={};gen++;busy=false;S=null;show(m.page||(m.rank?"lv":"net"));if(g)info("ပွဲက ထွက်လိုက်ပြီ",starText(g));
+  net={};gen++;busy=false;S=null;show(m.page||(m.rank?"lv":"net"));if(g){info("ပွဲက ထွက်လိုက်ပြီ",starText(g));$("box").querySelector(":scope>.btn").insertAdjacentHTML("beforebegin",xpEnd(g))}
 }
 const awake=()=>{if(isNet())navigator.wakeLock?.request("screen").catch(()=>{})};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)awake()});
@@ -2262,7 +2280,8 @@ function drawPot(){
 }
 function profile(){
   let p=picOf(prog.pic),bw=myBowl();
-  dialog(`<h2>${me?me.name:"ကိုယ်ရေး"}</h2><button id="pv" aria-label="ပုံ ပြောင်းမယ်" aria-expanded="false"></button><p class="tip" id="pt">ပုံကို နှိပ်ပြီး ပြောင်းလို့ရတယ်။</p>${rankPair(level(),topLv())}<p id="err" role="alert"></p><div id="pick" hidden><label class="pk" id="phl">ဖုန်းထဲက ဓာတ်ပုံ<input id="fpic" type="file" accept="image/*"></label><h3>ဂိမ်းထဲက ပုံတွေ</h3><div id="fs">${FACES.map(f=>`<button data-p="${f}" aria-label="ပုံ">${face(f)}</button>`).join("")}</div><p class="tip">ရွေးတဲ့ပုံကို ကစားသူတိုင်း မြင်ရမယ်။</p></div><div id="sv" hidden><button class="btn r" id="ps1">သိမ်းမယ်</button><button class="btn q" id="ps0">ပယ်ဖျက်မယ်</button></div><h3>မှတ်တမ်း</h3>${recHtml(prog.rec)}${presRow(prog.gf)?`<h3>${L("ရထားတဲ့ လက်ဆောင်","Presents")}</h3><div class="gfr">${presRow(prog.gf)}</div>`:""}<h3>ခွက် – နိုင်ပွဲ ${mm(wins())} ပွဲ</h3><p class="tip">အဆင့်ပွဲ နိုင်ရင် ခွက်အသစ်တွေ ရမယ်။ ရပြီးသားခွက်ကို နှိပ်ရင် သုံးလို့ရတယ်။</p><div id="bws">${BOWLS.map(b=>`<button data-w="${b.id}" class="${hasBowl(b.id)?"":"lk"}"><img src="${BPICS[b.id]}" alt=""><b>${b.n}</b>${hasBowl(b.id)?"<span class=us>သုံးနေတယ်</span>":`<span><svg viewBox="0 0 20 22" width="13" height="15" aria-hidden="true"><path d="M5 10V7a5 5 0 0110 0v3" fill="none" stroke="currentColor" stroke-width="2.500"/><rect x="2" y="9.500" width="16" height="11" rx="2.500" fill="currentColor"/></svg><i>${b.l?"Lucky Roll":`နိုင်ပွဲ ${mm(b.w)}`}</i></span>`}</button>`).join("")}</div>`,[["ပိတ်မယ်","q"]]);
+  dialog(`<h2>${me?me.name:"ကိုယ်ရေး"}</h2><button id="pv" aria-label="ပုံ ပြောင်းမယ်" aria-expanded="false"></button><p class="tip" id="pt">ပုံကို နှိပ်ပြီး ပြောင်းလို့ရတယ်။</p><div id="t10"></div>${rankPair(level(),topLv())}<p id="err" role="alert"></p><div id="pick" hidden><label class="pk" id="phl">ဖုန်းထဲက ဓာတ်ပုံ<input id="fpic" type="file" accept="image/*"></label><h3>ဂိမ်းထဲက ပုံတွေ</h3><div id="fs">${FACES.map(f=>`<button data-p="${f}" aria-label="ပုံ">${face(f)}</button>`).join("")}</div><p class="tip">ရွေးတဲ့ပုံကို ကစားသူတိုင်း မြင်ရမယ်။</p></div><div id="sv" hidden><button class="btn r" id="ps1">သိမ်းမယ်</button><button class="btn q" id="ps0">ပယ်ဖျက်မယ်</button></div><h3>မှတ်တမ်း</h3>${recHtml(prog.rec)}${xpHtml(xpNow())}${presRow(prog.gf)?`<h3>${L("ရထားတဲ့ လက်ဆောင်","Presents")}</h3><div class="gfr">${presRow(prog.gf)}</div>`:""}<h3>ခွက် – နိုင်ပွဲ ${mm(wins())} ပွဲ</h3><p class="tip">အဆင့်ပွဲ နိုင်ရင် ခွက်အသစ်တွေ ရမယ်။ ရပြီးသားခွက်ကို နှိပ်ရင် သုံးလို့ရတယ်။</p><div id="bws">${BOWLS.map(b=>`<button data-w="${b.id}" class="${hasBowl(b.id)?"":"lk"}"><img src="${BPICS[b.id]}" alt=""><b>${b.n}</b>${hasBowl(b.id)?"<span class=us>သုံးနေတယ်</span>":`<span><svg viewBox="0 0 20 22" width="13" height="15" aria-hidden="true"><path d="M5 10V7a5 5 0 0110 0v3" fill="none" stroke="currentColor" stroke-width="2.500"/><rect x="2" y="9.500" width="16" height="11" rx="2.500" fill="currentColor"/></svg><i>${b.l?"Lucky Roll":`နိုင်ပွဲ ${mm(b.w)}`}</i></span>`}</button>`).join("")}</div>`,[["ပိတ်မယ်","q"]]);
+  if(me&&NETOK)ranked().then(q=>{const x=q.findIndex(y=>y.k===me.uid);if($("t10")&&x>=0&&x<10)$("t10").innerHTML=top10(x+1)}).catch(()=>{});
   const mine=()=>picOf(prog.pic),paint=()=>{
     $("pv").innerHTML=face(p,"av",myFrame())+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>';
     $("sv").hidden=p===mine();[...$("fs").children].forEach(b=>b.classList.toggle("on",b.dataset.p===p));[...$("bws").children].forEach(b=>b.classList.toggle("on",b.dataset.w===bw));
@@ -2859,11 +2878,11 @@ const shareDoll=()=>{if(me)db.ref("users/"+me.uid+"/doll").set(myDoll()).catch((
 async function viewCard(id,back){
   const close=[[back?"နောက်သို့":"ပိတ်မယ်","r",back]];
   dialog(`<h2>ခဏစောင့်ပါ</h2>`,close);const mark=$("box").firstChild;
-  let v;try{v=await userOf(id)}catch(e){}syncBots();
+  let v,at10=0;try{v=await userOf(id);const q=await ranked(),x=q.findIndex(y=>y.k===id);if(v&&id===me.uid)v.xs=prog.stars;else if(v&&x>=0)v.xs=q[x].s;else if(v)v.xs=+(await db.ref("board/"+id+"/s").get()).val()||0;if(x>=0&&x<10)at10=x+1}catch(e){}syncBots();
   if($("dlg").hidden||$("box").firstChild!==mark)return;      // closed or replaced meanwhile
   if(!v)return info("ကြည့်လို့မရသေးပါ",OFF,back);
   const lv=+v.lvl||1,sk=SKINS.find(s=>s.id===SK(v.skin)),bw=BOWLS.find(b=>b.id===BK(v.bowl)),dl=DOLLS.find(d=>d.id===v.doll)||DOLLS[0],w=+v.rec?.w||0,own=BOWLS.filter(b=>b.w<=w||b.l&&b.id===v.bowl);
-  dialog(`<div class="cd">${face(v.pic,"av",v.fr)}<h2 data-nt></h2>${rankPair(lv,+v.hi)}</div><h3>မှတ်တမ်း</h3>${v.rec?recHtml(v.rec):'<p class="tip">မှတ်တမ်း မရှိသေးပါ။</p>'}<h3>သုံးနေတာ</h3><div class="us"><div><img src="${BPICS[bw.id]}" alt=""><b>${bw.n}</b></div><div><svg viewBox="0 0 60 44" aria-hidden="true"><use href="#d-${sk.id}"/></svg><b>${sk.n}</b></div><div><img src="${DPICS[dl.id]}" alt=""><b>${dl.n}</b></div></div>${presRow(v.gf)?`<h3>${L("ရထားတဲ့ လက်ဆောင်","Presents")}</h3><div class="gfr">${presRow(v.gf)}</div>`:""}<h3>ရထားတဲ့ ခွက် ${mm(own.length)}/${mm(BOWLS.length)}</h3><div class="ob">${BOWLS.map(b=>`<img src="${BPICS[b.id]}" alt="${b.n}" class="${own.includes(b)?"":"no"}">`).join("")}</div>${id===me.uid||friends[id]||asks[id]||net.id?"":'<button class="btn" id="cad">သူငယ်ချင်း ထည့်မယ်</button>'}${friends[id]&&!net.id&&!room?`<button class="btn r" id="cwr">${L("စာရေးမယ်","Write a message")}</button><button class="btn" id="cgv">${L("လက်ဆောင်ပေးမယ်","Send a gift")}</button><button class="btn q cuf" id="cuf">${L("သူငယ်ချင်းစာရင်းက ဖြုတ်မယ်","Remove friend")}</button>`:""}`,close);
+  dialog(`<div class="cd">${face(v.pic,"av",v.fr)}<h2 data-nt></h2>${top10(at10)}${rankPair(lv,+v.hi)}</div><h3>မှတ်တမ်း</h3>${v.rec?recHtml(v.rec)+(v.xs===undefined?"":xpHtml(xpOf(v.rec,v.xs))):'<p class="tip">မှတ်တမ်း မရှိသေးပါ။</p>'}<h3>သုံးနေတာ</h3><div class="us"><div><img src="${BPICS[bw.id]}" alt=""><b>${bw.n}</b></div><div><svg viewBox="0 0 60 44" aria-hidden="true"><use href="#d-${sk.id}"/></svg><b>${sk.n}</b></div><div><img src="${DPICS[dl.id]}" alt=""><b>${dl.n}</b></div></div>${presRow(v.gf)?`<h3>${L("ရထားတဲ့ လက်ဆောင်","Presents")}</h3><div class="gfr">${presRow(v.gf)}</div>`:""}<h3>ရထားတဲ့ ခွက် ${mm(own.length)}/${mm(BOWLS.length)}</h3><div class="ob">${BOWLS.map(b=>`<img src="${BPICS[b.id]}" alt="${b.n}" class="${own.includes(b)?"":"no"}">`).join("")}</div>${id===me.uid||friends[id]||asks[id]||net.id?"":'<button class="btn" id="cad">သူငယ်ချင်း ထည့်မယ်</button>'}${friends[id]&&!net.id&&!room?`<button class="btn r" id="cwr">${L("စာရေးမယ်","Write a message")}</button><button class="btn" id="cgv">${L("လက်ဆောင်ပေးမယ်","Send a gift")}</button><button class="btn q cuf" id="cuf">${L("သူငယ်ချင်းစာရင်းက ဖြုတ်မယ်","Remove friend")}</button>`:""}`,close);
   if($("cuf"))$("cuf").onclick=()=>unfriend(id,()=>viewCard(id,back));
   if($("cwr"))$("cwr").onclick=()=>{$("dlg").hidden=true;openChat(id,$("net").hidden?"mail":"net")};
   if($("cgv"))$("cgv").onclick=()=>giveTo(id,()=>viewCard(id,back));
@@ -3071,9 +3090,11 @@ function topList(){
   dialog(`<h2 class="tl">ထိပ်တန်း ကစားသူများ</h2><div id="tops"><p>ခဏစောင့်ပါ</p></div>`,[["ပိတ်မယ်","r"]]);$("dlg").classList.add("nv");navOn();
   $("tops").onclick=e=>{const l=e.target.closest("[data-v]");if(l)viewCard(l.dataset.v,topList)};
   db.ref("board").orderByChild("s").limitToLast(50).get().then(s=>{
-    const l=[];each(s,(k,v)=>l.push({k,n:safe(v.n),s:Math.max(0,Math.min(300,+v.s||0))}));l.push(...botList(l));l.sort((a,b)=>b.s-a.s);l.splice(50);
-    const row=(x,i)=>`<li data-v="${x.k}" class="${x.k===me.uid?"me":""}"><b class="r${i}">${i<0?"–":mm(i+1)}</b><span>${x.n}<small>${rkTag(lvOf(x.s))}</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z" fill="#ffd24a"/></svg>${mm(x.s)}</em></li>`;
-    if($("tops"))$("tops").innerHTML=l.length?`${podium(l)}<ol>${l.slice(3).map((x,i)=>row(x,i+3)).join("")}${l.some(x=>x.k===me.uid)?"":row({k:me.uid,n:me.name,s:prog.stars},-1)}</ol>`:"<p>ကစားသူ မရှိသေးပါ။</p>";
+    const f=[];each(s,(k,v)=>f.push({k,n:safe(v.n),s:Math.max(0,Math.min(MAXS,+v.s||0))}));board1={t:Date.now(),l:f};const l=byRank(f),at=l.findIndex(x=>x.k===me.uid);
+    const row=(x,i)=>`<li data-v="${x.k}" class="${x.k===me.uid?"me":""}"><b class="r${i}">${i<0?mm(50)+"+":mm(i+1)}</b><span><span class="nm"><u data-nt>${x.n}</u><i data-xl="${x.k}" data-s="${x.k===me.uid?prog.stars:x.s}"></i></span><small>${rkTag(lvOf(x.s))}</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z" fill="#ffd24a"/></svg>${mm(x.s)}</em></li>`;
+    const t=$("tops");if(!t)return;
+    t.innerHTML=`${podium(l)}<ol>${l.slice(3).map((x,i)=>row(x,i+3)).join("")}</ol><ul aria-label="${L("ကိုယ့်အဆင့်","Your place")}">${row(at<0?{k:me.uid,n:me.name,s:prog.stars}:l[at],at)}</ul>`;
+    t.querySelectorAll("[data-xl]").forEach(e=>recOf(e.dataset.xl).then(r=>{e.textContent="Lv "+mm(xpLv(xpOf(r,e.dataset.s)))}).catch(()=>{}));
   }).catch(()=>{if($("tops"))$("tops").innerHTML="<p>စာရင်းကို ဖွင့်လို့မရသေးပါ။ ခဏနေမှ ပြန်ကြည့်ပါ။</p>"});
 }
 
