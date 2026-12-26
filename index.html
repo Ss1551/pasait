@@ -2999,8 +2999,7 @@ function gift(){
   return{today,ready:!(d.last>=today),n:d.last>=today?d.n:run?d.n%7+1:1};
 }
 /* ---------- tasks: a list for every day of the calendar month; each date opens by itself ----------
-   prog.tm = {m:"2026-12", d:{d26:{c:[..],g:[..]}}, b: month's prize paid}. What is done counts for today first,
-   then for the earliest day of this month that still needs it. */
+   prog.tm = {m:"2026-12", d:{d26:{c:[..],g:[..]}}, b: month's prize paid}. What is done counts for today only. */
 const MONTH=[
   [["play",1],["out",3],["t1",3]],[["win",1],["eat",2],["t2",5]],[["play",2],["home",3],["t3",5]],[["out",5],["t1",4],["t5",3]],[["win",1],["eat",3],["t4",5]],[["play",2],["out",6],["t6",2]],[["win",2],["home",4],["t1",5]],
   [["play",1],["eat",3],["t3",6]],[["win",1],["out",5],["t5",4]],[["play",2],["home",4],["t2",6]],[["eat",4],["t1",5],["t4",6]],[["win",1],["home",3],["t6",2]],[["play",3],["out",7],["t3",7]],[["win",2],["eat",4],["t0",1]],
@@ -3028,22 +3027,19 @@ const keepSoon=()=>{local();clearTimeout(soon);soon=setTimeout(keep,12000)};
 function count(k,n=1){
   if(n<1||S&&(S.mode==="two"||S.tut))return;
   const M=month();let left=n;
-  for(const d of[M.n,...[...Array(M.n-1)].map((_,i)=>i+1)]){
+  {const d=M.n;
     for(const t of dayList(d))if(t.k===k&&t.c<t.max&&left>0){const a=Math.min(left,t.max-t.c),x=prog.tm.d["d"+d]=prog.tm.d["d"+d]||{c:[0,0,0],g:[0,0,0]};x.c=x.c||[0,0,0];x.g=x.g||[0,0,0];x.c[t.i]=t.c+a;left-=a}
-    if(!left)break;
   }
   if(left<n)keepSoon();
 }
 const taskReady=()=>{month();return owing()>0};
 const MON=EN?["January","February","March","April","May","June","July","August","September","October","November","December"]:["ဇန်နဝါရီ","ဖေဖော်ဝါရီ","မတ်","ဧပြီ","မေ","ဇွန်","ဇူလိုင်","ဩဂုတ်","စက်တင်ဘာ","အောက်တိုဘာ","နိုဝင်ဘာ","ဒီဇင်ဘာ"];
 const taskHtml=()=>{
-  const M=month(),o=owing(),dn=daysDone(M.len),late=[...Array(M.n-1)].map((_,i)=>i+1).filter(n=>!dayDone(n)),row=t=>`<div class="${t.c>=t.max?"got":""}"><p>${TSAY[t.k](mm(t.max))}<span class="pb"><i style="width:${t.c/t.max*100}%"></i></span></p><b>${t.c>=t.max?"✓":mm(t.c)+"/"+mm(t.max)}</b></div>`;
-  return`<div id="tkw">${shareRow()}<h3>${MON[M.mon]} – ${L("တစ်လစာ တာဝန်","tasks of the month")}</h3><div id="mcal">${[...Array(M.len)].map((_,i)=>{const n=i+1,ok=n<=M.n&&dayDone(n);return`<i class="${ok?"ok":n===M.n?"now":n<M.n?"late":""}${ok&&n===M.n?" tdy":""}">${ok?"✓":mm(n)}</i>`}).join("")}</div>
-<div class="mpz"><span>${L(`ပြီးတဲ့ရက် ${mm(dn)}/${mm(MNEED)}`,`${dn}/${MNEED} days done`)}</span><span class="pb"><i style="width:${Math.min(100,dn/MNEED*100)}%"></i></span><b>${prog.tm.b?L("ရပြီး","Paid"):shellNum(MPAY)}</b></div>
+  const M=month(),o=owing(),dn=daysDone(M.len),row=t=>`<div class="${t.c>=t.max?"got":""}"><p>${TSAY[t.k](mm(t.max))}<span class="pb"><i style="width:${t.c/t.max*100}%"></i></span></p><b>${t.c>=t.max?"✓":mm(t.c)+"/"+mm(t.max)}</b></div>`;
+  return`<div id="tkw">${shareRow()}<h3>${MON[M.mon]} – ${L("တစ်လစာ တာဝန်","tasks of the month")}</h3><div class="mpz"><span>${L(`ပြီးတဲ့ရက် ${mm(dn)}/${mm(MNEED)}`,`${dn}/${MNEED} days done`)}</span><span class="pb"><i style="width:${Math.min(100,dn/MNEED*100)}%"></i></span><b>${prog.tm.b?L("ရပြီး","Paid"):shellNum(MPAY)}</b></div>
 ${o?`<button class="btn r tkg" data-tg="1">${L("ဆုယူမယ်","Take the prize")} ${shellNum("+"+o)}</button>`:""}
-<h3>${L(`ဒီနေ့ – ${mm(M.n)} ရက်`,`Today – day ${M.n}`)}</h3><div id="tks" class="tks">${dayList(M.n).map(row).join("")}</div>
-${late.length?`<h3>${L(`မပြီးသေးတာ – ${mm(late[0])} ရက်`,`Not finished – day ${late[0]}`)}${late.length>1?` <small>${L(`(ကျန် ${mm(late.length)} ရက်)`,`(${late.length} days left)`)}</small>`:""}</h3><div class="tks">${dayList(late[0]).map(row).join("")}</div>`:""}
-<p class="tip">${L("တာဝန် ၁ ခု ပြီးရင် ရွှေဒင်္ဂါး ၅၀ ရမယ်။ ကစားတာက ဒီနေ့တာဝန်ကို အရင်တွက်ပြီး ပိုတာကို မပြီးသေးတဲ့ ရက်ဟောင်းအတွက် တွက်မယ်။","Each task pays 50. What you do counts for today first, then for earlier days not finished yet.")}${prog.tm.o?` ${L(`အရင်တာဝန်က မယူရသေးတဲ့ဆု ${mm(prog.tm.o)} ကို ထည့်ပေးပြီးပြီ။`,`${prog.tm.o} still owed from before were added.`)}`:""}</p></div>`;
+<h3>${L("ဒီနေ့ တာဝန်","Today's tasks")}</h3><div id="tks" class="tks">${dayList(M.n).map(row).join("")}</div>
+<p class="tip">${L("တာဝန် ၁ ခု ပြီးရင် ရွှေဒင်္ဂါး ၅၀ ရမယ်။ နောက်နေ့မှာ တာဝန်အသစ် ပွင့်မယ်။","Each task pays 50. New tasks open tomorrow.")}${prog.tm.o?` ${L(`အရင်တာဝန်က မယူရသေးတဲ့ဆု ${mm(prog.tm.o)} ကို ထည့်ပေးပြီးပြီ။`,`${prog.tm.o} still owed from before were added.`)}`:""}</p></div>`;
 };
 $("box").addEventListener("click",e=>{
   if(!e.target.closest("[data-tg]"))return;month();const o=owing();if(!o)return;
