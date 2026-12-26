@@ -2636,7 +2636,7 @@ $("cwg").innerHTML=`<img src="${CHEST[0][0]}" alt="">`;$("cwf").onsubmit=e=>{e.p
 
 /* ---------- the red dot on the app outside the game ----------
    A phone that allows notices leaves its address under push/<uid>; a small server (PUSHU) sends there. */
-const PUSHU="",PKEY="BKf2s17qkkFiN_icbHJ_wMbVllxePDc6LVLXJ7EoXFkaZm1vyYDhAhnhZirSMuqyI0kOkbpQag50i5Izcp12gQE",canPush=()=>!!PUSHU&&NETOK&&"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window;
+const PUSHU="https://pasait.tuns15051.workers.dev/",PKEY="BKf2s17qkkFiN_icbHJ_wMbVllxePDc6LVLXJ7EoXFkaZm1vyYDhAhnhZirSMuqyI0kOkbpQag50i5Izcp12gQE",canPush=()=>!!PUSHU&&NETOK&&"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window;
 const pushOn=()=>canPush()&&Notification.permission==="granted"&&prog.pn!==0;
 let pushed="";
 const chestDay=()=>gift().ready?"":day(srv());
