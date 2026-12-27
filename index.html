@@ -648,7 +648,7 @@ function plan(){
 const mm=n=>EN?String(n).replace(/\B(?=(\d{3})+$)/g,","):String(n).replace(/\B(?=(\d{3})+$)/g,",").replace(/\d/g,d=>"၀၁၂၃၄၅၆၇၈၉"[d]);
 
 /* ---------- screens ---------- */
-const $=i=>document.getElementById(i),KEY="paseit2",pref={snd:true,mus:true,hand:true,vib:true,pct:false,hold:false,rt:false};
+const $=i=>document.getElementById(i),KEY="paseit2",pref={snd:true,mus:true,hand:true,vib:true,pct:false,hold:false,rt:false,col:true,line:false};
 let gen=0,busy=false,focus=null,targets=[],note="",mem=null;
 const later=(f,ms)=>{const g=gen;setTimeout(()=>{if(g===gen)f()},ms)};
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -1033,11 +1033,11 @@ function reSkin(){                                // draw what is on the table a
 function newSkin(o,m){o.skin=SK(m.s);o.bowl=BK(m.b);o.cuff=CK(m.c);o.map=MAPS.some(x=>x.id===m.m)?m.m:"wood";if(m.v!==undefined)o.dv=VK(m.v)}
 function soundBox(e){
   const inG=!$("game").hidden,sw=(k,n)=>`<button data-k="${k}" role="switch">${n}<i></i></button>`,two=(k,t,a,b)=>`<h3>${t}</h3><div class="sg" data-g="${k}"><button data-v="0">${a}</button><button data-v="1">${b}</button></div>`;
-  dialog(`<h2>${inG?"Setting":L("အသံနဲ့ ပွဲ","Sound and match")}</h2><div class="sw2">${inG?"":sw("mus","တေးသွား")}${sw("snd","ဂိမ်းအသံ")}${sw("hand",L("လက်ပုံ","Hand"))}${sw("vib",L("တုန်ခါမှု","Vibration"))}${sw("pct",L("ဆွဲအား % ပြမယ်","Show strength %"))}</div>${inG?`<h3>${L("ကိုယ့်အရုပ် အသံ","Voice of my dolls")}</h3><div class="sk dvs">${VOICES.map(v=>`<button data-dv="${v[0]}">${L(v[1],v[2])}</button>`).join("")}</div>`:""}${two("hold",L("ကြွေပစ်နည်း","How to throw"),L("ဆွဲပစ်","Pull the bar"),L("ခွက်ကို ဖိပစ်","Hold the bowl"))}${two("rt",L("ခွက်နဲ့ အားတိုင်း","Bowl and bar"),L("ဘယ်ဘက်","Left"),L("ညာဘက်","Right"))}${inG?`<h3>${L("ဘာသာစကား","Language")}</h3><div class="sg" data-g="lang" data-nt><button data-v="my">မြန်မာ</button><button data-v="en">English</button></div>`:""}`,[["ပိတ်မယ်","r"]]);
+  dialog(`<h2>${inG?"Setting":L("အသံနဲ့ ပွဲ","Sound and match")}</h2><div class="sw2">${inG?"":sw("mus","တေးသွား")}${sw("snd","ဂိမ်းအသံ")}${sw("hand",L("လက်ပုံ","Hand"))}${sw("vib",L("တုန်ခါမှု","Vibration"))}${sw("pct",L("ဆွဲအား % ပြမယ်","Show strength %"))}${inG?sw("col",L("အရုပ်အရောင်","Doll colours"))+sw("line",L("လမ်းကြောင်းမျဉ်း","Path line")):""}</div>${inG?`<h3>${L("ကိုယ့်အရုပ် အသံ","Voice of my dolls")}</h3><div class="sk dvs">${VOICES.map(v=>`<button data-dv="${v[0]}">${L(v[1],v[2])}</button>`).join("")}</div>`:""}${two("hold",L("ကြွေပစ်နည်း","How to throw"),L("ဆွဲပစ်","Pull the bar"),L("ခွက်ကို ဖိပစ်","Hold the bowl"))}${two("rt",L("ခွက်နဲ့ အားတိုင်း","Bowl and bar"),L("ဘယ်ဘက်","Left"),L("ညာဘက်","Right"))}${inG?`<h3>${L("ဘာသာစကား","Language")}</h3><div class="sg" data-g="lang" data-nt><button data-v="my">မြန်မာ</button><button data-v="en">English</button></div>`:""}`,[["ပိတ်မယ်","r"]]);
   const box=$("box"),keepIt=(k,v)=>{try{localStorage.setItem(KEY+k,v)}catch(x){}},p=()=>{box.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-checked",pref[b.dataset.k]));box.querySelectorAll("[data-g] button").forEach(b=>{const g=b.parentNode.dataset.g;b.setAttribute("aria-pressed",g==="lang"?b.dataset.v===LANG:+b.dataset.v===+pref[g])})};p();
   const dvs=box.querySelector(".dvs"),dp=()=>dvs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dv===myVoice()));
   if(dvs){dp();dvs.onclick=e=>{const v=e.target.closest("button")?.dataset.dv;if(!v)return;prog.dv=v;keep();shareVoice();dp();buzz(15);sayDoll(v,"out");if(isNet()&&net.id)sig({k:"sk",s:mySkin(),b:myBowl(),c:myCuff(),m:myMap(),v})}}
-  box.querySelector(".sw2").onclick=e=>{const k=e.target.closest("[data-k]")?.dataset.k;if(!k)return;pref[k]=!pref[k];keepIt(k==="pct"?"-p":k[0],+pref[k]);p();snd();if(k==="snd")sfx("coin");if(k==="vib")buzz(60);if(k==="hand"&&!pref.hand)handGo("off")};
+  box.querySelector(".sw2").onclick=e=>{const k=e.target.closest("[data-k]")?.dataset.k;if(!k)return;pref[k]=!pref[k];keepIt({pct:"-p",col:"-c",line:"-l"}[k]||k[0],+pref[k]);if(k==="col"||k==="line")draw();p();snd();if(k==="snd")sfx("coin");if(k==="vib")buzz(60);if(k==="hand"&&!pref.hand)handGo("off")};
   box.querySelectorAll("[data-g]").forEach(d=>d.onclick=e=>{
     const v=e.target.closest("button")?.dataset.v,g=d.dataset.g;if(v===undefined)return;
     if(g==="lang"){if(v===LANG)return;keepIt("l",v);try{if(S&&!S.tut&&S.phase!=="end")sessionStorage.setItem("paseit2go",isNet()?"net":"own")}catch(x){}return location.reload()}      // the match goes on by itself afterwards
@@ -1072,6 +1072,7 @@ const YARD=[[37,153],[153,37]],FACE=[[153,143],[37,33]],SEAT=[[-13,-12],[13,-12]
   });
   $("base").innerHTML=h;
 }
+const midO={},midOf=x=>{if(midO[x]===undefined)try{const c=document.createElement("canvas").getContext("2d");c.font="700 100px "+getComputedStyle($("bd")).fontFamily;const m=c.measureText(x);midO[x]=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/200}catch(e){midO[x]=.33}return midO[x]};
 const ROADC=["#35c46a","#3f9dff","#ff8f2e","#d765ff"];
 /* where the places to go stand close together the first tap shows that corner large; the second chooses. X puts it away */
 let ZM="";
@@ -1126,16 +1127,16 @@ function draw(hide=[]){
   if(cur!==null){
     const n=S.pool.findIndex(m=>m.v===cur),used={},from={};
     S.pos[t].forEach((q,i)=>{
-      const to=dest(i,{v:cur});if(to===null||from[q])return;from[q]=1;const co=ROADC[i%4];
+      const to=dest(i,{v:cur});if(to===null||from[q])return;from[q]=1;const co=pref.col?ROADC[i%4]:t?"#c98a10":"#c8281c";
       let[x,y]=mid(t,to);const k=x+","+y,u=used[k]=(used[k]||0)+1;x+=(u-1)*(t?-13:13);
       targets.push({x,y,n,i});road.push([q,to,i,co,x,y]);
     });
   }
   { const px=$("bd").clientWidth/196||1.8;for(const[q,,i,co,x,y]of road){const o=targets.find(o=>o.i===i),z=zNear(o,px).length>1,w=z?5:7,[a,b]=mid(t,q);
-    h+=`<g class="dest"><circle cx="${x}" cy="${y}" r="${w-(z?.7:0)}" fill="#fffbe6" stroke="${co}" stroke-width="${z?1.5:2.6}"/><text x="${x}" y="${y+w*.36}" font-size="${(cur>9?1:1.150)*w}" font-weight="700" text-anchor="middle" fill="#3a1405">${mm(cur)}</text></g>`+(road.length>1?`<circle cx="${a-4.500}" cy="${b-7}" r="2.500" fill="${co}" stroke="#fff" stroke-width=".9"/>`:"")} }
+    h+=`<g class="dest"><circle cx="${x}" cy="${y}" r="${w-(z?.7:0)}" fill="#fffbe6" stroke="${co}" stroke-width="${z?1.5:2.6}"/><text x="${x}" y="${y+midOf(mm(cur))*(cur>9?.850:1.150)*w}" font-size="${(cur>9?.850:1.150)*w}" font-weight="700" text-anchor="middle" fill="#3a1405">${mm(cur)}</text></g>`+(pref.col&&road.length>1?`<circle cx="${a-4.500}" cy="${b-7}" r="2.500" fill="${co}" stroke="#fff" stroke-width=".9"/>`:"")} }
   $("dyn").innerHTML=h.replace("\0",road.map(([q,to,i,co,x,y])=>{
     const f=(i-1.5)*1.5,l=[];for(let k=q;k<to;k++)l.push(mid(t,k));l.push([x-f,y-f]);const d="M"+l.map(([a,b])=>`${(a+f).toFixed(1)} ${(b+f).toFixed(1)}`).join("L"),[a,b]=l[0];
-    return`<g class="road" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#1c0704" stroke-width="3.400" opacity=".6"/><path d="${d}" stroke="${co}" stroke-width="1.900"/><ellipse cx="${a}" cy="${b+4}" rx="7" ry="4" fill="${co}" stroke="#1c0704" stroke-width=".7"/></g>`}).join(""));if(ZM&&ZM!==zKey())zShut();ring();drawFaces();drawPot();
+    return(pref.line?`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#1c0704" stroke-width="3.400" opacity=".6"/><path d="${d}" stroke="${co}" stroke-width="1.900"/></g>`:"")+(pref.col?`<ellipse cx="${a}" cy="${b+4}" rx="7" ry="4" fill="${co}" stroke="#1c0704" stroke-width=".7"/>`:"")}).join(""));if(ZM&&ZM!==zKey())zShut();ring();drawFaces();drawPot();
   drawThrows(movable,open,cur);
   drawBowl();$("cup").classList.toggle("on",S.phase==="throw"&&!busy&&!away());drawPull();
   if(tag&&!hide.length){const[a,b]=mid(tag.t,tag.p);$("dyn").insertAdjacentHTML("beforeend",tagSvg(a,b+2,tag.n))}
@@ -4018,7 +4019,7 @@ $("bRec").onclick=topList;
 $("bBack").onclick=()=>S?.tut?unlearn():net.watch?quit():isNet()?dialog("<h2>ပွဲက ထွက်မလား?</h2><p>"+(net.rank?`ထွက်ရင် ကြယ် ၁ ပွင့် ချက်ချင်း လျော့ပြီး နောက်ပွဲအတွက် ${mm(nextWait())} မိနစ် စောင့်ရမယ်။`:"ထွက်ရင် ရှုံးပြီး လောင်ကြေး ဆုံးမယ်။")+" အချိန်က ဆက်သွားနေတယ်။</p>",[["ဆက်ကစားမယ်","r"],["ကစားနည်း","",howTo],["ထွက်မယ်","q",()=>quit()]]):dialog("<h2>ပွဲကို ရပ်ထားမလား?</h2><p>နောက်မှ ဆက်ကစားလို့ရတယ်။</p>",[["ဆက်ကစားမယ်","r"],["ကစားနည်း","",howTo],["ပင်မစာမျက်နှာ","q",()=>{gen++;busy=false;show("home")}]]);
 const snd=()=>{$("bMus").innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>${pref.mus?'<path d="M16.500 8.500a5 5 0 010 7M19 6a9 9 0 010 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;$("bSnd").innerHTML=$("bSet").innerHTML};
 $("bSnd").onclick=soundBox;$("bMus").onclick=()=>{pref.mus=!pref.mus;snd();$("bMus").setAttribute("aria-pressed",pref.mus);buzz(15);if(pref.mus)try{audio()}catch(e){}};$("bSkin").onclick=skinBox;
-try{pref.snd=localStorage.getItem(KEY+"s")!=="0";pref.hand=localStorage.getItem(KEY+"h")!=="0";pref.vib=localStorage.getItem(KEY+"v")!=="0";for(const[k,i]of[["pct","-p"],["hold","-w"],["rt","-r"]])pref[k]=localStorage.getItem(KEY+i)==="1"}catch(e){}snd();setWay();
+try{pref.snd=localStorage.getItem(KEY+"s")!=="0";pref.hand=localStorage.getItem(KEY+"h")!=="0";pref.vib=localStorage.getItem(KEY+"v")!=="0";pref.col=localStorage.getItem(KEY+"-c")!=="0";for(const[k,i]of[["line","-l"],["pct","-p"],["hold","-w"],["rt","-r"]])pref[k]=localStorage.getItem(KEY+i)==="1"}catch(e){}snd();setWay();
 /* ---------- the throw: pull the bar down and let go, as with a cue ----------
    A short pull leaves more cowries face down, a long one turns more of them up. Half way is the old chance.
    Twenty levels, each with its own chance; under the first mark nothing is thrown. */
