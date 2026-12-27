@@ -328,6 +328,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #bLv em{display:flex;align-items:center;justify-content:center;gap:2px;width:max-content;margin:0 auto 3px;padding:1px 6px 1px 12px;border-radius:12px;background:#ffd662;color:#5c1206;font-style:normal;font-size:12.5px;line-height:1.6}#bLv em svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3}#pmc #bLv{display:grid;gap:0}#pmc #bLv>i>svg{height:86%;width:auto;max-width:92%;filter:drop-shadow(0 4px 8px #3a0a02)}
 .mdx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.mdx button{display:grid;justify-items:center;align-content:start;gap:3px;padding:12px 8px;border-radius:16px;border:2px solid #6b4218;background:#2a1008}.mdx [aria-pressed=true]{border-color:#8be36a;background:#40200c}.mdx i{height:84px;display:grid;place-items:center}.mdx i img,.mdx i svg{width:auto;height:84px;margin:0}.mdx b{font-size:16.5px;color:#ffe9a8;line-height:1.5}.mdx small{font-size:13px;line-height:1.55;color:#d9b383}
 .shw button{background:#2a1008;border:2px solid #6b4218;border-radius:12px;padding:8px 4px 5px;display:grid;justify-items:center;align-content:space-between;gap:4px;min-width:0}.shw [aria-expanded=true]{border-color:#ffd662;background:#40200c}#shl{margin-top:8px}#shl[hidden]{display:none}
+#box .sg{margin:6px auto 0}#box .sk{margin-bottom:12px}
 /* smaller buttons and goods */
 #nav{height:calc(84px + env(safe-area-inset-bottom,0px));padding:7px max(9%,calc(50% - 150px)) 0;gap:12px}#nav .ic{height:46px;border-radius:12px;margin-bottom:2px}#nav .ic img,#nav .ic svg{width:44px;height:35px}#nav .h{font-size:12.5px}#nav .new::after{width:14px;height:14px}
 #shop,#pm{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}#dlg.nv{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}#dlg.nv #box{max-height:calc(100dvh - 112px)}
@@ -1103,7 +1104,7 @@ function ending(won){
 function win(){
   busy=false;draw();buzz([80,60,80,60,200]);sfx(S.turn&&S.mode!=="two"?"lose":"win");count("play");if(!S.turn)count("win");
   const w=S.turn,mode=S.mode,isN=mode==="net";let g=null,rank=false;
-  let st=0;const foe=net.opp,page=net.page||"pm",q4=net.q4,rm=net.rm,mid=net.id;if(mode==="net"){const f=net;S.opp=f.name;S.opic=f.pic;claimEnd(w?f.opp:f.cap,"win");S.foe=f.opp;rank=!!f.rank;({st,g}=settle(w===0,"win"))}
+  let st=0;const foe=net.opp,page=net.page||"pm",q4=net.q4,rm=net.rm,mid=net.id,fun=net.fun;if(mode==="net"){const f=net;S.opp=f.name;S.opic=f.pic;claimEnd(w?f.opp:f.cap,"win");S.foe=f.opp;rank=!!f.rank;({st,g}=settle(w===0,"win"))}
   let more="";
   if(g?.bowl)more=wonBowl(g.bowl);
   if(st)more+=`<p class="gift">${shellNum((w?"-":"+")+st)}</p>`;
@@ -1113,7 +1114,7 @@ function win(){
   }
   more+=xpEnd(g)+endRow();
   const good=w===0||mode==="two";later(()=>{dialog(`${g?.up?"":endPic(good)}<h2>${S.four?(w?L("မင်းတို့အဖွဲ့ ရှုံးသွားပါပြီ","Your team lost"):"မင်းတို့အဖွဲ့ နိုင်ပါပြီ!"):good?who(w)+" နိုင်ပါပြီ!":"မင်း ရှုံးသွားပါပြီ"}</h2>${good||S.four?"":`<p class="wh">${vsAi()?"ကွန်ပျူတာ နိုင်သွားပါပြီ":who(w)+" နိုင်ပါပြီ!"}</p>`}<p>${S.why}</p>${more}`,
-    isN&&rm?[[L("ပွဲခန်းကို ပြန်မယ်","Back to the room"),"r",()=>backRoom(mid,rm)],["ပင်မစာမျက်နှာ","q",()=>show("home")]]:isN?[...(page==="lv"?[["နောက်တစ်ပွဲ ရှာမယ်","r",()=>{show("lv");q4?find4():find()}]]:[]),...(syncBots(),S.four||friends[S.foe]?[]:[["သူငယ်ချင်း ထည့်မယ်","",()=>{befriend(foe).then(()=>info("ပို့ပြီးပါပြီ",""),()=>{});show(page)}]]),["ပြီးပြီ",page==="lv"?"q":"r",()=>show(page)]]:[["နောက်တစ်ပွဲ","r",()=>begin(mode)],["ပင်မစာမျက်နှာ","q",()=>{gen++;show("home")}]]);ending(good)},900);
+    isN&&rm?[[L("ပွဲခန်းကို ပြန်မယ်","Back to the room"),"r",()=>backRoom(mid,rm)],["ပင်မစာမျက်နှာ","q",()=>show("home")]]:isN?[...(page==="lv"?[["နောက်တစ်ပွဲ ရှာမယ်","r",()=>{show("lv");q4?find4():find()}]]:fun?[["နောက်တစ်ပွဲ ရှာမယ်","r",()=>{show("pm");findFun(fun)}]]:[]),...(syncBots(),S.four||friends[S.foe]?[]:[["သူငယ်ချင်း ထည့်မယ်","",()=>{befriend(foe).then(()=>info("ပို့ပြီးပါပြီ",""),()=>{});show(page)}]]),["ပြီးပြီ",page==="lv"||fun?"q":"r",()=>show(page)]]:[["နောက်တစ်ပွဲ","r",()=>begin(mode)],["ပင်မစာမျက်နှာ","q",()=>{gen++;show("home")}]]);ending(good)},900);
 }
 const RULES=`<h2>ကစားနည်း</h2><div id="tbl">${[[1,1],[5,1],[0,1],[6,1],[2],[3],[4]].map(([k,a])=>`<div><b>${NAME[k]}</b> ${mm(VAL[k])} ကွက်${a?"<br>ထပ်ပစ်ရ":""}</div>`).join("")}<div>ဖွင့်စေ့ <b>၁</b> စေ့ဆိုရင် တစ်ဆယ်</div></div><ul>
 <li>တစ်ဆယ် သို့မဟုတ် အစိတ်ကေ ကျမှ အရုပ် တစ်ကောင် တက်ရတယ်။</li>
@@ -1128,7 +1129,6 @@ const RULES=`<h2>ကစားနည်း</h2><div id="tbl">${[[1,1],[5,1],[0,1]
 <li>နောက်ဆုံးအရုပ် အိမ်ဝင်လို့ရတဲ့ ကြွေစေ့ ကျရင် အလိုအလျောက် ဝင်ပြီး ပွဲပြီးတယ်။</li>
 <li>အထွက်လမ်း ၈ ကွက်၊ အိမ်ဝင်လမ်းနဲ့ ပန်းအကွက်တွေမှာ ကိုယ့်အရုပ် ၂ ကောင်၊ ၃ ကောင်၊ ၄ ကောင် ထပ်ထားလို့ရတယ်။ အခြားအကွက်မှာ တစ်ကောင်ပဲ ရပြီး ကျော်သွားတော့ ရတယ်။</li>
 <li>အရုပ် ၄ ကောင်လုံး ထွက်ပြီးပေမဲ့ တစ်ခါမှ မစားရသေးတဲ့သူက ပစ်ပြီး သွားစရာအကွက် မရှိရင် ရှုံးတယ်။</li>
-<li>သူငယ်ချင်းနဲ့ Ranked Mode ကစားရင် တစ်ယောက်တည်းနဲ့ တစ်နေ့ ၃ ပွဲအထိ ကြယ်တွက်တယ်။</li>
 <li>Ranked Mode မှာ 1 V 1 ဒါမှမဟုတ် 2 V 2 ရွေးပြီး အဆင့်တူသူနဲ့ ကစားရတယ်။ နိုင်ရင် ကြယ် ၁ ပွင့် ရတယ်။ ဆက်တိုက် ၂ ပွဲ ရှုံးရင် ၁ ပွင့် လျော့တယ်။ ပွဲက ထွက်ရင် ၁ ပွင့် ချက်ချင်း လျော့ပြီး နောက်ပွဲအတွက် စောင့်ရတယ်။ အဆင့်ကြီး ၇ ဆင့် ရှိတယ် – ကြေး၊ ငွေ၊ ရွှေ၊ ကျောက်စိမ်း၊ နီလာ၊ ပတ္တမြား၊ စိန်။ အဆင့်ခွဲတစ်ခုမှာ ကြယ်ပြည့်ရင် နောက်တစ်ခု တက်တယ်။ အဆင့်ကြီးအသစ် ရောက်ရင် ရွှေဒင်္ဂါးနဲ့ အဆင့်ဘောင်ပါတဲ့ ဆုသေတ္တာ ရတယ်။ နိုင်တိုင်း ရွှေဒင်္ဂါး ၅၀ ရပြီး အဆင့်မြင့်လေ ပိုရလေ။ သူငယ်ချင်းပွဲမှာ ကြယ်မပါဘူး၊ လောင်ကြေးပဲ ပါတယ်။</li>
 <li>သူငယ်ချင်း ၄ ယောက်နဲ့ ၂ ယောက် ၁ ဖွဲ့ ကစားလို့ရတယ်။ တစ်ဖွဲ့တည်းက ၂ ယောက် အရုပ် ၄ ကောင်ကို အတူတူ သုံးပြီး တစ်ယောက်ပြီးမှ တစ်ယောက် ပစ်၊ ရွှေ့ရတယ်။ ၂ ယောက်လုံး ပြီးမှ ဟိုဘက်အဖွဲ့ အလှည့် ရောက်တယ်။</li>
 <li>ပွဲထဲက Setting မှာ ကြွေပစ်နည်း၊ ဘယ်ညာ၊ အသံ၊ ဘာသာစကားတွေ ပြောင်းလို့ရတယ်။</li>
@@ -1150,16 +1150,27 @@ let pmode="rk";try{if(localStorage.getItem(KEY+"-m")==="fun")pmode="fun"}catch(e
 const MODES={rk:["Ranked Mode",()=>emb(level())],fun:["Fun Mode",()=>'<svg viewBox="0 0 44 44"><use href="#coin"/></svg>']};
 function drawPm(){const m=MODES[pmode];$("bLv").innerHTML=`<i>${m[1]()}</i><span><em>Mode <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></em>${m[0]}${pmode==="rk"?`<small>${rkName(level())}</small>`:""}</span>`}
 function modeBox(){
-  const say={rk:L("အဆင့်တူသူနဲ့ ကစားပြီး ကြယ်နဲ့ EXP ရမယ်။","Play people of your rank for stars and EXP."),fun:L("သူငယ်ချင်းနဲ့ ကစားမယ်။ လောင်ကြေး ရွေးလို့ရတယ်။","Play with friends. You can choose a stake.")};
+  const say={rk:L("အဆင့်တူသူနဲ့ ကစားပြီး ကြယ်နဲ့ EXP ရမယ်။","Play people of your rank for stars and EXP."),fun:L("အွန်လိုင်းက ကစားသူနဲ့ ကစားမယ်။ လောင်ကြေး ရွေးလို့ရတယ်။","Play people online. You can choose a stake.")};
   dialog(`<h2>Mode</h2><div class="mdx">${Object.entries(MODES).map(([k,m])=>`<button data-m="${k}" aria-pressed="${k===pmode}"><i>${m[1]()}</i><b>${m[0]}</b><small>${say[k]}</small></button>`).join("")}</div>`,[["ပိတ်မယ်","q"]]);
   $("box").querySelector(".mdx").onclick=e=>{const k=e.target.closest("button")?.dataset.m;if(!k)return;pmode=k;try{localStorage.setItem(KEY+"-m",k)}catch(x){}sfx("tap");$("dlg").hidden=true;drawPm()};
 }
 /* a room for friends: nothing of it is written down, no stars and no skill points */
+let fk=2,fst=0;try{const v=JSON.parse(localStorage.getItem(KEY+"-f"));if(v){fk=v.k===4?4:2;fst=STAKES.includes(v.st)?v.st:0}}catch(e){}
+function findFun(o){
+  if(prog.shells<o.st)return info("ရွှေဒင်္ဂါး မလုံလောက်ပါ",L("လောင်ကြေး လျှော့ပြီး ပြန်စပါ။","Lower the stake and start again."),funBox);
+  o.k===4?find4(null,o):find(o);
+}
+function funBox(){
+  if(fst>prog.shells)fst=0;
+  dialog(`<h2>Fun Mode</h2><p>${L("အွန်လိုင်းက ကစားသူနဲ့ တွဲပေးမယ်။ ကြယ်၊ EXP၊ မှတ်တမ်း မပါဘူး။","You meet a player online. No stars, EXP or records.")}</p><div class="sg">${[2,4].map(k=>`<button data-k="${k}" aria-pressed="${k===fk}">${k===2?"1 V 1":"2 V 2"}</button>`).join("")}</div><h3>${L("လောင်ကြေး","Stake")}</h3><div class="sk">${STAKES.map(v=>`<button data-v="${v}" aria-pressed="${v===fst}" ${v>prog.shells?"disabled":""}>${v?shellNum(v):L("မပါ","None")}</button>`).join("")}</div>`,[[L("ပွဲ ရှာမယ်","Find a match"),"r",()=>findFun({k:fk,st:fst})],["ပိတ်မယ်","q"]]);
+  const set=f=>e=>{const b=e.target.closest("button");if(!b||b.disabled)return;f(b.dataset);try{localStorage.setItem(KEY+"-f",JSON.stringify({k:fk,st:fst}))}catch(x){}sfx("tap");funBox()};
+  $("box").querySelector(".sg").onclick=set(d=>fk=+d.k);$("box").querySelector(".sk").onclick=set(d=>fst=+d.v);
+}
 const openFun=k=>online("pm",()=>openRoom({k,t:"st",stake:0}));
 function roomPick(){
   dialog(`<h2>Room</h2><p>${L("မှတ်တမ်း၊ ကြယ်၊ EXP မပါဘူး။","No records, stars or EXP.")}</p>`,[[L("၂ ယောက် ကစားမယ် (1 V 1)","Two players (1 V 1)"),"r",()=>openFun(2)],[L("၄ ယောက် ကစားမယ် (2 V 2)","Four players (2 V 2)"),"",()=>openFun(4)],["ပိတ်မယ်","q"]]);
 }
-$("bLv").onclick=modeBox;$("pgo").onclick=()=>pmode==="rk"?show("lv"):openFun(2);$("lvx").onclick=()=>show("pm");$("bPlay").onclick=()=>show("pm");$("pmx").onclick=()=>show("home");
+$("bLv").onclick=modeBox;$("pgo").onclick=()=>pmode==="rk"?show("lv"):online("pm",funBox);$("lvx").onclick=()=>show("pm");$("bPlay").onclick=()=>show("pm");$("pmx").onclick=()=>show("home");
 
 /* ---------- online: own account, same-level opponents, friends and stakes (Firebase) ----------
    Each phone shows its own player as red at the bottom. A match is a numbered list of events
@@ -1174,7 +1185,7 @@ const FIREBASE={
   messagingSenderId:"105780471413",
   appId:"1:105780471413:web:2544d4c29390c2f438fa3c"
 };
-const CDN="https://www.gstatic.com/firebasejs/10.12.2/firebase-",STAKES=[0,50,250,500,2500],GIFT=250,RV=11;   // RV: rules version
+const CDN="https://www.gstatic.com/firebasejs/10.12.2/firebase-",STAKES=[0,50,250,500,2500],GIFT=250,RV=12;   // RV: rules version
 const NETOK=!window.claude;                     // the copy inside Claude cannot reach the server
 let db=null,auth=null,me=null,net={},friends={},asks={},calls={},offs=[],skew=0;
 const T=()=>firebase.database.ServerValue.TIMESTAMP,srv=()=>Date.now()+skew;
@@ -1518,12 +1529,12 @@ function mref(id,path=""){
   };
 }
 let lastBot="";
-async function meetBot(stop){
+async function meetBot(stop,fun){
   const my=prog.stars,L=level(),h=hourNow(),inNow=botsIn(h).map(i=>"~"+i).filter((k,_,q)=>k!==lastBot||q.length===1);
   let all=[];try{all=botList(await realPlayers())}catch(e){}
   const near=all.filter(b=>inNow.includes(b.k)&&b.s<=my&&L-lvOf(b.s)<=2).sort((a,b)=>b.s-a.s)[0];
   const k=near?near.k:inNow[Math.random()*inNow.length|0],s=near?near.s:Math.max(0,my-botGap(+k.slice(1),h));
-  lastBot=k;metAt[k]=s;stop();botMatch(k,{stake:0,lv:1});
+  lastBot=k;metAt[k]=s;stop();botMatch(k,fun?{stake:fun.st,fun:1}:{stake:0,lv:1});
 }
 function botMatch(k,o){
   const id=k+"_"+Date.now().toString(36),first=Math.random()<.5,n=BOTS[+k.slice(1)].n;
@@ -1598,12 +1609,14 @@ setInterval(()=>{if(!me||$("net").hidden)return;syncBots();const k=JSON.stringif
 
 /* finding a player of the same level; after 20 seconds the nearest level will do */
 let finding=null;
-function find(){
-  if(banLeft())return banBox();
-  const f=finding={t0:Date.now(),all:{},late:27000+Math.random()*7000},all=db.ref("queue"),mine=db.ref("queue/"+me.uid);
+/* fun: {k: 1 V 1 or 2 V 2 as 2 or 4 people, st: stake}: only people who chose the same meet, whatever their rank */
+const grp=v=>+v?.g||0;
+function find(fun){
+  if(!fun&&banLeft())return banBox();
+  const f=finding={t0:Date.now(),all:{},late:27000+Math.random()*7000,again:()=>find(fun)},all=db.ref("queue"),mine=db.ref("queue/"+me.uid);
   const stop=()=>{if(finding!==f)return;finding=null;clearInterval(f.iv);all.off("value",f.h);mine.onDisconnect().cancel();mine.remove()};f.stop=stop;
-  busyBox(`${rkName(level())} ကစားသူ ရှာနေတယ်`,stop);
-  mine.onDisconnect().remove();mine.set({lvl:level(),name:me.name,v:RV,at:T()}).catch(()=>{stop();info("ရှာလို့မရပါ",OFF)});
+  busyBox(fun?L("Fun Mode ကစားသူ ရှာနေတယ်","Looking for a Fun Mode player"):`${rkName(level())} ကစားသူ ရှာနေတယ်`,stop);
+  mine.onDisconnect().remove();mine.set({lvl:level(),name:me.name,v:RV,at:T(),...(fun?{g:fun.st+1}:{})}).catch(()=>{stop();info("ရှာလို့မရပါ",OFF)});
   f.h=all.on("value",s=>{f.all={};each(s,(k,v)=>f.all[k]=v)});
   f.iv=setInterval(async()=>{
     const own=f.all[me.uid];if(finding!==f||!own||f.work)return;
@@ -1616,16 +1629,16 @@ function find(){
         else if((f.idle=(f.idle||0)+1)>12){f.idle=0;await mine.child("m").remove()}
         return;
       }
-      if(Date.now()-f.t0>20000)$("box").querySelector("h2").textContent="အနီးဆုံးအဆင့် ကစားသူ ရှာနေတယ်";
-      const c=Object.entries(f.all).filter(([k,v])=>k<me.uid&&!v.m&&v.v===RV&&(v.lvl===own.lvl||srv()-Math.min(v.at,own.at)>20000))
+      if(!fun&&Date.now()-f.t0>20000)$("box").querySelector("h2").textContent="အနီးဆုံးအဆင့် ကစားသူ ရှာနေတယ်";
+      const c=Object.entries(f.all).filter(([k,v])=>k<me.uid&&!v.m&&v.v===RV&&grp(v)===grp(own)&&(fun||v.lvl===own.lvl||srv()-Math.min(v.at,own.at)>20000))
         .sort((x,y)=>Math.abs(x[1].lvl-own.lvl)-Math.abs(y[1].lvl-own.lvl))[0];
-      if(!c&&Date.now()-f.t0>f.late&&(await mine.child("m").transaction(v=>v===null?"~":undefined)).committed){if(finding===f)await meetBot(stop);return}
+      if(!c&&Date.now()-f.t0>f.late&&(await mine.child("m").transaction(v=>v===null?"~":undefined)).committed){if(finding===f)await meetBot(stop,fun);return}
       if(!c)return;
       const id=db.ref("matches").push().key,claim=k=>db.ref(`queue/${k}/m`).transaction(v=>v===null?id:undefined).then(r=>r.committed,()=>false);
       if(!await claim(me.uid))return;
       if(finding!==f)return;
       if(await claim(c[0])){
-        await db.ref("matches/"+id).set({a:me.uid,b:c[0],an:me.name,bn:safe(c[1].name),stake:0,lv:1,v:RV,at:T()});
+        await db.ref("matches/"+id).set({a:me.uid,b:c[0],an:me.name,bn:safe(c[1].name),...(fun?{stake:fun.st,fun:1}:{stake:0,lv:1}),v:RV,at:T()});
         stop();startMatch(id);
       }else await mine.child("m").remove();
     }catch(e){}finally{f.work=false}
@@ -1642,9 +1655,9 @@ async function startMatch(id,mic){
     const p4=!!m.s0,seat=p4?seatOf(m,me.uid):0,host=p4?seat<2:m.a===me.uid,stake=STAKES.includes(m.stake)?m.stake:0,old=prog.match?.id===id;let rank=!!m.lv||!!m.rk;
     if(m.rk&&!m.q4){const foes=p4?foesOf([m.s0,m.s1,m.s2,m.s3],seat):[host?m.b:m.a];rank=old?!!prog.match.rank:pairOk(foes);if(rank&&!old)pairUp(foes)}
     if(prog.match?.id!==id){prog.match={id,stake,rank,...(from?{rm:clean({o:{k:from.o.k,t:from.o.t,stake:from.o.stake||0},s:from.s})}:{})};prog.shells-=stake;keep()}
-    net={id,host,stake,rank,opp:host?m.b:m.a,cap:p4?(host?m.a:m.b):me.uid,caps:[m.a,m.b],me:seat,q4:!!m.q4,soft:!!m.rk,page:rank&&!(m.rk&&!m.q4)?"lv":"pm",name:p4?L("ဟိုဘက်အဖွဲ့","The other team"):safe(host?m.bn:m.an)||"ကစားဖော်",n:0,log:{},live:true,miss:0,t0:srv(),rm:prog.match.rm};talkEnd();
+    net={id,host,stake,rank,opp:host?m.b:m.a,cap:p4?(host?m.a:m.b):me.uid,caps:[m.a,m.b],me:seat,q4:!!m.q4,soft:!!m.rk,fun:m.fun?{k:p4?4:2,st:stake}:null,page:rank&&!(m.rk&&!m.q4)?"lv":"pm",name:p4?L("ဟိုဘက်အဖွဲ့","The other team"):safe(host?m.bn:m.an)||"ကစားဖော်",n:0,log:{},live:true,miss:0,t0:srv(),rm:prog.match.rm};talkEnd();
     const mine=net,ev=mref(id,"/ev"),end=mref(id,"/end");
-    if(p4){if(seat<0)throw 0;await seats4(net,m);if(m.q4&&!old)await versus(mine,m)}else{const u=await userOf(net.opp).catch(()=>null)||{};net.skin=SK(u.skin);net.cuff=u.cuff;net.bowl=BK(u.bowl);net.pic=picOf(u.pic);net.map=u.map;if(m.lv&&!old)await versus(mine,m,u)}
+    if(p4){if(seat<0)throw 0;await seats4(net,m);if((m.q4||m.fun)&&!old)await versus(mine,m)}else{const u=await userOf(net.opp).catch(()=>null)||{};net.skin=SK(u.skin);net.cuff=u.cuff;net.bowl=BK(u.bowl);net.pic=picOf(u.pic);net.map=u.map;if((m.lv||m.fun)&&!old)await versus(mine,m,u)}
     if(net!==mine)return mic?.stop();
     await rebuild();
     const h=ev.on("child_added",s=>{const k=s.key,v=s.val();if(/^[cr]/.test(k))hearSide(mine,k,v);else mine.log[k]=v}),g=end.on("value",s=>{const v=s.val();if(v&&net===mine){if(S?.phase==="end")return;if(v.why!=="win")settle(v.w===mine.cap,v.why);else setTimeout(()=>{if(net===mine)settle(v.w===mine.cap,"done")},7000)}});
@@ -1786,7 +1799,7 @@ setInterval(()=>{                                // the computer's seats
   const now=Date.now();
   if(!m.ct){m.ct=now+900+Math.random()*1500+people().indexOf(S.me)*6000;return}
   if(now<m.ct)return;let e;
-  if(S.phase==="throw"){S.hard=m.q4?Math.round(prog.sk??.7):1;e={t:"throw",k:toss(botPull())}}else{if(!anyMove())return;const q=m.q4?prog.sk??.7:1;S.hard=(q|0)+(Math.random()<q%1?1:0);const b=lastHome()||think();e={t:"move",n2:b.n,i:b.i}}
+  if(S.phase==="throw"){S.hard=m.q4||m.fun?Math.round(prog.sk??.7):1;e={t:"throw",k:toss(botPull())}}else{if(!anyMove())return;const q=m.q4||m.fun?prog.sk??.7:1;S.hard=(q|0)+(Math.random()<q%1?1:0);const b=lastHome()||think();e={t:"move",n2:b.n,i:b.i}}
   m.ct=now+5000;db.ref(`matches/${m.id}/ev/${m.n+1}`).set({...e,at:T()}).catch(()=>{if(net===m)rebuild()});
 },150);
 /* the pictures of a side stand next to each other */
@@ -1861,7 +1874,7 @@ function hear4(mine,k,v){                       // a message or a voice signal f
 let room=null,backTo=null;const cards={},SAYT=5000;
 const seatsFor=o=>o.t==="pt"?["s0","s1"]:o.k===2?["s0","s2"]:["s0","s1","s2","s3"];
 const seatKey=(s,u=me.uid)=>["s0","s1","s2","s3"].find(k=>s?.[k]?.u===u);
-const modeText=o=>`${o.k===2?"1 V 1":"2 V 2"} – ${o.t==="st"?"Fun Mode"+(STAKES.includes(o.stake)&&o.stake?` (${L("လောင်ကြေး","stake")} ${mm(o.stake)})`:""):"Ranked Mode"}`;
+const modeText=o=>`${o.k===2?"1 V 1":"2 V 2"} – ${o.t==="st"?"Room"+(STAKES.includes(o.stake)&&o.stake?` (${L("လောင်ကြေး","stake")} ${mm(o.stake)})`:""):"Ranked Mode"}`;
 /* stars between friends: three matches a day with the same person */
 const pairN=u=>prog.fg?.d===day(srv())?prog.fg.c?.[u]||0:0;
 const foesOf=(list,seat)=>list.filter((x,i)=>(i>>1)!==(seat>>1)&&x&&x.u!==PC).map(x=>x.u);
@@ -1930,7 +1943,7 @@ function sayOn(u,i){const r=room,t=sayOf(i);if(!r||!t)return;const o=r.say[u]={t
 const setO=o=>{const r=room;if(!r?.host||r.busy||r.look)return;r.o={...r.o,...o};drawRoom();return db.ref(`rooms/${r.id}/o`).set(r.o).catch(()=>{})};
 function drawRoom(){
   const r=room;if(!r||$("room").hidden)return;const o=r.o,ks=seatsFor(o),pt=o.t==="pt",sit=ks.map(k=>r.s[k]).filter(Boolean),n=sit.length;
-  $("rti").textContent=pt?"အဖွဲ့ဖော်နဲ့ ရှာမယ်":"Room";
+  $("rti").textContent=pt?"အဖွဲ့ဖော်နဲ့ ရှာမယ်":"ပွဲခန်း";
   $("rmo").textContent=modeText(o);
   const seat=k=>{
     const x=r.s[k];if(!x)return`<button class="se em0" data-s="${k}"><span class="av pl0">+</span><b>လစ်လပ်နေတယ်</b><small>${pt?"":"ဒီနေရာ ယူမယ်"}</small></button>`;
@@ -2040,13 +2053,13 @@ function playRank(){
   dialog(`<h2>2 V 2 Ranked Mode</h2><p>အဖွဲ့ဖော်ကို ဘယ်လို ရွေးမလဲ?</p>`,[["တစ်ယောက်တည်း ရှာမယ်","r",()=>find4()],["သူငယ်ချင်းနဲ့ ဝင်မယ်","",()=>openRoom({k:4,t:"pt",stake:0})],["နောက်သို့","q"]]);
 }
 function stopLook(r=room){finding?.stop();if(r){r.look=false;if(r.host&&!r.go)db.ref(`rooms/${r.id}/o`).set({...r.o,f:null}).catch(()=>{});drawRoom()}}
-function find4(r){
-  if(banLeft())return banBox();
+function find4(r,fun){
+  if(!fun&&banLeft())return banBox();
   const mate=r&&seatsFor(r.o).map(k=>r.s[k]).find(x=>x&&x.u!==me.uid);if(r&&!mate)return;
-  const f=finding={t0:Date.now(),all:{},late:27000+Math.random()*7000,again:()=>find4()},all=db.ref("queue4"),mine=db.ref("queue4/"+me.uid);
+  const f=finding={t0:Date.now(),all:{},late:27000+Math.random()*7000,again:()=>find4(null,fun)},all=db.ref("queue4"),mine=db.ref("queue4/"+me.uid);
   const stop=()=>{if(finding!==f)return;finding=null;clearInterval(f.iv);all.off("value",f.h);mine.onDisconnect().cancel();mine.remove().catch(()=>{})};f.stop=stop;
-  if(r){r.look=true;db.ref(`rooms/${r.id}/o`).set({...r.o,f:1}).catch(()=>{});drawRoom()}else busyBox("2 V 2 ကစားသူ ရှာနေတယ်",stop);
-  const e={lvl:level(),name:me.name,v:RV,at:T()};if(mate){e.p=mate.u;e.pn=safe(mate.n)}
+  if(r){r.look=true;db.ref(`rooms/${r.id}/o`).set({...r.o,f:1}).catch(()=>{});drawRoom()}else busyBox(fun?L("Fun Mode ကစားသူ ရှာနေတယ်","Looking for Fun Mode players"):"2 V 2 ကစားသူ ရှာနေတယ်",stop);
+  const e={lvl:level(),name:me.name,v:RV,at:T(),...(fun?{g:fun.st+1}:{})};if(mate){e.p=mate.u;e.pn=safe(mate.n)}
   mine.onDisconnect().remove();mine.set(e).catch(x=>{stop();if(r)stopLook(r);info("ရှာလို့မရပါ","Firebase Rules အသစ် တင်ထားလား စစ်ပါ။"+why(x))});
   f.h=all.on("value",s=>{f.all={};each(s,(k,v)=>f.all[k]=v)});
   const go=id=>{if(r){finding===f&&stop();r.look=false;db.ref(`rooms/${r.id}/m`).set(id).catch(()=>{})}else{stop();startMatch(id)}};
@@ -2058,7 +2071,7 @@ function find4(r){
         if(s.exists())go(own.m);else if((f.idle=(f.idle||0)+1)>12){f.idle=0;await mine.child("m").remove()}
         return;
       }
-      const wait=v=>srv()-v.at>20000,l=Object.entries(f.all).filter(([k,v])=>k!==me.uid&&!v.m&&v.v===RV&&(v.lvl===own.lvl||wait(v)&&wait(own)));
+      const wait=v=>srv()-v.at>20000,l=Object.entries(f.all).filter(([k,v])=>k!==me.uid&&!v.m&&v.v===RV&&grp(v)===grp(own)&&(fun||v.lvl===own.lvl||wait(v)&&wait(own)));
       const late=Date.now()-f.t0>f.late;
       if(Date.now()-f.t0<f.late+12000&&l.some(([k,v])=>v.at<own.at||v.at===own.at&&k<me.uid))return;       // an older one does it
       l.sort((x,y)=>Math.abs(x[1].lvl-own.lvl)-Math.abs(y[1].lvl-own.lvl));
@@ -2072,7 +2085,7 @@ function find4(r){
       const id=db.ref("matches").push().key,claim=k=>db.ref(`queue4/${k}/m`).transaction(v=>v===null?id:undefined).then(r=>r.committed,()=>false);
       if(!await claim(me.uid))return;if(finding!==f)return;
       for(const k of took)if(!await claim(k)){await mine.child("m").remove();return}
-      await db.ref("matches/"+id).set(doc4(q,{rk:1,q4:1}));go(id);
+      await db.ref("matches/"+id).set(doc4(q,fun?{stake:fun.st,fun:1}:{rk:1,q4:1}));go(id);
     }catch(x){}finally{f.work=false}
   },700);
 }
@@ -2929,7 +2942,7 @@ async function versus(mine,m,u){
   const me1={n:me.name,pic:prog.pic,fr:myFrame(),l:level()},foe=x=>({n:x.n,pic:x.pic,fr:x.fr,l:x.lvl||1}),el=$("vs");
   const L1=mine.seats?[me1,foe(mine.seats[mine.me<2?1-mine.me:5-mine.me])]:[me1],R1=mine.seats?(mine.me<2?[2,3]:[0,1]).map(i=>foe(mine.seats[i])):[{n:mine.name,pic:mine.pic,fr:u?.fr,l:+u?.lvl||1}];
   const card=p=>`<div class="vc">${face(p.pic,"av",p.fr)}<b data-nt>${safe(p.n)}</b><span>${emb(p.l)}${rkName(p.l)}</span></div>`;
-  el.innerHTML=`<div class="vh">${m.q4?"2 V 2":"1 V 1"} Ranked Mode</div><div class="vl${mine.seats?" two":""}">${L1.map(card).join("")}</div><i>VS</i><div class="vr${mine.seats?" two":""}">${R1.map(card).join("")}</div><div class="vb"></div>`;
+  el.innerHTML=`<div class="vh">${mine.seats?"2 V 2":"1 V 1"} ${m.fun?"Fun Mode":"Ranked Mode"}</div><div class="vl${mine.seats?" two":""}">${L1.map(card).join("")}</div><i>VS</i><div class="vr${mine.seats?" two":""}">${R1.map(card).join("")}</div><div class="vb"></div>`;
   $("dlg").hidden=true;el.hidden=false;buzz([60,60,120]);sfx("chest");
   await new Promise(r=>setTimeout(r,3000));el.hidden=true;
 }
