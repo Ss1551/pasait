@@ -774,6 +774,71 @@ const SFX={
   chest:(c,o,t)=>{strike(c,o,t,0,.3,.06,"wood");strike(c,o,t+.1,70,.35,.3,"drum");[72,76,79,84,88,91,96].forEach((m,i)=>strike(c,o,t+.18+i*.06,hz(m),.2,.9));strike(c,o,t+.6,0,.07,1.4,"bell")},
   coin:(c,o,t)=>[84,88].forEach((m,i)=>strike(c,o,t+i*.07,hz(m),.2,.35))
 };
+/* ---------- small voices: drawn sample by sample from a buzzing source and three mouth resonances ----------
+   A voice is a row of syllables: d seconds, p [pitch from, to], v vowels gone through, a loudness, h breath at the start,
+   s mouth size (above 1 is smaller, like a child), w wobble of the pitch, r roughness, c "b" or "m" closes the lips first, g gap before */
+const VOW={a:[800,1250,2700],e:[520,1900,2650],i:[310,2350,3050],o:[470,880,2650],u:[330,760,2400],m:[260,1050,2250]},VR=22050;
+function vox(syl){
+  const N=(syl.reduce((t,s)=>t+s.d+(s.g||0),0)+.12)*VR|0,out=new Float32Array(N),st=[0,0,0,0,0,0];let at=0,ph=0,low=0;
+  for(const s of syl){
+    at+=(s.g||0)*VR|0;const n=s.d*VR|0,z=s.s||1.25,v=s.v||"a",co=[[0,0,0],[0,0,0],[0,0,0]];
+    for(let i=0;i<n&&at+i<N;i++){
+      const q=i/n,t=i/VR;
+      if(i%64===0){
+        const x=q*(v.length-1),k=Math.min(v.length-1,x|0),A=VOW[v[k]],B=VOW[v[Math.min(v.length-1,k+1)]],m=x-k,shut=s.c&&t<.05?t/.05:1;
+        for(let f=0;f<3;f++){const F=(A[f]+(B[f]-A[f])*m)*z*(f?1:.45+.55*shut),r=Math.exp(-Math.PI*[90,130,190][f]*z/VR);co[f]=[2*r*Math.cos(2*Math.PI*Math.min(F,VR*.46)/VR),-r*r,(1-r)*[1,1.05,.75][f]]}
+      }
+      const p=s.p[0]*Math.pow(s.p[1]/s.p[0],q)*(1+(s.w||0)*Math.sin(2*Math.PI*6.2*t))*(1+(s.b||0)*Math.sin(Math.PI*q));
+      ph+=p/VR;ph-=ph|0;
+      const nz=Math.random()*2-1,buzz=ph<.6?Math.sin(Math.PI*ph/.6)**2*2-.6:-.6;low+=.82*(buzz-low);
+      const br=(s.h||0)*Math.max(0,1-t/.07)+(s.n||.03),env=Math.min(1,t/(s.c?.03:.018))*Math.min(1,(s.d-t)/Math.min(.09,s.d*.45)),rough=s.r?1-s.r*(.5+.5*Math.sin(2*Math.PI*27*t)):1,x=(low*(1-Math.min(.9,br))+nz*br)*env*rough;
+      let y=0;for(let f=0;f<3;f++){const c=co[f],k=f*2,o=x*c[2]*9+c[0]*st[k]+c[1]*st[k+1];st[k+1]=st[k];st[k]=o;y+=f===1?-o:o}
+      out[at+i]+=y*(s.a??1);
+    }
+    at+=n;
+  }
+  let m=1e-6;for(const y of out)m=Math.max(m,Math.abs(y));for(let i=0;i<N;i++)out[i]/=m;return out;
+}
+const hit=(o,at,d,a,f)=>{const n=d*VR|0,s=at*VR|0;let l=0;for(let i=0;i<n&&s+i<o.length;i++){l+=f*(Math.random()*2-1-l);o[s+i]+=l*a*Math.exp(-5*i/n)}},ping=(o,at,f,d,a,to=f)=>{const s=at*VR|0,n=d*VR|0;let p=0;for(let i=0;i<n&&s+i<o.length;i++){p+=f*Math.pow(to/f,i/n)/VR;o[s+i]+=Math.sin(2*Math.PI*p)*a*Math.min(1,i/60)*Math.exp(-4.5*i/n)}};
+const wider=(x,d)=>{const o=new Float32Array(Math.max(x.length,d*VR|0));o.set(x);return o},level1=(x,g)=>{let m=1e-6;for(const v of x)m=Math.max(m,Math.abs(v));for(let i=0;i<x.length;i++)x[i]=Math.tanh(x[i]/m*1.5)*g;return x};
+const ha=(n,p,k,o={})=>[...Array(n)].map((_,i)=>({d:.085,g:.035,p:[p*Math.pow(k,i)*1.12,p*Math.pow(k,i)*.86],v:"a",h:.85,a:1-i*.05,...o}));
+/* one voice for every emoji: the eight plain ones, then the four of Lucky Roll */
+const EMO={
+  laugh:()=>vox([...ha(5,430,.97),...ha(4,520,.93,{g:.03}),{d:.24,g:.05,p:[400,250],v:"ao",h:.7,a:.7}]),
+  tease:()=>vox([[620,"ie"],[520,"ea"],[620,"ie"],[520,"ea"],[690,"ie"],[430,"ea"]].map(([p,v],i)=>({d:i===5?.3:.13,g:.015,p:[p,p*.95],v,c:"m",s:1.4,a:.9}))),
+  cool:()=>vox([{d:.34,p:[190,265],v:"uoo",s:1.02,w:.02},{d:.44,g:.05,p:[270,150],v:"iea",s:1.02,a:1.05}]),
+  wow:()=>vox([{d:.95,p:[300,330],b:.9,v:"uoaaou",s:1.22}]),
+  cry:()=>vox([{d:.75,p:[540,430],v:"uaaa",w:.05,s:1.35,c:"b"},{d:.12,g:.05,p:[620,760],v:"i",h:1,n:.7,a:.35,s:1.3},{d:.7,g:.04,p:[560,380],v:"aaeo",w:.065,s:1.35},...[0,1,2].map(i=>({d:.11,g:.07,p:[430-i*40,340-i*40],v:"u",h:.8,a:.65-i*.13,s:1.3}))]),
+  angry:()=>vox([{d:.62,p:[118,150],v:"uoe",r:.85,s:.95,n:.12},{d:.28,g:.04,p:[210,120],v:"am",r:.45,s:.95,h:.6,a:1.15}]),
+  good:()=>{const o=wider(vox([{d:.12,p:[330,350],v:"m",a:.8},{d:.3,g:.05,p:[380,560],v:"iea",a:1}]),1.1);ping(o,.42,1568,.6,.3);ping(o,.5,2093,.6,.3);return o},
+  love:()=>{const o=wider(vox([{d:.7,g:.72,p:[470,300],v:"aao",s:1.35,w:.015,n:.08}]),1.55);for(const t of[0,.17,.42,.59]){ping(o,t,170,.17,1.1,58);hit(o,t,.03,.3,.2)}return o},
+  yay:()=>{const o=wider(vox([{d:.12,p:[420,520],v:"i",s:1.3},{d:.75,p:[520,640],b:.18,v:"eaaei",s:1.3,w:.015}]),1.7);for(let t=.25;t<1.6;t+=.045+Math.random()*.05)hit(o,t,.03,.3*(1.75-t),.75);return o}
+},EMON=["laugh","tease","cool","wow","cry","angry","good","love"],EMOX=["laugh","angry","cry","yay"];
+/* every kind of doll speaks its own way: p pitch, s size, c lips, v its sounds */
+const DV={silver:{p:620,s:1.5,c:"b",v:["i","ie"]},bronze:{p:205,s:.98,c:"b",v:["u","uo"]},amber:{p:310,s:1.15,c:"m",v:["o","oa"]},jade:{p:480,s:1.35,v:["e","ia"]},sapphire:{p:395,s:1.25,v:["u","ui"],b:.25},gold:{p:255,s:1.08,v:["o","io"],h:.5},ruby:{p:540,s:1.42,v:["a","ia"],w:.03},gems:{p:760,s:1.6,v:["i","ei"],bell:1}};
+const DSAY={
+  step:d=>[{d:.075,p:[1,1.12],k:0}],
+  out:d=>[{d:.12,p:[1,1.15],k:0},{d:.22,g:.03,p:[1.2,1.6],k:1}],
+  home:d=>[{d:.11,p:[1,1.05],k:0},{d:.11,g:.03,p:[1.25,1.3],k:0},{d:.11,g:.03,p:[1.5,1.55],k:0},{d:.38,g:.03,p:[1.7,2],k:1,w:.03}],
+  ouch:d=>[{d:.1,p:[1.9,2],k:0},{d:.48,g:.02,p:[1.9,.7],k:1,w:.04}]
+};
+const dollSay=(id,ev)=>{const d=DV[id]||DV.silver,o=wider(vox(DSAY[ev]().map(x=>({...x,p:x.p.map(q=>q*d.p),v:d.v[x.k],s:d.s,c:d.c,h:d.h,b:d.b,w:x.w||d.w}))),ev==="step"?.1:.5);if(d.bell)[2637,3136,3520].slice(0,ev==="step"?1:3).forEach((f,i)=>ping(o,i*.07,f,.3,.22));return o};
+const BITE=()=>{const o=wider(vox([{d:.13,p:[300,240],v:"am",c:"m",a:.8},{d:.13,g:.06,p:[310,240],v:"am",c:"m",a:.8},{d:.12,g:.08,p:[180,420],v:"uo",a:.7,s:1.1}]),.95);for(const t of[0,.035,.19,.225]){hit(o,t,.05,.6,.5);ping(o,t,240,.05,.6,120)}return o};
+const CHEER=()=>{const o=new Float32Array(2.6*VR|0);for(let k=0;k<9;k++){const p=180+Math.random()*380,x=vox([{d:.15,p:[p,p*1.2],v:"i",s:.95+p/1100},{d:.9+Math.random()*.5,p:[p*1.2,p*1.35],b:.12,v:"eaaae",s:.95+p/1100,w:.02}]),s=Math.random()*.5*VR|0;for(let i=0;i<x.length&&s+i<o.length;i++)o[s+i]+=x[i]*.3}for(let t=.1;t<2.4;t+=.012+Math.random()*.02)hit(o,t,.025,.28*Math.min(1,(2.5-t)),.7);return o};
+const SIGH=()=>vox([{d:.3,p:[330,300],v:"oa",s:1.25},{d:.3,g:.05,p:[295,265],v:"oa",s:1.25},{d:.95,g:.05,p:[262,165],v:"aao",s:1.25,w:.045,n:.06}]);
+const vbuf=new Map();
+function speak(key,make,gain=.5,rate=1,wait=0){
+  if(!pref.snd)return;
+  try{
+    const c=audio();let b=vbuf.get(key);if(!b){const x=level1(make(),1);b=c.createBuffer(1,x.length,VR);b.copyToChannel(x,0);vbuf.set(key,b)}
+    const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=gain;s.connect(g).connect(bus);s.start(c.currentTime+wait);
+  }catch(e){}
+}
+const endSay=won=>{if(won){sfx("win");speak("cheer",CHEER,.42,1,.15)}else{sfx("lose");speak("sigh",SIGH,.5,1,.25)}};
+const emoSay=i=>{const n=i>=SAYS.length?EMOX[i-SAYS.length]:i>=12?EMON[i-12]:null;if(n)speak("e-"+n,EMO[n],.6)};
+/* side 0 is one's own dolls, side 1 the others, as they are drawn on the board */
+const dollVoice=(side,ev,n=0)=>{const id=side?foeDoll():myDoll();speak(id+ev,()=>dollSay(id,ev),ev==="step"?.28:.5,ev==="step"?[1,1.12,1.26,1.12][n%4]:1,ev==="ouch"?.34:0)};
+
 let bus,mus;
 function audio(){
   ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=="running")ac.resume();
@@ -785,10 +850,10 @@ let mi=0,mt=0,woke=false;
 const talking=()=>!!(voice.track||net.omic||Object.values(net.mics||{}).some(Boolean)||Object.values(room?.mics||{}).some(Boolean));         // music gives way to voices
 setInterval(()=>{
   if(!woke)return;
-  const on=pref.mus&&!document.hidden&&!talking()&&!vplay&&!(rec&&rec.st!=="done"&&rec.st!=="send");
+  const on=pref.mus&&!document.hidden&&$("game").hidden&&!talking()&&!vplay&&!(rec&&rec.st!=="done"&&rec.st!=="send");
   if(!on&&!bus)return;
   try{
-    audio();mus.gain.setTargetAtTime(on?($("game").hidden?.34:.17):0,ac.currentTime,.25);
+    audio();mus.gain.setTargetAtTime(on?.34:0,ac.currentTime,on?.25:.08);
     if(!on||ac.state!=="running"){mt=0;return}
     if(mt<ac.currentTime){mt=ac.currentTime+.12;mi=Math.floor(mi/16)*16}
     while(mt<ac.currentTime+1.3){bar(ac,mus,mt,mi);mi=(mi+1)%TUNE.length;mt+=EIGHTH}
@@ -803,7 +868,7 @@ function skinBox(){
     map:["Map",()=>MAPS.filter(x=>hasMap(x.id)),myMap,x=>`<img src="${MPICS[x.id]}" alt="">`,id=>{prog.map=id;keep();shareMap()}],
     shell:[L("ကြွေစေ့","Cowrie"),()=>SKINS.filter(x=>owned(x.id)),mySkin,x=>`<svg viewBox="0 0 60 44"><use href="#d-${x.id}"/></svg>`,id=>{prog.skin=id;keep();shareSkin()}],
     cuff:[L("လက်ကောက်","Bracelet"),()=>[{id:"silver"},{id:"jewel"}].filter(x=>hasCuff(x.id)),myCuff,x=>`<img src="${CPICS[x.id]}" alt="">`,id=>wearCuff(id)],
-    doll:[L("အရုပ်","Doll"),()=>DOLLS.filter(x=>hasDoll(x.id)),myDoll,x=>`<img src="${DPICS[x.id]}" alt="">`,id=>{prog.doll=id;keep();shareDoll()}]};
+    doll:[L("အရုပ်","Doll"),()=>DOLLS.filter(x=>hasDoll(x.id)),myDoll,x=>`<img src="${DPICS[x.id]}" alt="">`,id=>{prog.doll=id;keep();shareDoll();dollVoice(0,"out")}]};
   const t=T[skTab],now=t[2](),l=t[1](),nm=x=>x.n||(x.id==="silver"?L("ငွေ","Silver"):L("ကျောက်မျက်","Jewelled")),top=$("dlg").hidden?0:$("box").scrollTop;
   dialog(`<h2>Skin</h2><div class="gvt sk5">${Object.entries(T).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k===skTab}">${v[0]}</button>`).join("")}</div><div class="gvl skl">${l.map(x=>`<button data-i="${x.id}" aria-pressed="${x.id===now}"><span class="p">${t[3](x)}</span><span>${nm(x)}</span></button>`).join("")}</div><p class="tip">${skTab==="map"&&isNet()?L("အွန်လိုင်းပွဲမှာ ဈေးပိုကြီးတဲ့ Map ကို အားလုံး မြင်ရမယ်။","Online, everybody sees the dearest map of the players."):l.length<3?L("ဆိုင်၊ Ranked Mode၊ Lucky Roll တွေမှာ ပိုရနိုင်တယ်။","Get more in the shop, by winning and in the Lucky Roll."):""}</p>`,[["ပိတ်မယ်","r"]]);
   $("box").scrollTop=top;
@@ -817,7 +882,7 @@ function reSkin(){                                // draw what is on the table a
 function newSkin(o,m){o.skin=SK(m.s);o.bowl=BK(m.b);o.cuff=CK(m.c);o.map=MAPS.some(x=>x.id===m.m)?m.m:"wood"}
 function soundBox(e){
   const inG=!$("game").hidden,sw=(k,n)=>`<button data-k="${k}" role="switch">${n}<i></i></button>`,two=(k,t,a,b)=>`<h3>${t}</h3><div class="sg" data-g="${k}"><button data-v="0">${a}</button><button data-v="1">${b}</button></div>`;
-  dialog(`<h2>${inG?"Setting":L("အသံနဲ့ ပွဲ","Sound and match")}</h2><div class="sw2">${sw("mus","တေးသွား")}${sw("snd","ဂိမ်းအသံ")}${sw("hand",L("လက်ပုံ","Hand"))}${sw("vib",L("တုန်ခါမှု","Vibration"))}${sw("pct",L("ဆွဲအား % ပြမယ်","Show strength %"))}</div>${two("hold",L("ကြွေပစ်နည်း","How to throw"),L("ဆွဲပစ်","Pull the bar"),L("ခွက်ကို ဖိပစ်","Hold the bowl"))}${two("rt",L("ခွက်နဲ့ အားတိုင်း","Bowl and bar"),L("ဘယ်ဘက်","Left"),L("ညာဘက်","Right"))}${inG?`<h3>${L("ဘာသာစကား","Language")}</h3><div class="sg" data-g="lang" data-nt><button data-v="my">မြန်မာ</button><button data-v="en">English</button></div>`:""}`,[["ပိတ်မယ်","r"]]);
+  dialog(`<h2>${inG?"Setting":L("အသံနဲ့ ပွဲ","Sound and match")}</h2><div class="sw2">${inG?"":sw("mus","တေးသွား")}${sw("snd","ဂိမ်းအသံ")}${sw("hand",L("လက်ပုံ","Hand"))}${sw("vib",L("တုန်ခါမှု","Vibration"))}${sw("pct",L("ဆွဲအား % ပြမယ်","Show strength %"))}</div>${two("hold",L("ကြွေပစ်နည်း","How to throw"),L("ဆွဲပစ်","Pull the bar"),L("ခွက်ကို ဖိပစ်","Hold the bowl"))}${two("rt",L("ခွက်နဲ့ အားတိုင်း","Bowl and bar"),L("ဘယ်ဘက်","Left"),L("ညာဘက်","Right"))}${inG?`<h3>${L("ဘာသာစကား","Language")}</h3><div class="sg" data-g="lang" data-nt><button data-v="my">မြန်မာ</button><button data-v="en">English</button></div>`:""}`,[["ပိတ်မယ်","r"]]);
   const box=$("box"),keepIt=(k,v)=>{try{localStorage.setItem(KEY+k,v)}catch(x){}},p=()=>{box.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-checked",pref[b.dataset.k]));box.querySelectorAll("[data-g] button").forEach(b=>{const g=b.parentNode.dataset.g;b.setAttribute("aria-pressed",g==="lang"?b.dataset.v===LANG:+b.dataset.v===+pref[g])})};p();
   box.querySelector(".sw2").onclick=e=>{const k=e.target.closest("[data-k]")?.dataset.k;if(!k)return;pref[k]=!pref[k];keepIt(k==="pct"?"-p":k[0],+pref[k]);p();snd();if(k==="snd")sfx("coin");if(k==="vib")buzz(60);if(k==="hand"&&!pref.hand)handGo("off")};
   box.querySelectorAll("[data-g]").forEach(d=>d.onclick=e=>{
@@ -1010,7 +1075,7 @@ function throwNow(given,p){
   drawShells(true);draw();rattle();buzz([0,380,30,40,30,60,20]);
   later(()=>{
     const T0=S.turn,was=[...S.pos[T0]];
-    const sd=S.turn,mineT=sd===0&&!(S.four&&away());applyThrow(k);busy=false;{const o=S.pos[sd].filter((x,i)=>x!==was[i]).length;if(o)sfx("out");if(mineT){count("t"+k);count("out",o)}}
+    const sd=S.turn,mineT=sd===0&&!(S.four&&away());applyThrow(k);busy=false;{const o=S.pos[sd].filter((x,i)=>x!==was[i]).length;if(o){sfx("out");dollVoice(sd,"out")}if(mineT){count("t"+k);count("out",o)}}
     note=S.stuck?NAME[k]+" – သွားစရာအကွက် မရှိတော့ပါ":NAME[k]+(S.pos[T0].some((p,i)=>p!==was[i])?" – အရုပ်တစ်ကောင် တက်ပြီ":"")+(S.phase==="throw"?" – ထပ်ပစ်ပါ":"");
     if(S.phase==="move"&&anyMove()){draw();later(()=>{note="";draw()},1100)}
     step();
@@ -1027,7 +1092,7 @@ function go(n,i){
   const cnt=to-from,ms=calm?1:Math.min(1100,Math.max(260,cnt*85)),t0=performance.now(),g=gen;
   const later2=()=>{
     if(!hit.length)return done();
-    buzz(120);sfx("eat");note="ရန်သူကို စားလိုက်ပြီ";
+    buzz(120);speak("bite",BITE,.62);sfx("eat");dollVoice(1-t,"ouch");note="ရန်သူကို စားလိုက်ပြီ";
     const h2=hit.map(j=>[1-t,j]);draw(h2);
     const a=mid(1-t,enemy[hit[0]]),q0=performance.now();
     (function f(now){if(g!==gen)return;const q=Math.min(1,(now-q0)/(calm?1:520));
@@ -1042,8 +1107,8 @@ function go(n,i){
     if(g!==gen)return;
     const q=Math.min(1,Math.max(0,(now-t0)/ms))*cnt,k=Math.min(cnt-1,q|0),r=q-k,a=mid(t,from+k),b=mid(t,from+k+1);
     $("fly").innerHTML=still+doll(a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r+2-Math.sin(r*3.14)*4,t,14.5)+tagSvg(a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r+2,nm);
-    if(k!==f.k){f.k=k;sfx("step")}
-    if(q>=cnt&&to===HOME&&!hit.length)sfx("home");
+    if(k!==f.k){f.k=k;dollVoice(t,"step",k)}
+    if(q>=cnt&&to===HOME&&!hit.length){sfx("home");dollVoice(t,"home")}
     q<cnt?frame(f):later2();
   })(t0);
 }
@@ -1102,7 +1167,7 @@ function ending(won){
   const f=document.createElement("div");f.className="fall";f.innerHTML=[...Array(won?26:34)].map((_,i)=>`<i style="left:${(i*37%100)+Math.random()*3}%;animation-duration:${won?3.4+Math.random()*3:.9+Math.random()*.6}s;animation-delay:-${Math.random()*6}s;--c:${["#ffd34d","#ff8a5c","#fff0bd","#e8402a"][i%4]};--z:${.7+Math.random()*.7}"></i>`).join("");d.prepend(f);
 }
 function win(){
-  busy=false;draw();buzz([80,60,80,60,200]);sfx(S.turn&&S.mode!=="two"?"lose":"win");count("play");if(!S.turn)count("win");
+  busy=false;draw();buzz([80,60,80,60,200]);endSay(!S.turn||S.mode==="two");count("play");if(!S.turn)count("win");
   const w=S.turn,mode=S.mode,isN=mode==="net";let g=null,rank=false;
   let st=0;const foe=net.opp,page=net.page||"pm",q4=net.q4,rm=net.rm,mid=net.id,fun=net.fun;if(mode==="net"){const f=net;S.opp=f.name;S.opic=f.pic;claimEnd(w?f.opp:f.cap,"win");S.foe=f.opp;rank=!!f.rank;({st,g}=settle(w===0,"win"))}
   let more="";
@@ -1719,7 +1784,7 @@ function settle(won,why){                        // pays out once; only level ma
   m.off?.();net={};
   if(m.id){remember(m.id);keep()}
   if(why==="win")return{st,g};
-  sfx(won?"win":"lose");if(won){count("play");count("win")}
+  endSay(won);if(won){count("play");count("win")}
   gen++;busy=false;const n=m.name||"ကစားဖော်";
   info(won?"မင်း နိုင်ပါပြီ!":"မင်း ရှုံးသွားပါပြီ",(why==="done"?"":won?(why==="quit"?`${n} ပွဲက ထွက်သွားတယ်။ `:`${n} မတုံ့ပြန်တော့ပါ။ `):why==="quit"?"ပွဲက ထွက်လိုက်လို့ ရှုံးတယ်။ ":"ကြာကြာ မတုံ့ပြန်လို့ ရှုံးတယ်။ ")+starText(g)+(st?` ရွှေဒင်္ဂါး ${won?"+"+mm(st):"-"+mm(st)}`:""),()=>{S=null;m.rm&&why==="done"?backRoom(m.id,m.rm):show(m.page||(m.rank?"lv":"pm"))},m.rm&&why==="done"?L("ပွဲခန်းကို ပြန်မယ်","Back to the room"):undefined);
   if(!g?.up)$("box").insertAdjacentHTML("afterbegin",endPic(won));ending(won);
@@ -1939,7 +2004,7 @@ function closeRoom(r){                             // stop listening; what is on
   else if(r.seat){const s=ref.child("s/"+r.seat);s.onDisconnect().cancel();if(!r.go)s.remove().catch(()=>{})}
 }
 $("rx").onclick=()=>{const to=room?.o.t==="pt"?"lv":"pm";if(room)closeRoom(room);show(to)};
-function sayOn(u,i){const r=room,t=sayOf(i);if(!r||!t)return;const o=r.say[u]={t,big:i>=12};drawRoom();setTimeout(()=>{if(r.say[u]===o){delete r.say[u];if(room===r)drawRoom()}},SAYT)}
+function sayOn(u,i){const r=room,t=sayOf(i);if(!r||!t)return;emoSay(i);const o=r.say[u]={t,big:i>=12};drawRoom();setTimeout(()=>{if(r.say[u]===o){delete r.say[u];if(room===r)drawRoom()}},SAYT)}
 const setO=o=>{const r=room;if(!r?.host||r.busy||r.look)return;r.o={...r.o,...o};drawRoom();return db.ref(`rooms/${r.id}/o`).set(r.o).catch(()=>{})};
 function drawRoom(){
   const r=room;if(!r||$("room").hidden)return;const o=r.o,ks=seatsFor(o),pt=o.t==="pt",sit=ks.map(k=>r.s[k]).filter(Boolean),n=sit.length;
@@ -2100,7 +2165,7 @@ let voice={},spk=true,said=0;
 const post=(k,v)=>room&&!room.go?db.ref(`rooms/${room.id}/ev/${k}${db.ref("matches").push().key.replace(/[^\w-]/g,"")}`).set({...v,p:me.uid,at:T()}).catch(()=>{}):net.id&&mref(net.id,`/ev/${k}${db.ref("matches").push().key.replace(/[^\w-]/g,"")}`).set({...v,p:net.seats?net.me:net.host?0:1,at:T()}).catch(()=>{});
 const sig=v=>post("r",{s:JSON.stringify(v)});
 function bubble(p,i,j){                           // the line between the board and the bowl
-  const t=sayOf(i),g=$("say");if(!t)return;clearTimeout(g.t);
+  const t=sayOf(i),g=$("say");if(!t)return;clearTimeout(g.t);emoSay(i);
   g.innerHTML=`<div class="${p?"yo":"mi"}${i>=12?" em1":""}">${S?.four?face(j===undefined||j===S.me?prog.pic:S.seats[j].u===PC?null:S.seats[j].pic,"av bav"):""}<span></span></div>`;
   g.querySelector("span").innerHTML=t;
   g.t=setTimeout(()=>g.innerHTML="",5000);
@@ -2544,7 +2609,7 @@ function drawDolls(){
     const on=myDoll()===d.id;
     return`<div class="ca${on?" on":""}"><div class="pic"><img src="${DPICS[d.id]}" alt=""></div><b>${d.n}</b>${on?'<span class="use">သုံးနေတယ်</span>':hasDoll(d.id)?`<button class="btn q s" data-du="${d.id}">သုံးမယ်</button>`:`<button class="btn s" data-db="${d.id}">${shellNum(d.c)}</button>`}</div>`}).join("");
 }
-const wearDoll=id=>{prog.doll=id;keep();shareDoll();setDolls();drawShop()};
+const wearDoll=id=>{prog.doll=id;keep();shareDoll();setDolls();drawShop();dollVoice(0,"out")};
 function dollClick(d){
   if(d.du)return hasDoll(d.du)&&wearDoll(d.du);
   const x=DOLLS.find(o=>o.id===d.db);if(!x)return;
