@@ -472,6 +472,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #lvd,#lvp,#lvq{display:none!important}#mw{grid-template-rows:minmax(0,1fr)}#map .si{padding:6px 0}@media (max-aspect-ratio:7/5){.ebx{width:max(108px,min(84%,270px,100dvh - 515px))}}
 
 #zm{position:absolute;z-index:12;border:2.5px solid #e8b84a;border-radius:16px;overflow:hidden;background:#3a180b;box-shadow:0 0 0 100vmax #0007,0 10px 30px #000a;animation:say .16s both}#zm>div{display:flex;align-items:center;justify-content:space-between;height:46px;padding-left:14px;background:#7d1a12;color:#ffe08a;font-size:16px}#zmx{width:52px;height:46px;display:grid;place-items:center;color:#ffe08a}#zmx svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}#zmb{display:block;width:100%;aspect-ratio:1;touch-action:manipulation}.road{pointer-events:none}
+
+/* Home upright: four pictures in one row under the bowl, the season roll left, Live right */
+@media (max-aspect-ratio:7/5){
+#home{--sb:env(safe-area-inset-bottom,0px)}#menu{bottom:calc(80px + var(--sb))!important}
+#home>#bGift,#home>#bLuck,#home>#bEv,#home>#bMail{top:auto!important;bottom:calc(140px + var(--sb))!important;right:auto!important;width:76px;translate:none;--g:min(23.300vw,96px);left:calc(50% - 38px + var(--k)*var(--g))!important}
+#home>#bGift{--k:-1.5}#home>#bLuck{--k:-.5}#home>#bEv{--k:.5}#home>#bMail{--k:1.5}
+#home>#bGift>:first-child,#home>#bLuck>:first-child,#home>#bMail>:first-child{width:50px;height:48px;object-fit:contain}
+#home>#bSea{left:10px!important;width:66px}
+#home>#bLive,#home>#bLive.nar,#home>#bLive.on,#home>#bLive.nar.on{left:auto!important;right:14px!important;top:calc(98px + env(safe-area-inset-top,0px))!important;width:56px}
+#home>#bLive svg{width:32px!important;height:32px!important}#home>#bLive span{font-size:12.5px}
+}
+@media (max-aspect-ratio:7/5) and (max-height:620px){#menu{bottom:calc(66px + var(--sb))!important}#menu .btn,#menu #bPlay{min-height:42px!important;height:42px;padding:2px 8px!important}#home>#bGift,#home>#bLuck,#home>#bEv,#home>#bMail{bottom:calc(114px + var(--sb))!important;scale:.8;transform-origin:50% 100%}}
 </style>
 <nav id="nav"><button class="h" id="bHome">Home</button>
 <button class="h" id="bShop">Shop</button>
